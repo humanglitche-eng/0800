@@ -71,7 +71,7 @@ window.RUBROS = [
     content: { plan: 'Temporada', piezas: ['Lookbook y packshot con tu producto', '«Volvió tu talle» sale de tus datos', 'La pieza insignia del lanzamiento'] },
     features: [
       { t: 'Color y talle, cada uno con su stock', d: 'Cada combinación tiene su existencia y baja sola al vender, en la web o en el mostrador. La que está en cero se tacha, y la curva de talles marca qué reponer.', e: 'ok', v: 4 },
-      { t: 'Cobro total o seña', d: 'Mercado Pago para el total, transferencia para la seña. La seña es su propio pedido: la caja y la conciliación no se enredan.', e: 'cuentas', v: 3 },
+      { t: 'Cobro total o seña', d: 'Mercado Pago para el total, transferencia para la seña. La seña es su propio pedido: la caja no se enreda.', e: 'cuentas', v: 3 },
       { t: 'Etiquetas con código de barras', d: 'Cada prenda con su código para escanear en el mostrador y en el depósito. Las etiquetas salen impresas desde el panel.', e: 'ok', v: 4 },
       { t: 'Mayorista por invitación', d: 'Un código para tus revendedores: la misma tienda les muestra su precio y les pide el mínimo de prendas.', e: 'ok', v: 4 },
       { t: 'Cuotas con débito', d: 'Cuotas con tarjeta de débito por GoCuotas, cobradas a tu cuenta.', e: 'cuentas', v: 3 },
@@ -84,7 +84,7 @@ window.RUBROS = [
       'Revendedor con código · 8 prendas · precio mayorista',
       'Etiquetas impresas · 24 códigos de la tanda nueva',
       'Cobro en cuotas con débito · aprobado',
-      'Conciliación · el lunes cuadró contra Mercado Pago'
+      'Caja del sábado cerrada · diferencia $0'
     ],
     msj: 'Hola! Quiero reservar el buzo negro en talle M ($48.000). Hago la seña por transferencia · Cami',
     resp: '¡Hola, Cami! Te lo reservo. Te paso el alias.',

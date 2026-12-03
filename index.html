@@ -513,6 +513,87 @@ h3{font:800 20px/1.15 var(--f);letter-spacing:-.01em}
 /* en el celular alcanza con un WhatsApp a la vista */
 @media(max-width:860px){body:has(.fija.ver) .nav .btn{visibility:hidden}}
 @media(max-width:720px) and (max-height:700px){body.en-escena .fija.ver{transform:translateY(calc(100% + 40px));pointer-events:none}}
+/* ── sección El panel: la pantalla del dueño y sus 17 módulos ── */
+.elpanel .grupo{color:var(--mute-o)}
+.elpanel .estado.ok{background:var(--lima);color:var(--tinta)}
+.elpanel .estado.paso{box-shadow:inset 0 0 0 1.5px var(--lima);color:var(--lima)}
+.elpanel .estado.aun{box-shadow:inset 0 0 0 1.5px var(--mute-o);color:var(--dim-o)}
+.pn-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:44px}
+.pn-pills button{padding:13px 16px;border-radius:999px;font:700 13px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim-o);box-shadow:inset 0 0 0 1px var(--linea-o);transition:color .2s,box-shadow .2s,background .2s}
+.pn-pills button:hover{color:var(--papel);box-shadow:inset 0 0 0 1px var(--mute-o)}
+.pn-pills button[aria-pressed="true"]{background:var(--papel);color:var(--tinta);box-shadow:none}
+.pn-vista{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,84px);align-items:center;margin-top:36px}
+.pn-tel{border-radius:34px;border:1px solid var(--linea-o);background:#141417;padding:11px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.pn-pant{border-radius:24px;background:var(--papel);color:var(--tinta);overflow:hidden;font:400 13px/1.35 var(--f)}
+.pn-barra{display:flex;justify-content:space-between;align-items:baseline;padding:16px 16px 12px;border-bottom:1px solid var(--linea)}
+.pn-barra b{font:800 17px var(--f);letter-spacing:-.01em}
+.pn-barra span{font:400 10.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pn-kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linea);border-bottom:1px solid var(--linea)}
+.pn-kpis div{background:var(--papel);padding:12px 16px}
+.pn-kpis small{display:block;font:400 10px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pn-kpis b{font:800 20px/1.25 var(--f);letter-spacing:-.01em}
+.pn-cola{list-style:none;padding:4px 16px 8px;min-height:186px}
+.pn-cola li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:11px 0;border-bottom:1px solid var(--linea)}
+.pn-cola li:last-child{border-bottom:0}
+.pn-cola b{font:700 13.5px/1.3 var(--f)}
+.pn-cola span{color:var(--dim);grid-column:1;font-size:12.5px}
+.pn-cola i{grid-row:1/3;grid-column:2;align-self:center;font:700 9.5px/1.25 var(--m);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:2px;text-align:center;max-width:92px}
+.pn-cola i.tarde{background:var(--tinta);color:var(--lima)}
+.pn-cola i.va{box-shadow:inset 0 0 0 1.5px var(--azul);color:var(--azul)}
+.pn-cola i.nuevo{box-shadow:inset 0 0 0 1.5px var(--mute);color:var(--dim)}
+.pn-menu{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--linea);background:var(--blanco)}
+.pn-menu span{padding:11px 2px 13px;text-align:center;font:700 9px var(--m);letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
+.pn-menu span.on{color:var(--azul);box-shadow:inset 0 2px 0 var(--azul)}
+.pn-lado > .dato{color:var(--lima)}
+.pn-tit{font:900 clamp(28px,3.6vw,46px)/.98 var(--f);text-transform:uppercase;letter-spacing:-.03em;margin-top:12px;max-width:18ch;text-wrap:balance}
+.pn-suma{list-style:none;margin-top:24px;border-top:1px solid var(--linea-o)}
+.pn-suma li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--linea-o);font-size:17.5px;line-height:1.35}
+.pn-suma li::before{content:"";flex:none;width:7px;height:7px;background:var(--lima);margin-top:9px}
+.pn-nota{margin-top:18px;max-width:62ch}
+.elpanel .ficha{background:linear-gradient(180deg,rgba(244,243,240,.055),rgba(244,243,240,.015));border-color:var(--linea-o);border-radius:10px}
+.elpanel .ficha .dato{color:var(--lima)}
+.elpanel .ficha p{color:var(--dim-o)}
+.pn-mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.pn-mod{border-radius:10px;border:1px solid var(--linea-o);background:linear-gradient(180deg,rgba(244,243,240,.055),rgba(244,243,240,.015));padding:18px 20px 18px;display:flex;flex-direction:column;gap:8px;min-height:188px}
+.pn-mod .arriba{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pn-mod .num{font:700 13px var(--m);color:var(--lima)}
+.pn-mod .de{font:400 10.5px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute-o)}
+.pn-mod h4{font:800 21px/1.15 var(--f);letter-spacing:-.01em;margin-top:6px}
+.pn-mod p{color:var(--dim-o);font-size:15.5px;line-height:1.45}
+.pn-mod .estado{align-self:flex-start;justify-self:auto;margin-top:auto}
+.pn-mod.aun{background:none;border-style:dashed}
+.pn-mod.aun .num,.pn-mod.aun h4{color:var(--dim-o)}
+a.pn-mod.pn-cta{background:var(--lima);color:var(--tinta);border-color:var(--lima);text-decoration:none;justify-content:space-between;transition:transform .2s}
+a.pn-mod.pn-cta:hover{transform:translateY(-3px)}
+a.pn-mod.pn-cta h4{font:900 clamp(24px,2.4vw,30px)/1 var(--f);text-transform:uppercase;letter-spacing:-.025em;margin-top:0}
+a.pn-mod.pn-cta p{color:rgba(11,11,13,.74)}
+a.pn-mod.pn-cta .va{font:700 13px var(--m);letter-spacing:.06em;text-transform:uppercase}
+.pn-tambien{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:20px;list-style:none;border-top:1px solid var(--linea-o)}
+.pn-tambien li{padding:16px 0;border-bottom:1px solid var(--linea-o);font-size:16px;line-height:1.45;color:var(--dim-o)}
+.pn-tambien b{display:block;color:var(--papel);font:800 18px/1.25 var(--f);margin-bottom:2px}
+.elpanel .sin-vueltas{border-left-color:var(--lima);color:var(--dim-o);margin-top:40px}
+.elpanel .sin-vueltas + .sin-vueltas{margin-top:22px}
+.elpanel .sin-vueltas b{color:var(--papel)}
+@media(max-width:960px){.pn-mods,.pn-tambien{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.pn-vista{grid-template-columns:1fr;gap:32px}.pn-tel{width:100%;max-width:340px;margin:0 auto}}
+@media(max-width:560px){
+  .pn-mods,.pn-tambien{grid-template-columns:1fr}
+  .pn-pills button{padding:12px 13px;font-size:12px}
+  /* en el teléfono los módulos pasan de tarjeta a renglón: 17 tarjetas apiladas eran cinco pantallas */
+  .pn-mods{gap:0;border-top:1px solid var(--linea-o)}
+  .pn-mod{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:0;padding:15px 0;border:0;border-bottom:1px solid var(--linea-o);border-radius:0;background:none}
+  .pn-mod.aun{border-bottom-style:solid}
+  .pn-mod .arriba{display:contents}
+  .pn-mod .de{display:none}
+  .pn-mod .num{order:1;min-width:22px}
+  .pn-mod h4{order:2;flex:1 1 auto;margin:0;font-size:19px}
+  .pn-mod .estado{order:3;margin:0 0 0 auto;align-self:center;font-size:10px;padding:6px 8px}
+  .pn-mod p{order:4;flex:0 0 100%;padding-left:32px;font-size:15px}
+  a.pn-mod.pn-cta{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:10px;margin-top:18px;padding:22px 20px;border:1px solid var(--lima);border-radius:10px;background:var(--lima)}
+  a.pn-mod.pn-cta h4{flex:none;font-size:26px}
+  a.pn-mod.pn-cta p{flex:none;padding-left:0}
+  a.pn-mod.pn-cta .va{order:5}
+}
 </style>
 </head>
 <body>
@@ -523,6 +604,7 @@ h3{font:800 20px/1.15 var(--f);letter-spacing:-.01em}
   <ul>
     <li><a href="#rubros">Tu rubro</a></li>
     <li><a href="#commerce">Commerce</a></li>
+    <li><a href="#panel">El panel</a></li>
     <li><a href="#content">Content</a></li>
     <li><a href="#portfolio">Portfolio</a></li>
     <li><a href="#como">Cómo trabajamos</a></li>
@@ -663,7 +745,7 @@ h3{font:800 20px/1.15 var(--f);letter-spacing:-.01em}
     <span class="flecha" aria-hidden="true">→</span>
     <div><p class="dato">Qué hace el sistema, solo</p><ul><li>Recalcula el total contra tu catálogo</li><li>Baja el stock de ese talle</li><li>Congela el precio y la comisión</li></ul></div>
     <span class="flecha" aria-hidden="true">→</span>
-    <div><p class="dato">Qué te queda</p><ul><li>El pedido con su estado y su historia</li><li>El turno de caja con su arqueo</li><li>El cruce contra lo que el proveedor pagó</li></ul></div>
+    <div><p class="dato">Qué te queda</p><ul><li>El pedido con su estado y su historia</li><li>El turno de caja con su arqueo</li><li>Cada cobro con su medio y su comisión</li></ul></div>
   </div>
 
   <div class="subtit sube"><h3>Siete módulos</h3><p class="dato">Cada uno dice en qué estado está</p></div>
@@ -693,8 +775,8 @@ h3{font:800 20px/1.15 var(--f);letter-spacing:-.01em}
   </div>
   <div class="mod sube">
     <div><span class="n">05</span><h4>Conciliación</h4></div>
-    <p>Saber si lo que la caja dice que cobraste es lo que el proveedor de pago dice que te pagó. Lo que no cuadra se cierra con una nota escrita, con la comisión real al lado de la estimada.</p>
-    <span class="estado paso">Se enciende con tus cuentas</span>
+    <p>Saber si lo que la caja dice que cobraste es lo que el proveedor de pago dice que te pagó. Hoy no tiene pantalla en el panel, así que todavía no se ofrece.</p>
+    <span class="estado aparte">Todavía no</span>
   </div>
 
   <p class="grupo">La entrega</p>
@@ -709,13 +791,7 @@ h3{font:800 20px/1.15 var(--f);letter-spacing:-.01em}
     <span class="estado aparte">Se cotiza aparte</span>
   </div>
 
-  <div class="subtit sube"><h3>El panel del dueño</h3><p class="dato">En el teléfono, arriba del mostrador</p></div>
-  <div class="panel3">
-    <div class="ficha sube"><p class="dato">La cola</p><h4>Te dice cuál va primero.</h4><p>No ordena por la hora en que entraron sino por lo que les falta. Y marca atrasado contra el reloj de tu rubro: una tienda mide en horas, una cocina en minutos.</p></div>
-    <div class="ficha sube"><p class="dato">El cierre</p><h4>La caja cierra con el motivo escrito.</h4><p>Esperado, contado, diferencia y motivo quedan juntos. Y con la caja cerrada no se cobra en efectivo: así empieza un descuadre.</p></div>
-    <div class="ficha sube"><p class="dato">Tu panel</p><h4>Se arma con lo que contrataste.</h4><p>Sin pantallas apagadas. Y cada llave abre su parte: el mostrador vende y cobra, el depósito ve pedidos y stock sin un solo número de plata.</p></div>
-  </div>
-  <p class="sin-vueltas sube"><b>En Plataforma, el asistente también vive acá:</b> contesta con tu catálogo vivo, deriva a una persona y anota por qué no se compró. En el chat de tu página, hoy; en tu WhatsApp, cuando esté el alta de tu cuenta de WhatsApp Business. Esos mensajes los cobra Meta, directo a tu cuenta.</p>
+  <p class="sin-vueltas sube"><b>Todo esto se maneja desde el panel:</b> la pantalla del dueño, en el teléfono. <a href="#panel">Mirá el panel y sus 17 módulos ↓</a></p>
 
   <div class="subtit sube"><h3>Cuatro variantes</h3><p class="dato">Elegís hasta dónde llega</p></div>
   <p class="desliza dato" aria-hidden="true">Deslizá para ver las cuatro →</p>
@@ -794,6 +870,101 @@ h3{font:800 20px/1.15 var(--f);letter-spacing:-.01em}
     </ul>
     </div>
   </div>
+</div></section>
+
+<!-- ═════════════ EL PANEL ═════════════
+     La pantalla del dueño y sus 17 módulos. Los estados salen de la tabla
+     única (vault: proyectos/0800webs/negocio/panel-modulos.md): si un módulo
+     cambia de estado, se cambia allá primero y después acá y en el asistente. -->
+<section class="sec oscura elpanel" id="panel" aria-labelledby="t-panel"><div class="in">
+  <div class="cabeza sube">
+    <div>
+      <p class="rotulo">01 · 0800 Commerce · El panel</p>
+      <h2 id="t-panel">Tu negocio, en una mano.</h2>
+    </div>
+    <p class="lede dim">El panel es la pantalla del dueño. Se abre en el teléfono, arriba del mostrador, y se arma con lo que contrataste: sin pantallas apagadas. Es uno solo, y habla el idioma de tu rubro.</p>
+  </div>
+
+  <div class="pn-pills sube" id="pn-pills" role="group" aria-label="Mirá el panel según el rubro">
+    <button type="button" aria-pressed="true" data-r="gastronomia">Gastronomía</button>
+    <button type="button" aria-pressed="false" data-r="indumentaria">Indumentaria</button>
+    <button type="button" aria-pressed="false" data-r="ferreteria">Ferretería</button>
+    <button type="button" aria-pressed="false" data-r="deco">Deco</button>
+    <button type="button" aria-pressed="false" data-r="servicios">Servicios</button>
+  </div>
+
+  <div class="pn-vista">
+    <div class="pn-tel sube" role="img" aria-label="Simulación del panel en un teléfono: el resumen del día y la cola de pedidos">
+      <div class="pn-pant" aria-hidden="true">
+        <div class="pn-barra"><b>Resumen</b><span>Hoy · 21:32</span></div>
+        <div class="pn-kpis">
+          <div><small>Pedidos</small><b>23</b></div>
+          <div><small>Facturado</small><b>$412.620</b></div>
+          <div><small>Ticket promedio</small><b>$17.940</b></div>
+          <div><small>Sin cerrar</small><b>3</b></div>
+        </div>
+        <ul class="pn-cola" id="pn-cola">
+          <li><b>#318 · 2 Doble Cheddar + papas</b><span>Cocina · entró por WhatsApp</span><i class="tarde">Atrasado 14 min</i></li>
+          <li><b>#319 · 16 rolls</b><span>Retira 21:40 · pagado</span><i class="va">Listo</i></li>
+          <li><b>#320 · Milanesa napolitana</b><span>Mostrador</span><i class="nuevo">Nuevo</i></li>
+        </ul>
+        <div class="pn-menu"><span class="on">Resumen</span><span>Pedidos</span><span id="pn-lugar">Carta</span><span>Clientes</span><span>Caja</span></div>
+      </div>
+    </div>
+    <div class="pn-lado sube" aria-live="polite">
+      <p class="dato" id="pn-donde">El panel en gastronomía</p>
+      <h3 class="pn-tit" id="pn-tit">La carta, la cocina y la caja de cada servicio.</h3>
+      <ul class="pn-suma" id="pn-suma">
+        <li>Carta: precio, foto y «hoy no hay» desde el teléfono</li>
+        <li>Pantalla de cocina, por estación y con reloj</li>
+        <li>Una caja por servicio: mediodía y noche</li>
+        <li>Recetas y costo por plato</li>
+      </ul>
+      <p class="pn-nota dato">La pantalla es una simulación con datos de ejemplo. Lo que es de un rubro no se promete en otro.</p>
+    </div>
+  </div>
+
+  <div class="subtit sube"><h3>Pensado para el mostrador</h3><p class="dato">Tres cosas que hace distinto</p></div>
+  <div class="panel3">
+    <div class="ficha sube"><p class="dato">La cola</p><h4>Te dice cuál va primero.</h4><p>No ordena por la hora en que entraron sino por lo que les falta. Y marca atrasado contra el reloj de tu rubro: una tienda mide en horas, una cocina en minutos.</p></div>
+    <div class="ficha sube"><p class="dato">El cierre</p><h4>La caja cierra con el motivo escrito.</h4><p>Esperado, contado, diferencia y motivo quedan juntos. Y con la caja cerrada no se cobra en efectivo: así empieza un descuadre.</p></div>
+    <div class="ficha sube"><p class="dato">Tu panel</p><h4>Se arma con lo que contrataste.</h4><p>Sin pantallas apagadas. Y cada llave abre su parte: el mostrador vende y cobra, el depósito ve pedidos y stock sin un solo número de plata.</p></div>
+  </div>
+
+  <div class="subtit sube"><h3>Diecisiete módulos</h3><p class="dato">Cada uno dice en qué estado está</p></div>
+  <div class="pn-mods">
+    <div class="pn-mod sube"><div class="arriba"><span class="num">01</span><span class="de">La venta</span></div><h4>Catálogo</h4><p>Productos, variantes, precios y fotos. Lo cambiás acá y tu página lo toma sola.</p><span class="estado ok">Andando</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">02</span><span class="de">La venta</span></div><h4>Pedidos</h4><p>Cada pedido con su número, su estado y su historia. La cola te dice cuál va primero.</p><span class="estado ok">Andando</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">03</span><span class="de">La venta</span></div><h4>Stock</h4><p>Existencias por talle o medida. Baja sola al vender y avisa cuando toca el mínimo.</p><span class="estado ok">Andando</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">04</span><span class="de">La venta</span></div><h4>Consultas</h4><p>El formulario de tu página guarda nombre, teléfono y una foto antes de abrir WhatsApp.</p><span class="estado ok">Andando</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">05</span><span class="de">La plata</span></div><h4>Caja</h4><p>Turno, movimientos con motivo y arqueo. Trae la pantalla táctil para vender en el local.</p><span class="estado ok">Andando</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">06</span><span class="de">La plata</span></div><h4>Costos</h4><p>Qué cuesta cada producto y el margen real. Hoy, en gastronomía e indumentaria.</p><span class="estado ok">Andando</span></div>
+    <div class="pn-mod aun sube"><div class="arriba"><span class="num">07</span><span class="de">La plata</span></div><h4>Conciliación</h4><p>Cruzar lo cobrado online contra lo que entró en tu cuenta. Hoy no tiene pantalla.</p><span class="estado aun">Todavía no</span></div>
+    <div class="pn-mod aun sube"><div class="arriba"><span class="num">08</span><span class="de">La plata</span></div><h4>Facturación</h4><p>Factura electrónica desde el pedido. En pausa: seguís facturando con tu sistema.</p><span class="estado aun">Todavía no</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">09</span><span class="de">El local</span></div><h4>Comandas</h4><p>El pedido sale a la pantalla de cocina, por estación y con el reloj corriendo.</p><span class="estado ok">Andando</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">10</span><span class="de">El local</span></div><h4>Entradas</h4><p>Entradas con QR, fechas con cupo y validación en la puerta con la cámara.</p><span class="estado paso">Se arma en el montaje</span></div>
+    <div class="pn-mod aun sube"><div class="arriba"><span class="num">11</span><span class="de">El local</span></div><h4>Turnos</h4><p>La fila de espera con número desde un QR. Construido; todavía sin un comercio que lo use.</p><span class="estado aun">Todavía no</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">12</span><span class="de">Los clientes</span></div><h4>Promos</h4><p>Promos que salen de tus datos: lo que se lleva junto, lo que hay que mover. Mandarlas es tuyo.</p><span class="estado ok">Andando</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">13</span><span class="de">Los clientes</span></div><h4>Campañas</h4><p>Una página por promo y el mail que la anuncia, solo a quien se suscribió.</p><span class="estado paso">Se arma en el montaje</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">14</span><span class="de">Los clientes</span></div><h4>Asistente</h4><p>Contesta con tu catálogo vivo y deriva a una persona. En el chat de tu página, hoy; en tu WhatsApp, con el alta de tu cuenta.</p><span class="estado paso">Se enciende con tus cuentas</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">15</span><span class="de">El negocio</span></div><h4>Soporte</h4><p>Hilos de reporte con su estado, entre tu comercio y nosotros.</p><span class="estado ok">Andando</span></div>
+    <div class="pn-mod sube"><div class="arriba"><span class="num">16</span><span class="de">El negocio</span></div><h4>Sucursales</h4><p>Más de un local en la misma cuenta, cada uno con su stock.</p><span class="estado paso">Se arma en el montaje</span></div>
+    <div class="pn-mod aun sube"><div class="arriba"><span class="num">17</span><span class="de">El negocio</span></div><h4>Consolidado</h4><p>La cadena de locales en una sola vista. Todavía no tiene pantalla.</p><span class="estado aun">Todavía no</span></div>
+    <a class="pn-mod pn-cta sube" href="#" data-wa="Hola 0800, quiero ver el panel andando con los productos de mi negocio."><h4>¿Cuáles van con tu negocio?</h4><p>Te lo mostramos andando con tus productos. Recién después hablamos de plata.</p><span class="va">Quiero verlo con lo mío →</span></a>
+  </div>
+
+  <div class="subtit sube"><h3>Y además</h3><p class="dato">Viene con el panel, sin ser un módulo aparte</p></div>
+  <ul class="pn-tambien sube">
+    <li><b>Nueva venta</b>La pantalla táctil del local: tocás el producto, elegís talle o medida y cobrás.</li>
+    <li><b>Vende sin señal</b>Si se corta internet, la venta queda guardada y sube sola cuando vuelve.</li>
+    <li><b>Abre en cualquier equipo</b>En el teléfono, en una tablet o en la compu del local, desde el navegador.</li>
+    <li><b>Clientes</b>Se cargan solos con cada pedido, y entran y salen en planilla.</li>
+    <li><b>Reportes</b>Las ventas a 7, 30 y 90 días. Con costos cargados, también el margen.</li>
+    <li><b>Tu página</b>Cerrás por hoy o avisás demora en la web, desde el mismo panel.</li>
+  </ul>
+
+  <p class="sin-vueltas sube"><b>Desde qué variante.</b> Desde Catálogo WhatsApp tenés el panel para mirar, con pocas funciones. El panel completo (cambiar precios y fotos, llevar stock, caja y lo demás) viene con Plataforma. Qué pantallas trae el tuyo queda en el alcance por escrito, antes de firmar.</p>
+  <p class="sin-vueltas sube"><b>En Plataforma, el asistente también vive acá:</b> contesta con tu catálogo vivo, deriva a una persona y anota por qué no se compró. En el chat de tu página, hoy; en tu WhatsApp, cuando esté el alta de tu cuenta de WhatsApp Business. Esos mensajes los cobra Meta, directo a tu cuenta.</p>
 </div></section>
 
 <div class="curva-banda" id="curva" aria-hidden="true"></div>
@@ -1097,7 +1268,7 @@ h3{font:800 20px/1.15 var(--f);letter-spacing:-.01em}
 <a class="fija" id="fija" href="#" data-wa="Hola 0800, quiero consultar por Commerce o Content para mi marca.">WhatsApp →</a>
 
 <script src="bits.js?v=2"></script>
-<script src="rubros.js?v=2"></script>
+<script src="rubros.js?v=3"></script>
 <script src="escena.js?v=1" defer></script>
 <script>
 /* ═══════════════════════════════════════════════════════════
@@ -1456,6 +1627,43 @@ document.addEventListener('click', function (e) {
   B.puntos($('#puntos'), { gap: 28 });
   B.presion($('#gigante'));
   B.chispas();
+})();
+</script>
+<script>
+/* ── El panel según el rubro: cambia las palabras de la simulación ── */
+(function () {
+  var pills = document.getElementById('pn-pills');
+  if (!pills) return;
+  var R = {
+    gastronomia: { nombre: 'gastronomía', lugar: 'Carta', tit: 'La carta, la cocina y la caja de cada servicio.',
+      suma: ['Carta: precio, foto y «hoy no hay» desde el teléfono', 'Pantalla de cocina, por estación y con reloj', 'Una caja por servicio: mediodía y noche', 'Recetas y costo por plato'],
+      cola: [['#318 · 2 Doble Cheddar + papas', 'Cocina · entró por WhatsApp', 'tarde', 'Atrasado 14 min'], ['#319 · 16 rolls', 'Retira 21:40 · pagado', 'va', 'Listo'], ['#320 · Milanesa napolitana', 'Mostrador', 'nuevo', 'Nuevo']] },
+    indumentaria: { nombre: 'indumentaria', lugar: 'Productos', tit: 'Cada talle con su stock y su etiqueta.',
+      suma: ['Cada color y talle con su stock', 'Etiquetas con código de barras', 'Mayorista por invitación', 'Apartados y conteo con el lector o la cámara'],
+      cola: [['#412 · Buzo negro · talle M', 'Envío · pagado', 'tarde', 'Atrasado 5 h'], ['#413 · 2 remeras · L y XL', 'Retira en el local', 'va', 'Listo'], ['#414 · Campera · talle S', 'Apartada con seña', 'nuevo', 'Nuevo']] },
+    ferreteria: { nombre: 'ferretería', lugar: 'Artículos', tit: 'Miles de artículos, por unidad, caja o metro.',
+      suma: ['Artículos por unidad, por caja o por metro', 'Proveedores, aumento de lista y cuentas a pagar', 'Etiquetas de góndola y listas de precios en planilla', 'Presupuestos con seña que apartan la mercadería'],
+      cola: [['#907 · 40 bulones M8 + 12 m de cable', 'Pedido web · envío', 'tarde', 'Atrasado 3 h'], ['#908 · Pintura 4 L × 6', 'Presupuesto con seña', 'va', 'Apartado'], ['#909 · Caño de 1/2 × 2', 'Mostrador', 'nuevo', 'Nuevo']] },
+    deco: { nombre: 'deco', lugar: 'Catálogo', tit: 'Seña, saldo y un taller que mide en días.',
+      suma: ['Piezas con pago total, seña y saldo', 'El pedido pasa «al taller» y «en el taller»', 'El atraso se mide en días, no en horas', 'Envío por encomienda o retiro en el taller'],
+      cola: [['#77 · Lámpara de pie', 'En el taller · seña pagada', 'tarde', 'Atrasado día 32'], ['#78 · Velador', 'Falta el saldo', 'va', 'Listo'], ['#79 · Pantalla a medida', 'Tienda web · pago total', 'nuevo', 'Nuevo']] },
+    servicios: { nombre: 'servicios', lugar: 'Servicios', tit: 'Turnos y consultas, sin stock que llevar.',
+      suma: ['Servicios con sus opciones y precios', 'Turnos para más adelante', 'Consultas con foto antes del WhatsApp', 'Sin stock: acá no hace falta'],
+      cola: [['#51 · Sesión de 3 horas', 'En el local · empezó 15:10', 'tarde', 'En curso'], ['#52 · Turno · jueves 16:00', 'Reserva web · seña pagada', 'va', 'Confirmado'], ['#53 · Consulta con foto', 'Entró por la página', 'nuevo', 'Nuevo']] }
+  };
+  function el(tag, texto, clase) { var e = document.createElement(tag); e.textContent = texto; if (clase) e.className = clase; return e; }
+  function pinta(k) {
+    var r = R[k]; if (!r) return;
+    pills.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-r') === k)); });
+    document.getElementById('pn-donde').textContent = 'El panel en ' + r.nombre;
+    document.getElementById('pn-tit').textContent = r.tit;
+    document.getElementById('pn-lugar').textContent = r.lugar;
+    var s = document.getElementById('pn-suma'); s.textContent = '';
+    r.suma.forEach(function (x) { s.appendChild(el('li', x)); });
+    var c = document.getElementById('pn-cola'); c.textContent = '';
+    r.cola.forEach(function (f) { var li = document.createElement('li'); li.appendChild(el('b', f[0])); li.appendChild(el('span', f[1])); li.appendChild(el('i', f[3], f[2])); c.appendChild(li); });
+  }
+  pills.addEventListener('click', function (e) { var b = e.target.closest('button[data-r]'); if (b) pinta(b.getAttribute('data-r')); });
 })();
 </script>
 </body>
