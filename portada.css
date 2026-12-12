@@ -75,6 +75,9 @@ h4{font:800 19px/1.2 var(--f);letter-spacing:-.01em}
 .sec{position:relative;z-index:0;padding:clamp(88px,11vw,150px) 0 clamp(60px,7vw,96px)}
 .fondo{position:absolute;inset:0;z-index:-1;clip-path:inset(0);background:var(--noche)}
 .fondo i{position:fixed;left:0;top:0;width:100%;height:100lvh;background:var(--noche) center/cover no-repeat}
+/* la unión de dos secciones: si la sección empieza en una fracción de pixel, el fondo fijo se recorta un pixel más arriba
+   que su velo y quedaba una línea del fondo sin oscurecer. Esta tira del color del borde la tapa. */
+.sec::after{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;z-index:-1;background:#0a0c1d;pointer-events:none}
 .fondo::after{content:"";position:absolute;inset:0;
   background:linear-gradient(180deg,rgba(8,10,28,.96) 0,rgba(8,10,28,.66) 240px,rgba(8,10,28,.58) 50%,rgba(8,10,28,.68) calc(100% - 240px),rgba(8,10,28,.97) 100%)}
 .sec[data-fondo="calle"] .fondo i{background-image:url(img/barrio/fondo/calle-h.webp)}
@@ -266,7 +269,7 @@ html:not(.vd-js) #rubros-lista,html:not(.vd-js) #rubro-panel{display:none}
 .pasos .n{display:block;font:900 clamp(40px,4.6vw,62px)/.9 var(--f);letter-spacing:-.04em;color:var(--lima);margin-bottom:14px}
 
 /* ── Hablemos: la cuadra entera en la vereda ── */
-.cierre{padding-bottom:0;text-align:center;overflow:hidden}
+.cierre{padding-bottom:0;text-align:center;overflow-x:clip}   /* solo a lo ancho: la tira que tapa la unión asoma 1 px por arriba */
 .cierre .in{display:flex;flex-direction:column;align-items:center}
 .cierre h2{max-width:14ch;font-size:clamp(40px,7vw,96px)}
 .cierre .lede{margin-inline:auto}
@@ -331,3 +334,24 @@ html:not(.vd-js) #rubros-lista,html:not(.vd-js) #rubro-panel{display:none}
   .tira .pista,.marca-estado.vivo::before{animation:none}
   .btn,.obra,.obra .foto img,.nav-sec{transition:none}
 }
+
+/* ── React Bits (bits.js / bits.css) sobre el vidrio ─────────────────────────────────────────────
+   bits.css se carga antes que estas hojas; acá va solo lo que cambia por estar sobre noche y vidrio. */
+.b-tf-marco i{border-color:var(--lima);filter:drop-shadow(0 0 6px rgba(201,247,60,.45))}   /* el azul nunca va sobre tinta */
+.btn{--r:999px}                                    /* StarBorder sigue la píldora */
+#tengo .b-rota-v{transition:none}                  /* el botón es vidrio medido: cambia de ancho de una vez, no cuadro a cuadro */
+.vd-desliza-txt.b-brillo{--b-brillo-base:rgba(244,243,240,.82)}
+.gigante.b-presion{letter-spacing:0;line-height:.82}
+/* SpotlightCard en una pieza de vidrio: el ::before ya es el filo del vidrio, así que la luz va en el ::after, debajo del texto */
+.vd.b-spot::before{z-index:auto;opacity:1;transition:none}
+.vd.b-spot::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .5s ease;
+  background:radial-gradient(360px circle at var(--sx,50%) var(--sy,50%),rgba(201,247,60,.3),rgba(201,247,60,.08) 45%,transparent 70%)}
+.vd.b-spot:hover::after{opacity:1}
+/* TiltedCard: la leyenda que sigue al puntero, en lima sobre la obra; en la mitad derecha de la tarjeta va del otro lado para no cortarse */
+.obra .b-tilt-tip{border-radius:999px;padding:8px 12px;background:var(--lima);color:var(--tinta)}
+.obra.tip-izq .b-tilt-tip{transform:translate(calc(-100% - 14px),14px)}
+/* DotGrid en el cierre y Threads en el pie: detrás del contenido */
+.cierre>canvas.puntos{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
+.pie>canvas.hilos{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:.55}
+.pie>.in{position:relative}
+@media (prefers-reduced-motion:reduce){.vd.b-spot::after{transition:none}}

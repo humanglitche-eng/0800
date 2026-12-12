@@ -22,9 +22,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Pirata+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="vidrio.css?v=3">
-<link rel="stylesheet" href="portada.css?v=3">
-<link rel="stylesheet" href="barrio.css?v=3">
+<link rel="stylesheet" href="bits.css?v=2">
+<link rel="stylesheet" href="vidrio.css?v=4">
+<link rel="stylesheet" href="portada.css?v=4">
+<link rel="stylesheet" href="barrio.css?v=4">
 <link rel="preload" as="fetch" crossorigin href="img/barrio/h.json" media="(min-aspect-ratio:9/10)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"0800","url":"https://0800webs.com/","email":"hola@0800webs.com","telephone":"+54 9 221 317-2949","areaServed":"La Plata, Buenos Aires, Argentina","logo":"https://0800webs.com/favicon-192.png"}
@@ -36,9 +37,12 @@
   con los fondos del mismo mundo. Los textos y precios son los de la portada anterior, vueltos a maquetar.
   Las piezas de vidrio son código propio, inspiradas en liquidglass.onemorethink.dev (que es para React):
   acá no se usa su código.
+  Las animaciones de texto, los bordes, los reflejos y los fondos de puntos e hilos son componentes de
+  React Bits (reactbits.dev) portados a JS plano en bits.js / bits.css, con su aviso de licencia; lo que
+  cambia por ir sobre vidrio está al final de portada.css y de portada.js.
 -->
 </head>
-<body>
+<body class="oscura">
 <a class="saltar" href="#rubros">Saltar al contenido</a>
 
 <nav class="nav" aria-label="Principal">
@@ -278,6 +282,7 @@
 
 <section class="sec cierre" id="hablemos" aria-labelledby="t-hablemos" data-fondo="calle">
 <div class="fondo" aria-hidden="true"><i></i></div>
+<canvas class="puntos" id="puntos" aria-hidden="true"></canvas>
 <div class="in">
   <p class="rotulo">Hablemos</p>
   <h2 id="t-hablemos">¿Lo vemos con lo tuyo adentro?</h2>
@@ -293,7 +298,7 @@
 </div></section>
 </main>
 
-<footer class="pie"><div class="in">
+<footer class="pie"><canvas class="hilos" id="hilos" aria-hidden="true"></canvas><div class="in">
   <p><b>0800</b><span class="dato">0800 Commerce · 0800 Content</span></p>
   <p class="dato">La Plata, Buenos Aires · Precios en pesos argentinos</p>
   <p><a href="mailto:hola@0800webs.com">hola@0800webs.com</a></p>
@@ -322,9 +327,10 @@ window.PANEL = {
   };
 window.ESTADO = { ok: ['ok', 'Andando'], cuentas: ['paso', 'Se enciende con tus cuentas'], montaje: ['paso', 'Se arma en el montaje'], content: ['content', 'Con 0800 Content'] };
 window.DESDE = { 1: 'desde Landing', 2: 'desde Catálogo', 3: 'desde Tienda', 4: 'en Plataforma' };</script>
+<script src="bits.js?v=3"></script>
 <script src="rubros.js?v=3"></script>
-<script src="vidrio.js?v=3"></script>
-<script src="portada.js?v=3"></script>
-<script src="barrio.js?v=3"></script>
+<script src="vidrio.js?v=4"></script>
+<script src="portada.js?v=4"></script>
+<script src="barrio.js?v=4"></script>
 </body>
 </html>

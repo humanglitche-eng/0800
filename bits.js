@@ -234,9 +234,18 @@ function enfocar(el, { cada = 1900, nublado = 4 } = {}) {
   const marco = document.createElement('span'); marco.className = 'b-tf-marco'; marco.setAttribute('aria-hidden', 'true');
   marco.innerHTML = '<i></i><i></i><i></i><i></i>'; el.appendChild(marco);
   let i = 0, t0 = 0, sobre = false, visible = false;
+  /* La caja del texto, no la del bloque: una frase que se parte en dos renglones ocupa el ancho entero,
+     y el marco quedaba suelto. Los renglones del texto sí dan la medida justa. */
+  const caja = s => {
+    const rango = document.createRange(); rango.selectNodeContents(s);
+    const rs = [...rango.getClientRects()].filter(q => q.width > 0);
+    if (!rs.length) return s.getBoundingClientRect();
+    const izq = Math.min(...rs.map(q => q.left)), arr = Math.min(...rs.map(q => q.top));
+    return { left: izq, top: arr, width: Math.max(...rs.map(q => q.right)) - izq, height: Math.max(...rs.map(q => q.bottom)) - arr };
+  };
   const poner = n => {
     i = n; spans.forEach((s, k) => s.classList.toggle('b-activo', k === n));
-    const r = spans[n].getBoundingClientRect(), b = el.getBoundingClientRect();
+    const r = caja(spans[n]), b = el.getBoundingClientRect();
     marco.style.transform = `translate(${r.left - b.left}px,${r.top - b.top}px)`;
     marco.style.width = r.width + 'px'; marco.style.height = r.height + 'px';
   };

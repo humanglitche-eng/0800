@@ -127,11 +127,11 @@
   }
 
   /* ── portfolio: por defecto, lo que está en vivo ── */
-  var filtro = $('#filtro');
+  var filtro = $('#filtro'), croma = null;
   function filtrar(cual) { $$('#obras .obra').forEach(function (li) { li.hidden = cual !== 'todas' && li.getAttribute('data-estado') !== cual; }); }
   if (filtro) {
     VD.tabs(filtro);
-    filtro.addEventListener('vd:cambio', function (e) { filtrar(e.detail.el.getAttribute('data-filtro')); });
+    filtro.addEventListener('vd:cambio', function (e) { filtrar(e.detail.el.getAttribute('data-filtro')); if (croma) croma.colocar(); });
     filtrar('vivo');
   }
 
@@ -154,8 +154,12 @@
   }).join('');
 
   /* ── «Tengo una hamburguesería / una tienda de ropa…» en el botón de la entrada ── */
-  var rota = $('#tengo-rota'), tengo = $('#tengo');
-  if (rota && R.length && !QUIETO) {
+  var rota = $('#tengo-rota'), tengo = $('#tengo'), B = window.BITS;
+  if (rota && R.length && B) {
+    /* RotatingText: la palabra sale por arriba y entra la otra por abajo; la primera es la que ya estaba escrita */
+    var destinos = [tengo.getAttribute('href')].concat(R.map(function (r) { return '#' + r.slug; }));
+    B.rotar(rota, [rota.textContent].concat(R.map(function (r) { return r.rota; })), { cada: 2200, alCambiar: function (i) { tengo.setAttribute('href', destinos[i]); } });
+  } else if (rota && R.length && !QUIETO) {
     var k = -1;
     setInterval(function () {
       if (doc.hidden || scrollY > innerHeight) return;
@@ -183,6 +187,40 @@
     addEventListener('scroll', function () { if (!pend) pend = requestAnimationFrame(espiar); }, { passive: true });
     addEventListener('resize', espiar);
     espiar();
+  }
+
+  /* ── React Bits (bits.js, con su aviso de licencia): las piezas que van sobre el vidrio ──
+     Si bits.js no cargó, la página queda igual de usable: esto es todo movimiento, nada de contenido. */
+  if (B) {
+    var con = function (sel, fn) { var el = $(sel); if (el) fn(el); };
+    /* los encabezados entran con su propia animación: el bloque ya no sube entero */
+    $$('.cabeza > .sube').forEach(function (el) { el.classList.remove('sube'); });
+    $$('.rotulo').forEach(function (el) { B.descifrar(el); });                                             /* DecryptedText */
+    $$('.cabeza h2, .cierre h2').forEach(function (el) { if (el.id !== 't-como') B.partirLetras(el); });   /* SplitText */
+    $$('.cabeza .lede, .cierre .lede').forEach(function (el) { if (!el.closest('#como')) B.desenfocar(el, { paso: 16 }); });   /* BlurText */
+    con('#t-como', function (el) { B.enfocar(el); });                                                      /* TrueFocus */
+    con('#como .lede', function (el) { B.revelarScroll(el); });                                            /* ScrollReveal */
+    con('.br-tramo .lede', function (el) { B.proximidad(el); });                                           /* VariableProximity */
+    con('.cierre .tel', function (el) { B.descifrar(el, { juego: '0123456789' }); });
+    con('.vd-desliza-txt', B.brilloTexto);                                                                 /* ShinyText */
+    con('#tira', function (el) { B.velocidad(el); });                                                      /* ScrollVelocity */
+    con('#gigante', function (el) { el.classList.add('b-presion'); B.presion(el); });                      /* TextPressure */
+
+    B.chispas();                                                                                           /* ClickSpark */
+    $$('.nav .btn, #r-wa, .cierre .acciones .btn, .pn-cta .btn, .pp-izq .btn').forEach(function (el) { B.iman(el); });   /* Magnet */
+    $$('#r-wa, .cierre .acciones .btn').forEach(function (el) { B.estrella(el, { fuera: true, vel: 5 }); });             /* StarBorder */
+    $$('.pasos > .vd, .vd.ficha, .mes .vd, .recorrido .vd, .condiciones .vd, .tambien .vd').forEach(function (el) { B.foco(el); });   /* SpotlightCard */
+    $$('#obras .obra').forEach(function (li) {
+      var f = $('.foto', li), vivo = li.getAttribute('data-estado') === 'vivo';
+      B.reflejo(li);                                                                                       /* GlareHover */
+      if (!f) return;
+      f.setAttribute('data-croma', '');
+      B.inclinar(f, { amp: 7, escala: 1.02, leyenda: vivo ? 'Abrir ↗' : 'Pedir invitación ↗', contenedor: li });   /* TiltedCard */
+      li.addEventListener('pointermove', function (e) { var r = li.getBoundingClientRect(); li.classList.toggle('tip-izq', e.clientX - r.left > r.width / 2); });
+    });
+    if (B.FINO) con('#obras', function (el) { croma = B.croma(el, { radio: 320 }); });                      /* ChromaGrid */
+    con('#puntos', function (cv) { B.puntos(cv, { gap: 28 }); });                                          /* DotGrid */
+    con('#hilos', function (cv) { B.hilos(cv, { lineas: 28, amplitud: 1.1 }); });                          /* Threads */
   }
 
   VD.revelar();
