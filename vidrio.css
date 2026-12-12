@@ -1,0 +1,127 @@
+/* ═══════════════════════════════════════════════════════════
+   vidrio.css — las piezas de vidrio de la portada de 0800.
+   Código propio. La idea sale de liquidglass.onemorethink.dev (librería para React): acá no se usa su código.
+
+   .vd            la superficie: tinte + esmerilado + brillo de borde. Sirve sola, en cualquier navegador.
+   [data-liq]     además dobla lo que tiene atrás (lo enciende vidrio.js, solo en Chromium de escritorio):
+                  tarjeta · barra · boton · lente
+   .vd-btn        botón de vidrio          .vd-tabs      pestañas: la elegida es una lente que viaja
+   .vd-acc        acordeón: píldoras que se abren en tarjeta
+   .vd-rod        cifra que rueda          .vd-desliza   «deslizá para…» (también es un enlace normal)
+   .estado        chapita de estado: ok · paso · aun · content
+   .sube          entra al llegar con el scroll
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  --vd-tinte:rgba(15,17,38,.5);
+  --vd-luz:rgba(255,255,255,.3);
+  --vd-borde:rgba(255,255,255,.1);
+  --vd-r:26px;
+  --vd-blur:18px;
+}
+.vd{position:relative;border-radius:var(--vd-r);background:var(--vd-tinte);
+  -webkit-backdrop-filter:blur(var(--vd-blur)) saturate(1.7);backdrop-filter:blur(var(--vd-blur)) saturate(1.7);
+  box-shadow:inset 0 1px 0 var(--vd-luz),inset 0 0 0 1px var(--vd-borde),inset 0 -10px 18px -12px rgba(255,255,255,.14),0 26px 50px -26px rgba(0,0,8,.75)}
+/* el filo: una línea de luz que entra por arriba a la izquierda y sale por abajo a la derecha */
+.vd::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.07) 28%,rgba(255,255,255,.03) 64%,rgba(255,255,255,.36));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.vd{--vd-tinte:rgba(15,17,38,.92)}}
+@media (prefers-reduced-transparency:reduce){.vd{--vd-tinte:rgba(15,17,38,.96);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.vd-svg{position:absolute;width:0;height:0;overflow:hidden}
+
+/* ── botón de vidrio ── */
+.vd-btn{--vd-tinte:rgba(244,243,240,.1);--vd-blur:10px;display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:12px 22px;border-radius:999px;
+  color:var(--papel);text-decoration:none;font:600 15px/1 var(--f);cursor:pointer;transition:scale .22s cubic-bezier(.3,1.5,.5,1),background-color .2s}
+@media (hover:hover){.vd-btn:hover{scale:1.04;--vd-tinte:rgba(244,243,240,.17)}}
+.vd-btn:active{scale:.97}
+.vd-btn .fl{color:var(--lima)}
+
+/* ── pestañas: la elegida es una lente que viaja de una a otra ── */
+.vd-tabs{position:relative;display:inline-flex;max-width:100%;min-width:0;padding:5px;gap:2px;border-radius:999px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;vertical-align:top}
+.vd-tabs::-webkit-scrollbar{display:none}
+.vd-tabs::before{content:none}
+.vd-tabs:not(.vd){background:rgba(6,7,20,.42);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 2px 6px rgba(0,0,0,.35)}
+.vd-tabs>button,.vd-tabs>a{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;
+  color:rgba(244,243,240,.7);font:600 15px/1 var(--f);white-space:nowrap;text-decoration:none;transition:color .25s}
+.vd-tabs.chico>button{min-height:38px;padding:8px 14px;font-size:13.5px}
+.vd-tabs>button span,.vd-tabs>a span{font:400 11px/1 var(--m);color:var(--lima)}
+.vd-tabs>[aria-selected="true"],.vd-tabs>[aria-pressed="true"],.vd-tabs>[aria-current]{color:#fff}
+@media (hover:hover){.vd-tabs>button:hover,.vd-tabs>a:hover{color:#fff}}
+.vd-tabs>:focus-visible{outline-offset:-3px}
+.vd-lente{position:absolute;left:0;top:0;z-index:0;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .2s;
+  background:rgba(244,243,240,.17);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 0 0 1px rgba(255,255,255,.16),inset 0 -6px 10px -6px rgba(255,255,255,.22),0 8px 18px -8px rgba(0,0,0,.65)}
+/* con vidrio de verdad la lente va ENCIMA de las letras: lo que pasa por debajo se agranda */
+.vd-liq .vd-lente{z-index:2;background:rgba(244,243,240,.1)}
+.vd-lente.fuera{z-index:3}
+/* adentro de una tarjeta de vidrio la lente solo ve la pista: tiene que ser opaca para que la letra no se vea doble */
+.vd-liq .vd-tabs:not(.vd){background:#0b0c20}
+
+/* ── acordeón: cada fila es una píldora que se abre en tarjeta ── */
+.vd-acc{display:flex;flex-direction:column;gap:8px}
+.vd-acc.en-dos{flex-direction:row;align-items:flex-start;gap:8px 12px}
+.vd-acc-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px}
+.vd-acc-it{--vd-r:26px;--vd-tinte:rgba(15,17,38,.44);--vd-blur:14px;transition:background-color .3s}
+.vd-acc-it.abierto{--vd-tinte:rgba(15,17,38,.62)}
+.vd-acc-it h4{margin:0;font:inherit}
+.vd-acc-it button{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;width:100%;min-height:52px;padding:9px 14px 9px 18px;border-radius:26px;text-align:left}
+.vd-acc-it .n{font:700 12px/1 var(--m);color:var(--lima);min-width:2ch}
+.vd-acc-it .t{font:700 16.5px/1.2 var(--f);letter-spacing:-.005em}
+.vd-acc-it .t small{display:block;margin-bottom:3px;font:400 10px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--mute-o)}
+.vd-acc-it .mas{position:relative;width:28px;height:28px;border-radius:50%;background:rgba(244,243,240,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:rotate .35s cubic-bezier(.3,1.4,.5,1),background-color .25s}
+.vd-acc-it .mas::before,.vd-acc-it .mas::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:var(--papel);border-radius:1px}
+.vd-acc-it .mas::after{rotate:90deg}
+.vd-acc-it.abierto .mas{rotate:135deg;background:var(--lima)}
+.vd-acc-it.abierto .mas::before,.vd-acc-it.abierto .mas::after{background:var(--tinta)}
+.vd-acc-c>div{min-height:0}
+.vd-acc-c p{padding:2px 20px 18px 18px;font-size:15.5px;line-height:1.5;color:var(--dim-o)}
+.vd-acc-c .chips{padding:0 20px 18px 18px;margin-top:-6px}
+.vd-js .vd-acc-c{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+.vd-js .vd-acc-c>div{overflow:hidden;visibility:hidden;transition:visibility 0s .45s}
+.vd-js .vd-acc-it.abierto .vd-acc-c{grid-template-rows:1fr}
+.vd-js .vd-acc-it.abierto .vd-acc-c>div{visibility:visible;transition:visibility 0s}
+@media (max-width:860px){.vd-acc.en-dos{flex-direction:column}.vd-acc-col{flex:none;width:100%}
+  .vd-acc-it button{grid-template-columns:auto minmax(0,1fr) auto;row-gap:6px}.vd-acc-it .estado{grid-column:2;grid-row:2;justify-self:start}.vd-acc-it .mas{grid-column:3;grid-row:1}}
+
+/* ── chapita de estado ── */
+.estado{display:inline-flex;align-items:center;gap:7px;padding:6px 10px 6px 9px;border-radius:999px;white-space:nowrap;
+  font:700 10.5px/1.2 var(--m);letter-spacing:.07em;text-transform:uppercase;color:var(--papel);background:rgba(244,243,240,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.13)}
+.estado::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--lima)}
+.estado.ok{color:var(--lima)}
+.estado.ok::before{box-shadow:0 0 0 3px rgba(201,247,60,.2)}
+.estado.paso::before{background:none;box-shadow:inset 0 0 0 1.5px var(--lima)}
+.estado.aun{color:var(--mute-o)}
+.estado.aun::before{background:none;box-shadow:inset 0 0 0 1.5px var(--mute-o)}
+.estado.content::before{background:var(--papel)}
+
+/* ── cifra que rueda ── */
+.vd-rod{display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap}
+.vd-rod-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vd-rod-v{display:inline-flex;align-items:flex-end}
+.vd-rod-c{display:inline-block;height:1.05em;line-height:1.05em;overflow:hidden}
+.vd-rod-t{display:block;will-change:transform}
+.vd-rod-t b{display:block;height:1.05em;font:inherit}
+
+/* ── deslizá para… ── */
+.vd-desliza{--vd-x:0px;--vd-p:0;--vd-tinte:rgba(15,17,38,.56);display:flex;align-items:center;position:relative;width:min(100%,430px);height:66px;padding:6px;border-radius:999px;
+  color:var(--papel);text-decoration:none;-webkit-user-select:none;user-select:none;overflow:hidden}
+.vd-desliza::after{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:calc(54px + var(--vd-x));border-radius:999px;background:linear-gradient(90deg,rgba(201,247,60,.05),rgba(201,247,60,.38));pointer-events:none}
+.vd-desliza-txt{position:absolute;inset:0;display:grid;place-items:center;padding:0 22px 0 66px;font:600 15px/1.15 var(--f);text-align:center;opacity:calc(1 - var(--vd-p)*1.6);
+  background:linear-gradient(100deg,rgba(244,243,240,.62) 35%,#fff 50%,rgba(244,243,240,.62) 65%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:vd-brillo 3.2s linear infinite}
+@keyframes vd-brillo{from{background-position:120% 0}to{background-position:-130% 0}}
+.vd-desliza-perilla{position:relative;z-index:1;flex:none;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--lima);color:var(--tinta);font:800 21px/1 var(--f);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -8px 12px -8px rgba(0,0,0,.3),0 8px 18px -6px rgba(0,0,0,.6);translate:var(--vd-x) 0;cursor:grab;touch-action:none}
+.vd-desliza-perilla:active{cursor:grabbing}
+.vd-desliza.suelta .vd-desliza-perilla{transition:translate .45s cubic-bezier(.3,1.4,.5,1)}
+.vd-desliza.suelta::after{transition:width .45s cubic-bezier(.3,1.4,.5,1)}
+.vd-desliza.hecho .vd-desliza-perilla{background:var(--papel)}
+
+/* ── entrar al llegar ── */
+.vd-js .sube{opacity:0;translate:0 20px;transition:opacity .7s cubic-bezier(.2,.7,.2,1),translate .7s cubic-bezier(.2,.7,.2,1)}
+.vd-js .sube.ya{opacity:1;translate:none}
+.vd-js .sube:nth-child(2){transition-delay:.06s}.vd-js .sube:nth-child(3){transition-delay:.12s}.vd-js .sube:nth-child(4){transition-delay:.18s}
+
+@media (prefers-reduced-motion:reduce){
+  .vd-js .sube{opacity:1;translate:none;transition:none}
+  .vd-desliza-txt{animation:none}
+  .vd-btn,.vd-acc-it .mas,.vd-js .vd-acc-c,.vd-lente{transition:none}
+}

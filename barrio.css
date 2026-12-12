@@ -1,0 +1,96 @@
+/* ═══════════════════════════════════════════════════════════
+   El barrio — entrada de la portada con el elenco, de noche.
+   El scroll elige uno de 180 cuadros (img/barrio/h|v/NNN.webp): la cámara va de la cuadra
+   a la vereda, entra al almacén y termina en el mostrador. Los carteles de los vecinos y
+   los textos son HTML, pegados a la imagen cuadro por cuadro (barrio.js + h.json / v.json).
+   Sin JavaScript queda el primer cuadro con el texto de siempre.
+   ═══════════════════════════════════════════════════════════ */
+.barrio{position:relative;background:var(--tinta);color:var(--papel)}
+.br-fija{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--tinta)}
+.barrio.vivo .br-fija{position:sticky;top:0}
+.br-quieta img,.br-lienzo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.br-lienzo{opacity:0;transition:opacity .35s ease-out}
+.barrio.pintado .br-lienzo{opacity:1}
+
+/* velos: abajo siempre (ahí va el texto); adentro del almacén, que es claro, se refuerza la esquina */
+.br-velo{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,var(--tinta) 0%,rgba(11,11,13,.9) 22%,rgba(11,11,13,.5) 46%,rgba(11,11,13,0) 66%)}
+.br-velo::after{content:"";position:absolute;inset:0;opacity:var(--adentro,0);
+  background:radial-gradient(120% 95% at 0% 100%,rgba(11,11,13,.94) 0%,rgba(11,11,13,.8) 32%,rgba(11,11,13,.34) 58%,rgba(11,11,13,0) 78%)}
+.br-flash{position:absolute;inset:0;pointer-events:none;background:var(--papel);opacity:0}
+
+/* ── los rubros, pinchados arriba de cada vecino ── */
+.br-chips{list-style:none;margin:0;padding:0;display:none}
+.barrio.con-js .br-chips{display:block}
+.br-chips li{position:absolute;left:0;top:0;opacity:0;visibility:hidden;transition:opacity .18s linear,visibility 0s .18s}
+.br-chips li.ve{opacity:1;visibility:visible;transition:opacity .18s linear}
+.br-chips li>*{position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 11px 7px;border-radius:10px;white-space:nowrap;
+  background:var(--lima);color:var(--tinta);text-decoration:none;font:400 9.5px/1.1 var(--m);letter-spacing:.08em;text-transform:uppercase;
+  box-shadow:0 0 0 2px var(--tinta),0 6px 18px rgba(0,0,0,.45);transform:translate(-50%,calc(-100% - 12px));transition:scale .16s ease-out}
+.br-chips li>* b{font:800 13px/1.05 var(--f);letter-spacing:-.01em;text-transform:none}
+.br-chips li>* i{font-style:normal}
+.br-chips li>*::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:var(--lima);transform:translateX(-50%) rotate(45deg);box-shadow:2px 2px 0 var(--tinta)}
+.br-chips li:nth-child(even)>*{transform:translate(-50%,calc(-100% - 32px))}
+@media (hover:hover){.br-chips a:hover{scale:1.07}}
+.br-chips a:focus-visible{outline:2px solid var(--papel);outline-offset:3px}
+
+/* ── las notas de adentro: la caja y el celular ── */
+.br-nota{position:absolute;left:0;top:0;margin:0;opacity:0;visibility:hidden;pointer-events:none}
+.br-nota span{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 26px));white-space:nowrap;padding:6px 10px 7px;border-radius:7px;
+  background:var(--tinta);color:var(--lima);box-shadow:inset 0 0 0 1px var(--lima),0 6px 18px rgba(0,0,0,.4);font:400 11px/1.1 var(--m);letter-spacing:.1em;text-transform:uppercase}
+.br-nota::before{content:"";position:absolute;left:-.5px;top:-26px;width:1px;height:22px;background:var(--lima)}
+.br-nota::after{content:"";position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--lima);box-shadow:0 0 0 2px var(--tinta)}
+
+/* ── los textos: uno por parada, todos en el mismo lugar ── */
+.br-textos{position:absolute;z-index:2;left:max(20px,calc((100% - 1200px)/2 + 20px));right:20px;bottom:clamp(40px,6.5vh,64px);pointer-events:none}
+.br-tramo{max-width:1040px;pointer-events:auto}
+.br-tramo+.br-tramo{display:none}
+/* ojo: el tramo no lleva opacidad propia (la llevan sus hijos, desde barrio.js): con opacidad el vidrio de los botones dejaría de ver la escena */
+.barrio.vivo .br-tramo{position:absolute;left:0;bottom:0;display:block;width:100%}
+.barrio.vivo .br-tramo.fuera{visibility:hidden;pointer-events:none}
+.br-rotulo{margin:0;font:400 12px/1.4 var(--m);letter-spacing:.24em;text-transform:uppercase;color:var(--lima)}
+.barrio h1{margin-top:10px;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.32em}
+.barrio h1 .gesto{font:400 clamp(44px,5.8vw,88px)/.9 var(--p,'Pirata One',serif);color:var(--lima);white-space:nowrap}
+.barrio h1 .bajada{font:900 clamp(27px,3.4vw,52px)/.95 var(--f);font-stretch:112%;text-transform:uppercase;letter-spacing:-.035em;white-space:nowrap}
+.br-tit{margin:10px 0 0;max-width:17ch;font:900 clamp(32px,4.3vw,62px)/.94 var(--f);font-stretch:112%;text-transform:uppercase;letter-spacing:-.035em;text-wrap:balance}
+.barrio .br-tramo .lede{max-width:54ch;margin-top:12px;font-size:clamp(17px,1.4vw,19px);color:var(--dim-o,rgba(244,243,240,.78))}
+.barrio .acciones{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.barrio .vd-btn #tengo-rota{color:var(--lima)}
+.br-precio{font:700 13px/1.3 var(--m);letter-spacing:.02em;color:var(--papel)}
+
+/* ── abajo a la derecha: el aviso de bajar y las cuatro paradas, en una barra de vidrio con lente ── */
+.br-pie{position:absolute;z-index:3;right:max(20px,calc((100% - 1200px)/2 + 20px));bottom:clamp(20px,3.4vh,34px);display:none;flex-direction:column;align-items:flex-end;gap:2px}
+.barrio.vivo .br-pie{display:flex}
+.br-pasos{--vd-tinte:rgba(15,17,38,.42);--vd-blur:12px}
+.br-seguir{margin:0;min-height:36px;display:flex;align-items:center;color:var(--papel);text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.br-seguir a{color:inherit;text-decoration:none;display:inline-block;padding:8px 0}
+.br-seguir a:hover{color:var(--lima)}
+.br-seguir [hidden]{display:none}
+@media (max-width:1100px) and (min-aspect-ratio:9/10){.br-pasos{display:none}}
+
+/* ── teléfono: los cuadros son verticales y el texto ocupa el tercio de abajo ── */
+@media (max-aspect-ratio:9/10){
+  .br-velo{background:linear-gradient(to top,var(--tinta) 0%,rgba(11,11,13,.93) 26%,rgba(11,11,13,.6) 46%,rgba(11,11,13,0) 64%)}
+  .br-velo::after{background:linear-gradient(to top,rgba(11,11,13,.9) 0%,rgba(11,11,13,.7) 34%,rgba(11,11,13,0) 62%)}
+  .br-chips li>*{padding:4px 7px 5px;border-radius:8px;transform:translate(-50%,calc(-100% - 9px))}
+  .br-chips li>* i{display:none}
+  .br-chips li>* b{font-size:11px}
+  .br-chips li:nth-child(even)>*{transform:translate(-50%,calc(-100% - 9px))}
+  .br-chips li:nth-child(4n+3)>*{transform:translate(-50%,calc(-100% - 31px))}
+  .br-chips li.abajo>*{transform:translate(-50%,11px)}
+  .br-chips li.abajo:nth-child(4n)>*{transform:translate(-50%,33px)}
+  .br-chips li.abajo>*::after{bottom:auto;top:-5px;box-shadow:-2px -2px 0 var(--tinta)}
+  .br-nota span{font-size:10px;padding:5px 8px 6px}
+  .br-textos{bottom:100px}
+  .br-tramo:first-child .br-rotulo{display:none}
+  .barrio h1{margin-top:0;row-gap:4px}
+  .barrio h1 .gesto{font-size:clamp(32px,10.3vw,50px)}
+  .barrio h1 .bajada{font-size:clamp(17px,5.5vw,28px)}
+  .br-tit{font-size:clamp(29px,8.6vw,40px);max-width:13ch}
+  .barrio .br-tramo .lede{font-size:15px;line-height:1.4;margin-top:10px}
+  .barrio .acciones{margin-top:14px;gap:10px}
+  .br-pie{left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));align-items:center}
+  .br-seguir{font-size:11px;min-height:30px}
+  .br-pasos{max-width:100%}
+}
+@media (prefers-reduced-motion:reduce){.br-chips li,.br-chips li>*,.br-lienzo{transition:none}}

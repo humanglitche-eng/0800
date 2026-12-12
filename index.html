@@ -22,621 +22,87 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Pirata+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bits.css?v=2">
+<link rel="stylesheet" href="vidrio.css?v=3">
+<link rel="stylesheet" href="portada.css?v=3">
+<link rel="stylesheet" href="barrio.css?v=3">
+<link rel="preload" as="fetch" crossorigin href="img/barrio/h.json" media="(min-aspect-ratio:9/10)">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"0800","url":"https://0800webs.com/","email":"hola@0800webs.com","telephone":"+54 9 221 317-2949","areaServed":"La Plata, Buenos Aires, Argentina","logo":"https://0800webs.com/favicon-192.png"}
 </script>
+<script>document.documentElement.classList.add('vd-js');setTimeout(function(){if(!window.VD)document.documentElement.classList.remove('vd-js')},4000)</script>
 <!--
-  0800 — la home es el catálogo de las dos líneas (Commerce y Content) y el
-  portfolio. Piel: el canon azul del manual de marca
-  (proyectos/0800webs/marca/manual.md del vault). Precios: en pesos, lista de
-  octubre de 2026 (Commerce en cuatro variantes, Content en tres planes);
-  reemplazan a los USD de los documentos de cada línea
-  (proyectos/0800webs/negocio/0800-commerce y 0800-content). Lo que se toca
-  seguido está en CFG, al final.
-  Por rubro (07/11/2026): la sección «Por rubro» y el menú «¿Qué tenés?» se
-  arman desde rubros.js. Las animaciones son componentes de React Bits
-  portados a JS plano en bits.js / bits.css (con su aviso de licencia).
+  0800 — la portada. La entrada es el recorrido de noche por el barrio (barrio.css/js, cuadros en
+  img/barrio/); el resto va sobre vidrio (vidrio.css/js = las piezas; portada.css/js = las secciones)
+  con los fondos del mismo mundo. Los textos y precios son los de la portada anterior, vueltos a maquetar.
+  Las piezas de vidrio son código propio, inspiradas en liquidglass.onemorethink.dev (que es para React):
+  acá no se usa su código.
 -->
-<style>
-:root{
-  --tinta:#0b0b0d; --papel:#f4f3f0; --blanco:#fff;
-  --azul:#2b3cff;  /* señal sobre claro; nunca sobre tinta */
-  --lima:#c9f73c;  /* acento sobre oscuro; nunca texto sobre papel */
-  --dim:rgba(11,11,13,.66); --mute:rgba(11,11,13,.52); --linea:rgba(11,11,13,.14);
-  --dim-o:rgba(244,243,240,.72); --mute-o:rgba(244,243,240,.56); --linea-o:rgba(244,243,240,.16);
-  --f:'Archivo',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --m:'Space Mono',ui-monospace,Menlo,monospace;
-  --p:'Pirata One',Georgia,serif;
-  --r:4px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
-body{background:var(--papel);color:var(--tinta);font:400 17px/1.55 var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-img{display:block;max-width:100%;height:auto}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--azul);outline-offset:3px}
-.oscura :focus-visible,.nav :focus-visible{outline-color:var(--lima)}
-.in{max-width:1200px;margin:0 auto;padding:0 20px}
-.saltar{position:absolute;left:12px;top:-60px;z-index:50;background:var(--lima);color:var(--tinta);padding:10px 14px;font:700 14px var(--m);text-decoration:none}
-.saltar:focus{top:12px}
-
-/* tipografía */
-.rotulo{font:400 12px/1.4 var(--m);letter-spacing:.24em;text-transform:uppercase;color:var(--azul)}
-.oscura .rotulo{color:var(--lima)}
-h2{font:900 clamp(36px,6vw,76px)/.94 var(--f);text-transform:uppercase;letter-spacing:-.03em;margin:14px 0 0;max-width:15ch;text-wrap:balance}
-h3{font:800 20px/1.15 var(--f);letter-spacing:-.01em}
-.lede{font-size:clamp(18px,1.6vw,21px);line-height:1.45;max-width:46ch;margin-top:22px}
-.dim{color:var(--dim)} .oscura .dim{color:var(--dim-o)}
-.dato{font:400 12px/1.5 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.oscura .dato{color:var(--mute-o)}
-
-/* botones */
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 20px;border-radius:var(--r);
-  background:var(--tinta);color:var(--papel);font:700 15px/1.2 var(--f);text-decoration:none;letter-spacing:.01em;
-  transition:transform .15s ease,background-color .15s ease}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(0)}
-.btn .fl{font-family:var(--m);transition:transform .2s ease}
-.btn:hover .fl{transform:translateX(3px)}
-.oscura .btn{background:var(--lima);color:var(--tinta)}
-.btn.borde{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
-.oscura .btn.borde{background:transparent;color:var(--papel)}
-.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-
-/* nav */
-.nav{position:sticky;top:0;z-index:30;background:rgba(11,11,13,.92);color:var(--papel);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--linea-o)}
-.nav .in{display:flex;align-items:center;gap:28px;height:60px}
-.logo{display:flex;align-items:baseline;gap:12px;text-decoration:none}
-.logo b{font:900 26px/1 var(--f);letter-spacing:-.03em}
-.logo span{font:400 10.5px/1 var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mute-o)}
-.nav ul{display:flex;gap:24px;list-style:none;margin-left:auto}
-.nav ul a{font:500 15px var(--f);text-decoration:none;color:var(--dim-o);transition:color .15s}
-.nav ul a:hover{color:var(--papel)}
-.nav .btn{min-height:38px;padding:8px 14px;font-size:14px;background:var(--lima);color:var(--tinta)}
-@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
-@media(max-width:400px){.logo span{display:none}}
-
-/* hero */
-.hero{position:relative;background:var(--tinta);color:var(--papel);overflow:hidden;isolation:isolate}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;
-  background:radial-gradient(60% 70% at 78% 40%,rgba(201,247,60,.16),transparent 70%),radial-gradient(40% 50% at 95% 90%,rgba(43,60,255,.22),transparent 70%)}
-.hero .in{padding-top:clamp(56px,9vw,120px);padding-bottom:40px}
-.hero h1{margin-top:18px}
-.hero h1 .gesto{display:block;font:400 clamp(52px,9.4vw,124px)/.9 var(--p);color:var(--lima);letter-spacing:0}
-.hero h1 .bajada{display:block;font:900 clamp(34px,6.2vw,84px)/.92 var(--f);text-transform:uppercase;letter-spacing:-.035em;margin-top:6px}
-.hero .lede{color:var(--dim-o);max-width:40ch}
-.lineas{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin-top:44px;background:var(--linea-o);border:1px solid var(--linea-o);border-radius:var(--r);overflow:hidden;max-width:880px}
-.linea{display:block;position:relative;padding:22px 22px 24px;background:rgba(11,11,13,.84);text-decoration:none;transition:background-color .2s}
-.linea:hover{background:rgba(24,24,28,.94)}
-.linea .dato{color:var(--lima)}
-.linea strong{display:block;font:900 clamp(24px,2.6vw,32px)/1 var(--f);letter-spacing:-.02em;margin-top:10px}
-.linea p{color:var(--dim-o);margin-top:8px;font-size:16px;line-height:1.4}
-.linea .precio{display:block;margin-top:16px;font:700 14px/1.3 var(--m);letter-spacing:.02em}
-.linea .fl{position:absolute;right:20px;top:20px;font:400 18px var(--m);color:var(--lima);transition:transform .2s}
-.linea:hover .fl{transform:translate(3px,3px)}
-.hero .nota{margin-top:30px;max-width:56ch}
-@media(max-width:700px){.lineas{grid-template-columns:1fr}}
-
-/* tira lima: el único bloque lima de la página */
-.tira{background:var(--lima);color:var(--tinta);overflow:hidden;border-block:1px solid var(--tinta)}
-.tira ul{display:flex;gap:44px;list-style:none;padding:14px 0;width:max-content;animation:tira 38s linear infinite}
-.tira li{font:700 13px/1 var(--m);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
-.tira li::before{content:"✳";margin-right:44px}
-@keyframes tira{to{transform:translateX(-50%)}}
-
-/* secciones */
-.sec{padding:clamp(72px,10vw,128px) 0}
-.sec.oscura{background:var(--tinta);color:var(--papel)}
-.sec.blanca{background:var(--blanco)}
-.cabeza{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
-.cabeza .lede{margin-top:0}
-.cabeza.ancha{grid-template-columns:1fr;gap:0}
-.cabeza.ancha h2{max-width:22ch}
-.cabeza.ancha .lede{margin-top:22px}
-@media(max-width:860px){.cabeza{grid-template-columns:1fr;gap:0}.cabeza .lede{margin-top:22px}}
-.subtit{margin-top:72px;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px}
-.subtit h3{font:900 clamp(26px,3.2vw,38px)/1 var(--f);text-transform:uppercase;letter-spacing:-.02em}
-
-/* commerce: el recorrido de una venta */
-.recorrido{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;margin-top:56px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-.recorrido > div{padding:24px 4px}
-.recorrido .flecha{align-self:center;font:400 22px var(--m);color:var(--azul);padding:0 18px}
-.recorrido ul{list-style:none;margin-top:12px}
-.recorrido li{padding:5px 0;font-size:16px;line-height:1.35}
-.recorrido li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--azul);margin:0 10px 2px 0;vertical-align:middle}
-@media(max-width:860px){.recorrido{grid-template-columns:1fr}.recorrido .flecha{transform:rotate(90deg);padding:0 4px;justify-self:start}}
-
-/* commerce: módulos */
-.grupo{font:400 12px/1.4 var(--m);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);padding:28px 0 10px}
-.mod{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr) 250px;gap:24px;padding:20px 0;border-top:1px solid var(--linea);align-items:start}
-.mod .n{font:700 13px var(--m);color:var(--azul);display:block;margin-bottom:4px}
-.mod h4{font:800 21px/1.15 var(--f);letter-spacing:-.01em}
-.mod p{color:var(--dim);font-size:16.5px;line-height:1.5}
-.estado{justify-self:end;display:inline-block;font:700 11px/1.3 var(--m);letter-spacing:.08em;text-transform:uppercase;padding:7px 10px;border-radius:2px;white-space:nowrap}
-.estado.ok{background:var(--tinta);color:var(--lima)}
-.estado.paso{box-shadow:inset 0 0 0 1.5px var(--azul);color:var(--azul)}
-.estado.aparte{box-shadow:inset 0 0 0 1.5px var(--mute);color:var(--dim)}
-@media(max-width:860px){.mod{grid-template-columns:1fr;gap:8px}.estado{justify-self:start}}
-
-/* commerce: el panel */
-.panel3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-.ficha{background:var(--blanco);border:1px solid var(--linea);border-radius:var(--r);padding:24px}
-.ficha .dato{color:var(--azul)}
-.ficha h4{font:800 20px/1.2 var(--f);margin-top:10px}
-.ficha p{color:var(--dim);margin-top:10px;font-size:16px;line-height:1.5}
-@media(max-width:860px){.panel3{grid-template-columns:1fr}}
-.sin-vueltas{margin-top:28px;border-left:3px solid var(--azul);padding:4px 0 4px 18px;max-width:72ch;color:var(--dim);font-size:16px}
-.sin-vueltas b{color:var(--tinta)}
-
-/* bloque de precio (tinta dentro de una sección clara) */
-.precio-bloque{margin-top:72px;background:var(--tinta);color:var(--papel);border-radius:var(--r);padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
-.cifras{display:flex;flex-wrap:wrap;gap:22px 32px;align-items:flex-end;margin-top:22px}
-.cifra b{display:block;font:700 clamp(28px,3.2vw,40px)/1 var(--m);letter-spacing:-.04em;color:var(--lima);margin-top:8px;white-space:nowrap}
-.cifra small{display:block;font:400 13px/1.3 var(--m);color:var(--dim-o);margin-top:6px}
-.condiciones{list-style:none}
-.condiciones li{padding:10px 0;border-top:1px solid var(--linea-o);color:var(--dim-o);font-size:16px;line-height:1.45}
-.condiciones li:first-child{border-top:0;padding-top:0}
-.condiciones b{color:var(--papel);font-weight:700}
-@media(max-width:860px){.precio-bloque{grid-template-columns:1fr}}
-/* commerce: las cuatro variantes van dentro del bloque de precio */
-.precio-bloque.variantes{display:block;margin-top:28px}
-.variantes-pie{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:40px;padding-top:32px;border-top:1px solid var(--linea-o)}
-@media(max-width:860px){.variantes-pie{grid-template-columns:1fr}}
-
-/* content: familias */
-.familias{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:56px;background:var(--linea-o);border:1px solid var(--linea-o);border-radius:var(--r);overflow:hidden}
-.familia{background:var(--tinta);padding:26px 24px 28px}
-.familia .dato{color:var(--lima)}
-.familia h4{font:800 22px/1.15 var(--f);margin-top:10px}
-.familia p{color:var(--dim-o);font-size:15.5px;line-height:1.5;margin-top:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;list-style:none}
-.chips li{font:400 12px/1 var(--m);letter-spacing:.04em;padding:7px 9px;border-radius:2px;box-shadow:inset 0 0 0 1px var(--linea-o);color:var(--dim-o)}
-@media(max-width:960px){.familias{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.familias{grid-template-columns:1fr}}
-
-/* content: el mes */
-.mes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px;list-style:none}
-.mes li{border-top:2px solid var(--lima);padding-top:16px}
-.mes .dato{color:var(--lima)}
-.mes h4{font:800 19px/1.2 var(--f);margin-top:6px}
-.mes p{color:var(--dim-o);font-size:15.5px;line-height:1.5;margin-top:8px}
-@media(max-width:860px){.mes{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.mes{grid-template-columns:1fr}}
-
-/* content: planes */
-.planes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-.plan{display:flex;flex-direction:column;border:1px solid var(--linea-o);border-radius:var(--r);padding:26px 24px;background:rgba(244,243,240,.035)}
-.plan .dato{color:var(--lima)}
-.plan h4{font:900 34px/1 var(--f);text-transform:uppercase;letter-spacing:-.02em;margin-top:10px}
-.plan > p{color:var(--dim-o);font-size:15.5px;line-height:1.45;margin-top:10px;min-height:3em}
-.plan .abono{margin-top:20px;padding-top:18px;border-top:1px solid var(--linea-o)}
-.plan .abono b{font:700 40px/1 var(--m);letter-spacing:-.04em;color:var(--lima)}
-.plan .abono span{font:400 13px var(--m);color:var(--dim-o);margin-left:6px}
-.plan dl{margin-top:18px;flex:1}
-.plan dl div{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--linea-o);font-size:15.5px}
-.plan dt{color:var(--dim-o)}
-.plan dd{font:700 14px var(--m);text-align:right;white-space:nowrap}
-.plan dd.no{color:var(--mute-o);font-weight:400}
-.plan .btn{margin-top:22px;justify-content:center}
-@media(max-width:960px){.planes{grid-template-columns:1fr;max-width:560px}}
-.planes.cuatro{grid-template-columns:repeat(4,1fr);margin-top:0}
-.planes.cuatro .plan h4{font-size:clamp(24px,2.2vw,28px)}
-.planes.cuatro .abono{white-space:nowrap}
-.planes.cuatro .abono b{font-size:clamp(26px,2.3vw,30px)}
-/* las filas (nombre, para quién, precio, qué incluye) quedan alineadas entre tarjetas */
-@supports (grid-template-rows:subgrid){
-  .planes.cuatro .plan{display:grid;grid-row:span 7;grid-template-rows:subgrid;row-gap:0}
-}
-.plan .setup-var{font:400 13px/1.4 var(--m);color:var(--dim-o);margin-top:8px;min-height:0}
-.plan .incluye{list-style:none;margin-top:18px;flex:1}
-.plan .incluye li{padding:9px 0;border-top:1px solid var(--linea-o);font-size:15px;line-height:1.4}
-.plan .incluye li.base{color:var(--dim-o)}
-@media(max-width:1200px){.planes.cuatro{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:960px){.planes.cuatro{grid-template-columns:1fr}}
-.setup-comun{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;border:1px solid var(--linea-o);border-radius:var(--r);padding:22px 24px}
-.setup-comun > b{font:700 30px/1 var(--m);color:var(--papel);letter-spacing:-.03em;white-space:nowrap}
-.setup-comun p{color:var(--dim-o);font-size:15.5px;line-height:1.5}
-.setup-comun strong{color:var(--papel)}
-@media(max-width:600px){.setup-comun{grid-template-columns:1fr;gap:10px}}
-.reglas{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
-.reglas div{border-top:1px solid var(--linea-o);padding-top:16px}
-.reglas h4{font:800 18px/1.25 var(--f)}
-.reglas p{color:var(--dim-o);font-size:15.5px;line-height:1.5;margin-top:8px}
-@media(max-width:860px){.reglas{grid-template-columns:1fr;gap:20px}}
-
-/* portfolio */
-.filtro{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
-.filtro button{font:700 13px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;padding:12px 14px;border-radius:2px;box-shadow:inset 0 0 0 1.5px var(--linea);color:var(--dim);transition:background-color .15s,color .15s,box-shadow .15s}
-.filtro button:hover{box-shadow:inset 0 0 0 1.5px var(--tinta);color:var(--tinta)}
-.filtro button[aria-pressed="true"]{background:var(--tinta);color:var(--papel);box-shadow:none}
-.filtro button span{font-weight:400;opacity:.7;margin-left:4px}
-.obras{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 20px;margin-top:28px;list-style:none}
-.obra[hidden]{display:none}
-.obra{position:relative}
-.obra a{display:block;text-decoration:none;height:100%}
-.obra .foto{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:var(--r);background:#dcdad4;border:1px solid var(--linea)}
-.obra .foto img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
-.obra a:hover .foto img{transform:scale(1.035)}
-.marca-estado{position:absolute;left:10px;top:10px;font:700 11px/1 var(--m);letter-spacing:.12em;text-transform:uppercase;padding:7px 9px;border-radius:2px}
-.marca-estado.vivo{background:var(--tinta);color:var(--lima)}
-.marca-estado.vivo::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lima);margin-right:7px;vertical-align:0;animation:late 2s ease-in-out infinite}
-.marca-estado.demo{background:var(--papel);color:var(--tinta);box-shadow:0 0 0 1px var(--linea)}
-@keyframes late{50%{opacity:.35}}
-.obra .txt{padding:14px 2px 0}
-.obra h3{display:flex;justify-content:space-between;gap:12px;font:800 20px/1.2 var(--f)}
-.obra h3 .fl{font:400 16px var(--m);color:var(--azul);transition:transform .2s}
-.obra a:hover h3 .fl{transform:translate(3px,-3px)}
-.obra .dato{margin-top:4px;letter-spacing:.08em}
-.obra p{color:var(--dim);font-size:15.5px;line-height:1.45;margin-top:8px}
-.obra .chips li{box-shadow:inset 0 0 0 1px var(--linea);color:var(--dim)}
-@media(max-width:960px){.obras{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.obras{grid-template-columns:1fr}}
-.aclaracion{margin-top:40px;max-width:72ch;font-size:15px;color:var(--dim)}
-
-/* cómo trabajamos */
-.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:56px;list-style:none}
-.pasos li{background:var(--papel);border-radius:var(--r);padding:24px 22px 26px}
-.pasos .n{font:700 40px/1 var(--m);color:var(--azul);letter-spacing:-.04em}
-.pasos h4{font:800 19px/1.2 var(--f);margin-top:18px}
-.pasos p{color:var(--dim);font-size:15.5px;line-height:1.5;margin-top:8px}
-@media(max-width:960px){.pasos{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.pasos{grid-template-columns:1fr}}
-.duenos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px}
-.duenos div{border-top:1px solid var(--linea);padding-top:16px}
-.duenos .dato{color:var(--azul)}
-.duenos h4{font:800 18px/1.25 var(--f);margin-top:6px}
-.duenos p{color:var(--dim);font-size:15.5px;line-height:1.5;margin-top:6px}
-@media(max-width:860px){.duenos{grid-template-columns:1fr;gap:20px}}
-
-/* cierre y pie */
-.cierre h2{max-width:13ch}
-.cierre .tel{display:inline-block;margin-top:30px;font:700 clamp(26px,4vw,44px)/1 var(--m);letter-spacing:-.03em;color:var(--lima);text-decoration:none}
-.cierre .tel:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
-.pie{background:var(--tinta);color:var(--dim-o);border-top:1px solid var(--linea-o);padding:36px 0 calc(36px + env(safe-area-inset-bottom))}
-.pie .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:baseline}
-.pie b{font:900 22px var(--f);color:var(--papel);letter-spacing:-.02em;margin-right:12px}
-.pie .dato{color:var(--mute-o)}
-.pie a{color:var(--dim-o)}
-
-/* botón fijo en el teléfono */
-.fija{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:25;background:var(--lima);color:var(--tinta);
-  font:700 15px/1 var(--f);padding:15px 18px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.28),0 0 0 1px var(--tinta);
-  transform:translateY(160%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.fija.ver{transform:none}
-@media(min-width:861px){.fija{display:none}}
-
-/* ═══ POR RUBRO y los bits (07/11/2026) ═══ */
-
-/* hero: «Tengo una…» y el sello que gira */
-.tengo{margin-top:26px}
-.tengo a{display:inline-flex;align-items:baseline;flex-wrap:wrap;gap:0 .32em;font:800 clamp(22px,2.6vw,32px)/1.22 var(--f);letter-spacing:-.015em;text-decoration:none;color:var(--papel)}
-.tengo .b-rota,.tengo .rota-sin-js{color:var(--lima)}
-.tengo .b-rota-v{box-shadow:inset 0 -2px 0 var(--lima)}
-.tengo .fl{font:400 .78em var(--m);color:var(--lima);transition:transform .2s}
-.tengo a:hover .fl{transform:translateX(4px)}
-.tengo small{display:block;margin-top:8px;font:400 12px/1.4 var(--m);letter-spacing:.14em;text-transform:uppercase;color:var(--mute-o)}
-.sello{position:absolute;right:max(24px,calc((100% - 1200px) / 2 + 24px));bottom:96px;--b-circ-d:150px;color:var(--lima);z-index:1}
-.sello b{font:900 30px/1 var(--f);color:var(--papel);letter-spacing:-.03em}
-@media(max-width:1120px){.sello{display:none}}
-.linea .precio.b-brillo{display:inline-block}
-
-/* la tira lima, ahora con velocidad de scroll */
-.tira [data-fila]{overflow:hidden}
-.tira .pista{display:flex;gap:44px;list-style:none;padding:14px 0;width:max-content;animation:tira 38s linear infinite}
-.tira.b-vel .pista{gap:0}
-.tira.b-vel .pista li{margin-right:44px}
-
-/* sección por rubro */
-.rubros{position:relative;isolation:isolate;overflow:hidden}
-.rubros > canvas.puntos{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block}
-.rubros-tabs{margin-top:44px;font:700 13.5px/1 var(--m);letter-spacing:.06em;text-transform:uppercase}
-.rubros-tabs ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
-.rubros-tabs [role="tab"]{padding:13px 16px;border-radius:999px;color:var(--dim-o);font:inherit;letter-spacing:inherit;text-transform:inherit;
-  box-shadow:inset 0 0 0 1px var(--linea-o);transition:color .2s,box-shadow .2s}
-.rubros-tabs [role="tab"]:hover{color:var(--papel);box-shadow:inset 0 0 0 1px var(--mute-o)}
-.rubros-tabs [role="tab"][aria-selected="true"]{color:var(--tinta);box-shadow:none}
-.rubros-tabs:not(.b-goo) [role="tab"][aria-selected="true"]{background:var(--papel)}
-.rubro{margin-top:40px}
-.rubro-cab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
-.rubro-cab .dato{color:var(--lima)}
-.rubro-tit{font:900 clamp(30px,4.2vw,54px)/.98 var(--f);text-transform:uppercase;letter-spacing:-.03em;margin-top:12px;text-wrap:balance}
-.rubro-cab .bajada{color:var(--dim-o);margin-top:16px;max-width:52ch}
-.rubro-ej{height:250px;--b-carta-w:210px}
-.rubro-ej-pie{text-align:center;margin-top:6px}
-@media(max-width:860px){.rubro-cab{grid-template-columns:1fr;gap:24px}.rubro-ej{height:190px;--b-carta-w:170px}}
-
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(200px,auto);gap:12px;margin-top:36px}
-.bento .b-card{border-radius:10px;border:1px solid var(--linea-o);background:linear-gradient(180deg,rgba(244,243,240,.055),rgba(244,243,240,.015));
-  padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
-.bento .f1{grid-column:3/5;grid-row:1}
-.bento .f2{grid-column:1/3;grid-row:2}
-.bento .f3{grid-column:1;grid-row:1}
-.bento .f4{grid-column:2;grid-row:1}
-.bento .f5{grid-column:3;grid-row:2}
-.bento .f6{grid-column:4;grid-row:2}
-.b-card .arriba{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.b-card .num{font:700 13px var(--m);color:var(--lima)}
-.b-card .var{font:400 10.5px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--dim-o);padding:6px 8px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linea-o);white-space:nowrap}
-.b-card .var.v4{color:var(--lima);box-shadow:inset 0 0 0 1px rgba(201,247,60,.4)}
-.b-card h4{font:800 20px/1.15 var(--f);letter-spacing:-.01em;margin-top:8px}
-.b-card p{color:var(--dim-o);font-size:15px;line-height:1.45}
-.b-card .estado{align-self:flex-start;justify-self:auto;margin-top:auto}
-.bento .f1 h4,.bento .f2 h4{font-size:clamp(26px,2.6vw,36px);line-height:1;text-transform:uppercase;letter-spacing:-.025em}
-.bento .f1 p,.bento .f2 p{font-size:16.5px;max-width:46ch}
-@media(min-width:961px){.bento .f1,.bento .f2{padding:22px 26px 20px}}
-.b-card .fondo-n{position:absolute;right:14px;bottom:-26px;z-index:-1;font:700 150px/1 var(--m);letter-spacing:-.06em;color:rgba(244,243,240,.045);pointer-events:none}
-.rubros .estado.ok{background:var(--lima);color:var(--tinta)}
-.rubros .estado.paso{box-shadow:inset 0 0 0 1.5px var(--lima);color:var(--lima)}
-.rubros .estado.content{box-shadow:inset 0 0 0 1.5px var(--papel);color:var(--papel)}
-@media(max-width:960px){.bento{grid-template-columns:1fr 1fr}.bento .b-card{grid-column:auto!important;grid-row:auto!important}.bento .f1,.bento .f2{grid-column:1/-1!important}}
-@media(max-width:560px){.bento{grid-template-columns:1fr}}
-
-.rubro-pie{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px;margin-top:12px}
-.caja{position:relative;border:1px solid var(--linea-o);border-radius:10px;padding:20px;background:rgba(11,11,13,.72)}
-.caja > .dato{color:var(--lima)}
-.feed{display:flex;flex-direction:column}
-.feed .b-lista{margin-top:12px;flex:1 1 0;min-height:236px;overflow:hidden}
-.reco-v > .dato{color:var(--lima)}
-.b-lista-in{padding:10px 0;border-top:1px solid var(--linea-o);font-size:14.5px;line-height:1.35}
-.b-lista-pt{width:7px;height:7px;border-radius:50%;background:var(--lima);align-self:center}
-.b-lista-h{font:400 11.5px var(--m);color:var(--mute-o)}
-.burbuja{position:relative;margin-top:16px;background:var(--papel);color:var(--tinta);border-radius:14px 14px 14px 3px;padding:14px 16px;font-size:15.5px;line-height:1.45;min-height:4.75em;max-width:92%}
-.burbuja:not(.b-escribe) .b-cursor{display:none}
-.burbuja.resp{margin:10px 0 0 auto;min-height:0;max-width:78%;background:var(--lima);border-radius:14px 14px 3px 14px;padding:12px 16px 24px;transition:opacity .35s,transform .35s}
-.burbuja.resp::after{content:"✓✓";position:absolute;right:12px;bottom:7px;font:700 11px var(--m);color:rgba(11,11,13,.55)}
-.burbuja.resp.b-off{opacity:0;transform:translateY(8px)}
-.wa .quien-resp{font:400 11px var(--m);letter-spacing:.08em;text-transform:uppercase;color:var(--mute-o);text-align:right;margin-top:6px}
-.wa .nota-wa{color:var(--dim-o);font-size:14.5px;margin-top:14px}
-.reco .modo{display:inline-flex;gap:4px;padding:4px;margin-top:14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--linea-o)}
-.reco .modo button{font:700 11.5px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;padding:9px 12px;border-radius:999px;color:var(--dim-o);transition:background-color .2s,color .2s}
-.reco .modo button[aria-pressed="true"]{background:var(--papel);color:var(--tinta)}
-.reco .vnom{font:900 26px/1.05 var(--f);text-transform:uppercase;letter-spacing:-.02em;margin-top:16px}
-.reco .vprecio{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin-top:10px}
-.reco .vprecio .b-rod{font:700 clamp(30px,3vw,40px)/1 var(--m);color:var(--lima);letter-spacing:-.04em}
-.reco .vprecio .xmes,.reco .vsetup{font:400 13px/1.4 var(--m);color:var(--dim-o)}
-.reco .vporque{color:var(--dim-o);font-size:15px;line-height:1.45;margin-top:10px}
-.reco .ver{display:inline-block;margin-top:10px;font:700 13px var(--m);color:var(--lima);text-decoration:none}
-.reco .ver:hover{text-decoration:underline;text-underline-offset:4px}
-.reco .cont{margin-top:16px;padding-top:14px;border-top:1px solid var(--linea-o)}
-.reco .cont b{color:var(--papel)}
-.reco .cont p{color:var(--dim-o);font-size:15px}
-.reco{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.8fr);gap:16px 40px;align-items:start;padding:24px}
-.reco-c{padding-top:30px}
-.reco-cta{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;gap:12px}
-.reco-cta .chico{color:var(--dim-o);font-size:14.5px;line-height:1.45}
-.reco .btn{width:100%;justify-content:center}
-.rubro-nota{margin-top:18px;max-width:80ch}
-@media(max-width:1060px){.reco{grid-template-columns:1fr 1fr}.reco-cta{grid-column:1/-1}}
-@media(max-width:720px){.rubro-pie,.reco{grid-template-columns:1fr}.reco-c{padding-top:0}.reco{padding:20px}}
-
-/* commerce: la variante que le toca al rubro elegido */
-.plan .para-tu-rubro{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:3;background:var(--lima);color:var(--tinta);font:700 10.5px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase;padding:5px 10px 6px;border-radius:0 0 3px 3px;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}
-.planes.cuatro .plan{position:relative}
-
-/* la cinta curva entre Commerce y Content */
-.curva-banda{background:var(--papel);overflow:hidden;padding-bottom:6px}
-
-/* las webs en vivo, corriendo */
-
-/* portfolio: filtro por rubro y la grilla croma */
-.filtro + .filtro{margin-top:8px}
-.marca-estado{z-index:3}
-
-/* cierre: hilos de fondo y «¿Qué tenés?» */
-.cierre{position:relative;isolation:isolate;overflow:hidden}
-.cierre > canvas.hilos{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
-.que-tenes{margin-top:64px}
-.que-tenes > .dato{color:var(--lima);margin-bottom:12px}
-.que-tenes nav{border-top:1px solid var(--linea-o)}
-.b-flow-it{border-bottom:1px solid var(--linea-o);color:var(--papel)}
-.b-flow-tx{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;font:900 clamp(28px,4.6vw,58px)/1 var(--f);text-transform:uppercase;letter-spacing:-.03em}
-.b-flow-tx small{font:400 12px/1.3 var(--m);letter-spacing:.12em;color:var(--mute-o);text-align:right;max-width:30ch}
-.b-flow-mq{background:var(--lima);color:var(--tinta)}
-.b-flow-pista .t{font:900 clamp(28px,4.6vw,58px)/1 var(--f);text-transform:uppercase;letter-spacing:-.03em;padding:0 22px;white-space:nowrap}
-.b-flow-pista i{display:block;flex:none;width:clamp(110px,13vw,190px);height:62%;border-radius:999px;background-size:cover;background-position:50% 0;box-shadow:0 0 0 2px var(--tinta)}
-@media(max-width:600px){.b-flow-tx small{display:none}}
-
-/* pie: el 0800 gigante que se estira */
-.pie{overflow:hidden}
-.gigante{display:block;width:100%;margin-top:30px;font-family:var(--f);font-weight:900;line-height:.82;color:var(--papel);text-align:center;white-space:nowrap;user-select:none;-webkit-user-select:none}
-
-/* aparición al bajar */
-.js .sube{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .sube.ya{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .tira ul{animation:none}
-  .marca-estado.vivo::before{animation:none}
-  .js .sube{opacity:1;transform:none;transition:none}
-  .btn,.obra .foto img,.linea .fl,.btn .fl,.fija,.prueba-lista img{transition:none}
-}
-/* prueba: lo que ya está andando, antes de explicar nada */
-.prueba{background:var(--papel);padding:clamp(26px,3.6vw,40px) 0;border-bottom:1px solid var(--linea)}
-.prueba-cab{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.prueba-cab .dato{color:var(--azul)}
-.prueba-cab a{font:700 13px/1.3 var(--m);color:var(--azul);white-space:nowrap}
-.prueba-lista{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:14px;list-style:none}
-.prueba-lista a{display:block;text-decoration:none;color:inherit}
-.prueba-lista img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:var(--r);border:1px solid var(--linea);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.prueba-lista a:hover img{transform:translateY(-3px)}
-.prueba-lista b{display:block;font:800 15px/1.2 var(--f);margin-top:9px}
-.prueba-lista span{display:block;font:400 12px/1.35 var(--m);color:var(--dim);margin-top:2px}
-@media(max-width:860px){
-  .prueba-lista{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:-20px;padding-inline:20px;scrollbar-width:none}
-  .prueba-lista::-webkit-scrollbar{display:none}
-  .prueba-lista li{flex:0 0 44%;scroll-snap-align:start}
-}
-
-/* content: la escena de la foto a la campaña */
-.escena{position:relative;margin-top:clamp(40px,6vw,72px);--gap:12px;--pad:20px}
-.esc-pin{position:relative;max-width:1400px;margin:0 auto;padding:0 var(--pad);overflow:hidden}
-.esc-tit{font:900 clamp(26px,4.2vw,60px)/1.02 var(--f);text-transform:uppercase;letter-spacing:-.03em}
-.esc-tit .b{color:var(--lima)}
-.esc-fase{margin-top:12px;min-height:1.5em}
-.esc-grilla{--w:min(calc((min(100vw,1400px) - 2*var(--pad) - 3*var(--gap))/4),calc((100svh - 270px)/2));display:grid;grid-template-columns:repeat(4,var(--w));grid-template-rows:var(--w) var(--w);grid-template-areas:"r1 sq r2 r3" "r1 pk r2 r3";gap:var(--gap);justify-content:center;margin-top:18px}
-.esc-t{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:#15151a}
-.esc-t img,.esc-t video{display:block;width:100%;height:100%;object-fit:cover}
-.esc-t figcaption{position:absolute;left:8px;bottom:8px;font:700 10.5px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;padding:6px 7px;border-radius:2px;background:var(--tinta);color:var(--papel)}
-.esc-t.r1{grid-area:r1}.esc-t.r2{grid-area:r2}.esc-t.r3{grid-area:r3}.esc-t.sq{grid-area:sq}.esc-t.pk{grid-area:pk}
-.esc-lienzo{display:none}
-.esc-nota{margin-top:14px}
-@media(max-width:720px){
-  .esc-grilla{--w:calc((100vw - 2*var(--pad) - 5*var(--gap))/6);grid-template-columns:repeat(6,var(--w));grid-template-rows:calc(3*var(--w) + 2*var(--gap)) calc((2*var(--w) + var(--gap))*16/9);grid-template-areas:"sq sq sq pk pk pk" "r1 r1 r2 r2 r3 r3"}
-  .esc-t figcaption{left:5px;bottom:5px;font-size:9px;padding:4px 5px;letter-spacing:.04em}
-  .esc-tit{font-size:7.6vw}
-  .esc-tit span{display:block}
-}
-.esc-viva{height:260svh}
-.esc-viva .esc-pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:61px;overflow:visible}
-.esc-viva .esc-t:not(.sq){opacity:0;will-change:transform,opacity}
-.esc-viva .esc-t.sq{z-index:2;background:transparent}
-.esc-viva .esc-t.sq img{visibility:hidden}
-.esc-viva .esc-t.sq figcaption{opacity:0}
-.esc-viva .esc-lienzo{display:block;position:absolute;left:0;top:0;z-index:1;transform-origin:0 0;will-change:transform;border-radius:var(--r);overflow:hidden;background:#15151a}
-.esc-viva .esc-lienzo canvas{display:block;width:100%;height:100%}
-@media(max-width:720px){.esc-viva{height:230svh}}
-
-/* celular: comparar planes de costado y el portfolio plegado */
-.desliza{display:none}
-.ver-demos{margin-top:22px;width:100%;justify-content:center}
-.obras.plegada .obra:nth-child(n+7){display:none}
-@media(max-width:600px){
-  .desliza{display:block;margin-top:14px}
-  .planes,.planes.cuatro{display:flex;gap:12px;max-width:none;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:14px 20px;scrollbar-width:none}
-  .planes::-webkit-scrollbar{display:none}
-  .planes .plan,.planes.cuatro .plan{display:flex;flex:0 0 84%;scroll-snap-align:center}
-  .precio-bloque.variantes{overflow:hidden}
-}
-/* en el celular alcanza con un WhatsApp a la vista */
-@media(max-width:860px){body:has(.fija.ver) .nav .btn{visibility:hidden}}
-@media(max-width:720px) and (max-height:700px){body.en-escena .fija.ver{transform:translateY(calc(100% + 40px));pointer-events:none}}
-/* ── sección El panel: la pantalla del dueño y sus 17 módulos ── */
-.elpanel .grupo{color:var(--mute-o)}
-.elpanel .estado.ok{background:var(--lima);color:var(--tinta)}
-.elpanel .estado.paso{box-shadow:inset 0 0 0 1.5px var(--lima);color:var(--lima)}
-.elpanel .estado.aun{box-shadow:inset 0 0 0 1.5px var(--mute-o);color:var(--dim-o)}
-.pn-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:44px}
-.pn-pills button{padding:13px 16px;border-radius:999px;font:700 13px/1 var(--m);letter-spacing:.06em;text-transform:uppercase;color:var(--dim-o);box-shadow:inset 0 0 0 1px var(--linea-o);transition:color .2s,box-shadow .2s,background .2s}
-.pn-pills button:hover{color:var(--papel);box-shadow:inset 0 0 0 1px var(--mute-o)}
-.pn-pills button[aria-pressed="true"]{background:var(--papel);color:var(--tinta);box-shadow:none}
-.pn-vista{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(28px,6vw,84px);align-items:center;margin-top:36px}
-.pn-tel{border-radius:34px;border:1px solid var(--linea-o);background:#141417;padding:11px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.pn-pant{border-radius:24px;background:var(--papel);color:var(--tinta);overflow:hidden;font:400 13px/1.35 var(--f)}
-.pn-barra{display:flex;justify-content:space-between;align-items:baseline;padding:16px 16px 12px;border-bottom:1px solid var(--linea)}
-.pn-barra b{font:800 17px var(--f);letter-spacing:-.01em}
-.pn-barra span{font:400 10.5px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.pn-kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linea);border-bottom:1px solid var(--linea)}
-.pn-kpis div{background:var(--papel);padding:12px 16px}
-.pn-kpis small{display:block;font:400 10px var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.pn-kpis b{font:800 20px/1.25 var(--f);letter-spacing:-.01em}
-.pn-cola{list-style:none;padding:4px 16px 8px;min-height:186px}
-.pn-cola li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:11px 0;border-bottom:1px solid var(--linea)}
-.pn-cola li:last-child{border-bottom:0}
-.pn-cola b{font:700 13.5px/1.3 var(--f)}
-.pn-cola span{color:var(--dim);grid-column:1;font-size:12.5px}
-.pn-cola i{grid-row:1/3;grid-column:2;align-self:center;font:700 9.5px/1.25 var(--m);font-style:normal;letter-spacing:.06em;text-transform:uppercase;padding:5px 7px;border-radius:2px;text-align:center;max-width:92px}
-.pn-cola i.tarde{background:var(--tinta);color:var(--lima)}
-.pn-cola i.va{box-shadow:inset 0 0 0 1.5px var(--azul);color:var(--azul)}
-.pn-cola i.nuevo{box-shadow:inset 0 0 0 1.5px var(--mute);color:var(--dim)}
-.pn-menu{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--linea);background:var(--blanco)}
-.pn-menu span{padding:11px 2px 13px;text-align:center;font:700 9px var(--m);letter-spacing:.03em;text-transform:uppercase;color:var(--mute)}
-.pn-menu span.on{color:var(--azul);box-shadow:inset 0 2px 0 var(--azul)}
-.pn-lado > .dato{color:var(--lima)}
-.pn-tit{font:900 clamp(28px,3.6vw,46px)/.98 var(--f);text-transform:uppercase;letter-spacing:-.03em;margin-top:12px;max-width:18ch;text-wrap:balance}
-.pn-suma{list-style:none;margin-top:24px;border-top:1px solid var(--linea-o)}
-.pn-suma li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--linea-o);font-size:17.5px;line-height:1.35}
-.pn-suma li::before{content:"";flex:none;width:7px;height:7px;background:var(--lima);margin-top:9px}
-.pn-nota{margin-top:18px;max-width:62ch}
-.elpanel .ficha{background:linear-gradient(180deg,rgba(244,243,240,.055),rgba(244,243,240,.015));border-color:var(--linea-o);border-radius:10px}
-.elpanel .ficha .dato{color:var(--lima)}
-.elpanel .ficha p{color:var(--dim-o)}
-.pn-mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
-.pn-mod{border-radius:10px;border:1px solid var(--linea-o);background:linear-gradient(180deg,rgba(244,243,240,.055),rgba(244,243,240,.015));padding:18px 20px 18px;display:flex;flex-direction:column;gap:8px;min-height:188px}
-.pn-mod .arriba{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.pn-mod .num{font:700 13px var(--m);color:var(--lima)}
-.pn-mod .de{font:400 10.5px/1 var(--m);letter-spacing:.1em;text-transform:uppercase;color:var(--mute-o)}
-.pn-mod h4{font:800 21px/1.15 var(--f);letter-spacing:-.01em;margin-top:6px}
-.pn-mod p{color:var(--dim-o);font-size:15.5px;line-height:1.45}
-.pn-mod .estado{align-self:flex-start;justify-self:auto;margin-top:auto}
-.pn-mod.aun{background:none;border-style:dashed}
-.pn-mod.aun .num,.pn-mod.aun h4{color:var(--dim-o)}
-a.pn-mod.pn-cta{background:var(--lima);color:var(--tinta);border-color:var(--lima);text-decoration:none;justify-content:space-between;transition:transform .2s}
-a.pn-mod.pn-cta:hover{transform:translateY(-3px)}
-a.pn-mod.pn-cta h4{font:900 clamp(24px,2.4vw,30px)/1 var(--f);text-transform:uppercase;letter-spacing:-.025em;margin-top:0}
-a.pn-mod.pn-cta p{color:rgba(11,11,13,.74)}
-a.pn-mod.pn-cta .va{font:700 13px var(--m);letter-spacing:.06em;text-transform:uppercase}
-.pn-tambien{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;margin-top:20px;list-style:none;border-top:1px solid var(--linea-o)}
-.pn-tambien li{padding:16px 0;border-bottom:1px solid var(--linea-o);font-size:16px;line-height:1.45;color:var(--dim-o)}
-.pn-tambien b{display:block;color:var(--papel);font:800 18px/1.25 var(--f);margin-bottom:2px}
-.elpanel .sin-vueltas{border-left-color:var(--lima);color:var(--dim-o);margin-top:40px}
-.elpanel .sin-vueltas + .sin-vueltas{margin-top:22px}
-.elpanel .sin-vueltas b{color:var(--papel)}
-@media(max-width:960px){.pn-mods,.pn-tambien{grid-template-columns:1fr 1fr}}
-@media(max-width:860px){.pn-vista{grid-template-columns:1fr;gap:32px}.pn-tel{width:100%;max-width:340px;margin:0 auto}}
-@media(max-width:560px){
-  .pn-mods,.pn-tambien{grid-template-columns:1fr}
-  .pn-pills button{padding:12px 13px;font-size:12px}
-  /* en el teléfono los módulos pasan de tarjeta a renglón: 17 tarjetas apiladas eran cinco pantallas */
-  .pn-mods{gap:0;border-top:1px solid var(--linea-o)}
-  .pn-mod{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;min-height:0;padding:15px 0;border:0;border-bottom:1px solid var(--linea-o);border-radius:0;background:none}
-  .pn-mod.aun{border-bottom-style:solid}
-  .pn-mod .arriba{display:contents}
-  .pn-mod .de{display:none}
-  .pn-mod .num{order:1;min-width:22px}
-  .pn-mod h4{order:2;flex:1 1 auto;margin:0;font-size:19px}
-  .pn-mod .estado{order:3;margin:0 0 0 auto;align-self:center;font-size:10px;padding:6px 8px}
-  .pn-mod p{order:4;flex:0 0 100%;padding-left:32px;font-size:15px}
-  a.pn-mod.pn-cta{flex-direction:column;flex-wrap:nowrap;align-items:flex-start;gap:10px;margin-top:18px;padding:22px 20px;border:1px solid var(--lima);border-radius:10px;background:var(--lima)}
-  a.pn-mod.pn-cta h4{flex:none;font-size:26px}
-  a.pn-mod.pn-cta p{flex:none;padding-left:0}
-  a.pn-mod.pn-cta .va{order:5}
-}
-</style>
 </head>
 <body>
-<a class="saltar" href="#commerce">Saltar al catálogo</a>
+<a class="saltar" href="#rubros">Saltar al contenido</a>
 
-<nav class="nav" aria-label="Principal"><div class="in">
-  <a class="logo" href="#top" aria-label="0800, inicio"><b>0800</b><span>Commerce · Content</span></a>
-  <ul>
-    <li><a href="#rubros">Tu rubro</a></li>
-    <li><a href="#commerce">Commerce</a></li>
-    <li><a href="#panel">El panel</a></li>
-    <li><a href="#content">Content</a></li>
-    <li><a href="#portfolio">Portfolio</a></li>
-    <li><a href="#como">Cómo trabajamos</a></li>
-  </ul>
+<nav class="nav" aria-label="Principal">
+  <a class="vd logo" data-liq="boton" href="#top" aria-label="0800, inicio"><b>0800</b></a>
+  <div class="vd vd-tabs nav-sec" data-liq="barra" id="nav-sec"><a href="#rubros">Tu rubro</a><a href="#commerce">Commerce</a><a href="#panel">El panel</a><a href="#content">Content</a><a href="#portfolio">Portfolio</a><a href="#como">Cómo trabajamos</a></div>
   <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por Commerce o Content para mi marca.">WhatsApp</a>
-</div></nav>
+</nav>
 
-<header class="hero oscura" id="top">
-  <canvas id="campo" aria-hidden="true"></canvas>
-  <div class="in">
-    <p class="rotulo">0800 · La Plata, Buenos Aires</p>
-    <h1><span class="gesto">tecnología y contenido</span><span class="bajada">para marcas que venden.</span></h1>
-    <p class="lede" id="lede-hero">Dos productos, cada uno con su precio escrito: el sistema que vende y cobra, y la producción que lo muestra todos los meses. Primero lo ves andando; después hablamos.</p>
-    <p class="tengo"><a href="#rubros" id="tengo" aria-label="Elegí tu rubro y mirá lo que trae">Tengo <span id="tengo-rota" class="rota-sin-js">un comercio</span> <span class="fl" aria-hidden="true">→</span></a>
-      <small>Tocá y mirá lo que trae tu rubro</small></p>
-    <div class="lineas">
-      <a class="linea" href="#commerce">
-        <span class="dato">Línea 01</span><span class="fl" aria-hidden="true">↘</span>
-        <strong>0800 Commerce</strong>
-        <p>La tienda que cobra y la caja que cuadra.</p>
-        <span class="precio">desde $460.000 + $78.000/mes</span>
-      </a>
-      <a class="linea" href="#content">
-        <span class="dato">Línea 02</span><span class="fl" aria-hidden="true">↘</span>
-        <strong>0800 Content</strong>
-        <p>El contenido sale de lo que vendés.</p>
-        <span class="precio">$150.000 + desde $195.000/mes</span>
-      </a>
+<header class="barrio" id="top">
+  <div class="br-fija">
+    <picture class="br-quieta"><source media="(max-aspect-ratio:9/10)" srcset="img/barrio/v/000.webp">
+      <img src="img/barrio/h/000.webp" width="1920" height="1080" fetchpriority="high" alt="De noche, la vereda del almacén de Don Tito con la luz prendida. Ocho vecinos parados en fila: cada uno es un rubro."></picture>
+    <canvas class="br-lienzo" aria-hidden="true"></canvas>
+    <div class="br-flash" aria-hidden="true"></div>
+    <div class="br-velo" aria-hidden="true"></div>
+    <ul class="br-chips" aria-label="Elegí tu rubro">
+      <li><a href="#oficios"><b>Oficios</b><i>Rulo</i></a></li>
+      <li><a href="#tiendas"><b>Tiendas</b><i>Don Tito</i></a></li>
+      <li><a href="#ferreterias"><b>Ferreterías</b><i>Graciela</i></a></li>
+      <li><a href="#gastronomia"><b>Gastronomía</b><i>Nelly</i></a></li>
+      <li><a href="#estudios"><b>Estudios</b><i>Luz</i></a></li>
+      <li><a href="#artistas"><b>Artistas</b><i>Nico</i></a></li>
+      <li><a href="#hospedaje"><b>Hospedaje</b><i>Beto</i></a></li>
+      <li><span><b>Tu clienta</b><i>Mica</i></span></li>
+    </ul>
+    <p class="br-nota" data-ancla="caja" data-in="101,106" data-out="121,128" aria-hidden="true"><span>El mostrador del local</span></p>
+    <p class="br-nota" data-ancla="celu" data-in="103,108" data-out="119,125" aria-hidden="true"><span>Tu página, con el cobro adentro</span></p>
+    <p class="br-nota" data-ancla="celu" data-in="139,143" data-out="999,999" aria-hidden="true"><span>Una foto entra</span></p>
+    <div class="br-textos">
+      <div class="br-tramo" data-in="-2,-1" data-out="13,24">
+        <p class="br-rotulo">0800 · La Plata, Buenos Aires</p>
+        <h1><span class="gesto">tecnología y contenido</span> <span class="bajada">para marcas que venden.</span></h1>
+        <p class="lede">Dos productos, cada uno con su precio escrito: el sistema que vende y cobra, y la producción que lo muestra todos los meses. Primero lo ves andando; después hablamos.</p>
+        <div class="acciones">
+          <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por Commerce o Content para mi marca.">Escribinos por WhatsApp <span class="fl" aria-hidden="true">→</span></a>
+          <a class="vd vd-btn" data-liq="boton" id="tengo" href="#rubros" aria-label="Elegí tu rubro y mirá lo que trae">Tengo <span id="tengo-rota">un comercio</span> <span class="fl" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="br-tramo" data-in="38,46" data-out="62,72">
+        <p class="br-rotulo">00 · Tu rubro</p>
+        <p class="br-tit">Lo que tu rubro necesita, ya andando.</p>
+        <p class="lede">Elegí el tuyo y mirá qué trae, en qué variante viene y en qué estado está hoy.</p>
+        <div class="acciones"><a class="vd vd-btn" data-liq="boton" href="#rubros">Ver los rubros <span class="fl" aria-hidden="true">↓</span></a></div>
+      </div>
+      <div class="br-tramo" data-in="97,104" data-out="120,130">
+        <p class="br-rotulo">01 · 0800 Commerce</p>
+        <p class="br-tit">La tienda que cobra y la caja que cuadra.</p>
+        <p class="lede">El catálogo, los talles, los pedidos, la caja del local, el cobro y la plata que tiene que aparecer en tu cuenta.</p>
+        <div class="acciones"><a class="vd vd-btn" data-liq="boton" href="#commerce">Ver 0800 Commerce <span class="fl" aria-hidden="true">↓</span></a><span class="br-precio">desde $460.000 + $78.000/mes</span></div>
+      </div>
+      <div class="br-tramo" data-in="137,143" data-out="999,999">
+        <p class="br-rotulo">02 · 0800 Content</p>
+        <p class="br-tit">El contenido sale de lo que vendés.</p>
+        <p class="lede">Una foto entra. Una campaña sale.</p>
+        <div class="acciones"><a class="vd vd-btn" data-liq="boton" href="#content">Ver 0800 Content <span class="fl" aria-hidden="true">↓</span></a><span class="br-precio">$150.000 + desde $195.000/mes</span></div>
+      </div>
     </div>
-    <p class="nota dato">El fondo es gráfica en tiempo real: la dibuja tu navegador cuadro a cuadro, no es un video. Movelo con el dedo o el mouse.</p>
+    <div class="br-pie">
+      <p class="br-seguir dato"><span class="br-ir">Bajá: entrá al almacén <span aria-hidden="true">↓</span></span><a class="br-salto" href="#rubros" hidden>Saltar la entrada <span aria-hidden="true">↓</span></a></p>
+      <div class="vd vd-tabs chico br-pasos" data-liq="barra" data-sigue role="group" aria-label="Recorrido de la entrada">
+        <button type="button" aria-pressed="true">La cuadra</button><button type="button" aria-pressed="false">Tu rubro</button><button type="button" aria-pressed="false">Commerce</button><button type="button" aria-pressed="false">Content</button>
+      </div>
+    </div>
   </div>
-  <div class="sello" id="sello"><b>0800</b></div>
 </header>
 
 <div class="tira" id="tira" aria-hidden="true"><div data-fila="1"><ul class="pista">
@@ -645,257 +111,74 @@ a.pn-mod.pn-cta .va{font:700 13px var(--m);letter-spacing:.06em;text-transform:u
 </ul></div></div>
 
 <main>
-
-<section class="prueba" aria-labelledby="t-prueba"><div class="in">
-  <div class="prueba-cab"><h2 class="dato" id="t-prueba">Andando hoy, cada una con su dominio</h2><a href="#portfolio">Ver las 18 ↓</a></div>
-  <ul class="prueba-lista">
-    <li><a href="https://www.10mil11.com/" target="_blank" rel="noopener"><img src="img/portfolio/10mil11.jpg" alt="" width="960" height="600" loading="lazy"><b>10Mil11</b><span>Lámparas · La Plata</span></a></li>
-    <li><a href="https://hugosushi.online/" target="_blank" rel="noopener"><img src="img/portfolio/hugosushi.jpg" alt="" width="960" height="600" loading="lazy"><b>Hugo Sushi</b><span>Sushi · Ushuaia</span></a></li>
-    <li><a href="https://lacocinadejavi.com/" target="_blank" rel="noopener"><img src="img/portfolio/cocinadejavi.jpg" alt="" width="960" height="600" loading="lazy"><b>La cocina de Javi</b><span>Cocina de autor · La Plata</span></a></li>
-    <li><a href="https://www.fixit-electricidad.com/" target="_blank" rel="noopener"><img src="img/portfolio/fixit.jpg" alt="" width="960" height="600" loading="lazy"><b>FIX IT!</b><span>Electricista · La Plata</span></a></li>
-    <li><a href="https://www.dobleaa.ink/" target="_blank" rel="noopener"><img src="img/portfolio/dobleaa.jpg" alt="" width="960" height="600" loading="lazy"><b>Doble AA Tattoo</b><span>Tatuador · Mallorca</span></a></li>
-    <li><a href="https://la-advisory.com/" target="_blank" rel="noopener"><img src="img/portfolio/laadvisory.jpg" alt="" width="960" height="600" loading="lazy"><b>advisory-la</b><span>Asesoría para pymes</span></a></li>
-  </ul>
+<section class="sec" id="rubros" aria-labelledby="t-rubros" data-fondo="vidriera">
+<div class="fondo" aria-hidden="true"><i></i></div>
+<div class="in">
+<header class="cabeza"><div class="sube"><p class="rotulo">00 · Tu rubro</p><h2 id="t-rubros">Lo que tu rubro necesita, ya andando.</h2><p class="lede">El mismo sistema habla el idioma de cada rubro: la cocina mide en minutos, la tienda en talles, el oficio en urgencias. Elegí el tuyo y mirá qué trae, en qué variante viene y en qué estado está hoy.</p></div></header>
+<div class="vd vd-tabs rubros-tabs" data-liq="barra" role="tablist" aria-label="Rubros" id="rubros-lista" data-tabs></div>
+<div class="rubro" id="rubro-panel" role="tabpanel" tabindex="-1">
+  <article class="vd rubro-info" data-liq="tarjeta">
+    <div class="rubro-cab"><div><p class="dato" id="r-quien"></p>
+      <h3 class="rubro-tit" id="r-tit"></h3>
+      <p class="bajada" id="r-bajada"></p></div>
+      <img class="vecino" id="r-vecino" src="img/elenco/nelly.webp" alt="" width="618" height="1000" decoding="async"></div>
+    <div class="feats" id="r-features"></div>
+    <p class="nota dato">Los estados son los mismos de Commerce: andando, se enciende con tus cuentas o se arma en el montaje.</p>
+  </article>
+  <aside class="vd reco" data-liq="tarjeta" aria-label="Con qué arrancar">
+    <p class="dato">Con qué arrancar</p>
+    <div class="vd-tabs chico" role="group" aria-label="Variante recomendada" id="r-modo" data-tabs>
+      <button type="button" aria-pressed="true" data-modo="arranque">Para arrancar</button><button type="button" aria-pressed="false" data-modo="completo">Completo</button>
+    </div>
+    <p class="vnom" id="r-vnom"></p>
+    <p class="precio"><span class="vd-rod" id="r-abono"></span><span class="xmes">/ mes</span></p>
+    <p class="vsetup" id="r-setup"></p>
+    <p class="vporque" id="r-porque"></p>
+    <a class="ver" href="#variantes" id="r-ver">Ver la variante en Commerce ↓</a>
+    <div class="cont"><p>Y para mostrarlo: <b id="r-plan"></b></p><ul class="chips" id="r-piezas"></ul></div>
+    <p class="chico">Te lo mostramos andando con tus productos. Recién después hablamos de plata.</p>
+    <a class="btn" href="#" id="r-wa">Quiero verlo con lo mío <span class="fl">→</span></a>
+    <div class="r-obras"><p class="dato" id="r-obras-tit"></p><ul id="r-obras"></ul></div>
+  </aside>
+</div>
 </div></section>
 
-<!-- ═════════════ POR RUBRO (se arma desde rubros.js) ═════════════ -->
-<section class="sec oscura rubros" id="rubros" aria-labelledby="t-rubros">
-  <canvas class="puntos" id="puntos" aria-hidden="true"></canvas>
-  <div class="in">
-  <div class="cabeza sube">
-    <div>
-      <p class="rotulo">00 · Tu rubro</p>
-      <h2 id="t-rubros">Lo que tu rubro necesita, ya andando.</h2>
-    </div>
-    <p class="lede dim">El mismo sistema habla el idioma de cada rubro: la cocina mide en minutos, la tienda en talles, el oficio en urgencias. Elegí el tuyo y mirá qué trae, en qué variante viene y en qué estado está hoy.</p>
-  </div>
-
-  <div class="rubros-tabs" id="rubros-tabs">
-    <ul role="tablist" aria-label="Rubros" id="rubros-lista"></ul>
-  </div>
-
-  <div class="rubro" id="rubro-panel" role="tabpanel" tabindex="-1">
-    <div class="rubro-cab">
-      <div>
-        <p class="dato" id="r-quien"></p>
-        <h3 class="rubro-tit" id="r-tit"></h3>
-        <p class="bajada" id="r-bajada"></p>
-      </div>
-      <div>
-        <div class="rubro-ej" id="r-ej"></div>
-        <p class="rubro-ej-pie dato" id="r-ej-pie"></p>
-      </div>
-    </div>
-
-    <div class="bento" id="r-bento"></div>
-
-    <div class="rubro-pie">
-      <div class="caja feed">
-        <p class="dato">Así se ve un día en el panel</p>
-        <div id="r-feed"></div>
-      </div>
-      <div class="caja wa">
-        <p class="dato">Lo que te llega por WhatsApp</p>
-        <div class="burbuja" id="r-msj"></div>
-        <div class="burbuja resp b-off" id="r-resp"></div>
-        <p class="nota-wa">Ya escrito, con lo que necesitás para contestar. Sin preguntas de ida y vuelta: contestás en una línea.</p>
-      </div>
-      <div class="caja reco">
-        <div class="reco-v">
-          <p class="dato">Con qué arrancar</p>
-          <div class="modo" role="group" aria-label="Variante recomendada">
-            <button type="button" aria-pressed="true" data-modo="arranque">Para arrancar</button>
-            <button type="button" aria-pressed="false" data-modo="completo">Completo</button>
-          </div>
-          <p class="vnom" id="r-vnom"></p>
-          <div class="vprecio"><span id="r-abono"></span><span class="xmes">/ mes</span></div>
-          <p class="vsetup" id="r-setup"></p>
-        </div>
-        <div class="reco-c">
-          <p class="vporque" id="r-porque"></p>
-          <a class="ver" href="#commerce" id="r-ver">Ver la variante en Commerce ↓</a>
-          <div class="cont">
-            <p>Y para mostrarlo: <b id="r-plan"></b></p>
-            <ul class="chips" id="r-piezas"></ul>
-          </div>
-        </div>
-        <div class="reco-cta">
-          <p class="chico">Te lo mostramos andando con tus productos. Recién después hablamos de plata.</p>
-          <a class="btn" href="#" id="r-wa">Quiero verlo con lo mío <span class="fl">→</span></a>
-        </div>
-      </div>
-    </div>
-    <p class="rubro-nota dato">El día del panel y la charla de WhatsApp son una simulación con datos de ejemplo. Los estados son los mismos de Commerce: andando, se enciende con tus cuentas o se arma en el montaje.</p>
-  </div>
-  </div>
-</section>
-
-<!-- ═════════════ 0800 COMMERCE ═════════════ -->
-<section class="sec" id="commerce" aria-labelledby="t-commerce"><div class="in">
-  <div class="cabeza sube">
-    <div>
-      <p class="rotulo">01 · 0800 Commerce</p>
-      <h2 id="t-commerce">La tienda que cobra y la caja que cuadra.</h2>
-    </div>
-    <p class="lede dim">No es un carrito de compras: es el sistema que administra la marca entera en un solo lugar. El catálogo, los talles, los pedidos, la caja del local, el cobro y la plata que tiene que aparecer en tu cuenta.</p>
-  </div>
-
-  <div class="recorrido sube" role="group" aria-label="Una venta, de punta a punta">
-    <div><p class="dato">Por dónde entra</p><ul><li>Tu página, con el cobro adentro</li><li>El mostrador del local</li><li>Un WhatsApp que termina en pedido</li></ul></div>
-    <span class="flecha" aria-hidden="true">→</span>
-    <div><p class="dato">Qué hace el sistema, solo</p><ul><li>Recalcula el total contra tu catálogo</li><li>Baja el stock de ese talle</li><li>Congela el precio y la comisión</li></ul></div>
-    <span class="flecha" aria-hidden="true">→</span>
-    <div><p class="dato">Qué te queda</p><ul><li>El pedido con su estado y su historia</li><li>El turno de caja con su arqueo</li><li>Cada cobro con su medio y su comisión</li></ul></div>
-  </div>
-
-  <div class="subtit sube"><h3>Siete módulos</h3><p class="dato">Cada uno dice en qué estado está</p></div>
-
-  <p class="grupo">La venta</p>
-  <div class="mod sube">
-    <div><span class="n">01</span><h4>Catálogo y pedidos</h4></div>
-    <p>Cambiás un precio o una foto desde el panel y la página lo toma sola. Cada pedido nace con su número y su estado, y entra por el mismo camino venga de la web, del mostrador o de WhatsApp.</p>
-    <span class="estado ok">Andando</span>
-  </div>
-  <div class="mod sube">
-    <div><span class="n">02</span><h4>Stock por variante</h4></div>
-    <p>Vendiste la última M en el mostrador y la página la sigue ofreciendo: acá no. Cada talle tiene su propia existencia, baja sola al vender, y el que está en cero se tacha en lugar de esconderse.</p>
-    <span class="estado ok">Andando</span>
-  </div>
-
-  <p class="grupo">La plata</p>
-  <div class="mod sube">
-    <div><span class="n">03</span><h4>Caja</h4></div>
-    <p>Turno, movimientos, arqueo y una pantalla táctil para vender en el local. Al cerrar, lo que tendría que haber, lo que contaste y el motivo de la diferencia quedan escritos en el turno, no en la memoria de nadie.</p>
-    <span class="estado ok">Andando</span>
-  </div>
-  <div class="mod sube">
-    <div><span class="n">04</span><h4>Cobro online</h4></div>
-    <p>El pedido se paga ahí mismo: link de Mercado Pago u Openpay, o la tarjeta con Payway en tu propia página. También transferencia y efectivo contra entrega. La tarjeta la toma el proveedor; acá no se guarda.</p>
-    <span class="estado paso">Se enciende con tus cuentas</span>
-  </div>
-  <div class="mod sube">
-    <div><span class="n">05</span><h4>Conciliación</h4></div>
-    <p>Saber si lo que la caja dice que cobraste es lo que el proveedor de pago dice que te pagó. Hoy no tiene pantalla en el panel, así que todavía no se ofrece.</p>
-    <span class="estado aparte">Todavía no</span>
-  </div>
-
-  <p class="grupo">La entrega</p>
-  <div class="mod sube">
-    <div><span class="n">06</span><h4>Envíos y entregas</h4></div>
-    <p>Cada pedido nace con su forma de entrega y su dirección. Zonas y costos que configurás vos, envío gratis desde el monto que decidas y la ficha de despacho del día se arman en el montaje.</p>
-    <span class="estado paso">Se arma en el montaje</span>
-  </div>
-  <div class="mod sube">
-    <div><span class="n">07</span><h4>Gift cards</h4></div>
-    <p>Todavía no existen: no hay módulo, ni tabla, ni canje en caja. Es desarrollo nuevo, no entra en el setup y se cotiza aparte.</p>
-    <span class="estado aparte">Se cotiza aparte</span>
-  </div>
-
-  <p class="sin-vueltas sube"><b>Todo esto se maneja desde el panel:</b> la pantalla del dueño, en el teléfono. <a href="#panel">Mirá el panel y sus 17 módulos ↓</a></p>
-
-  <div class="subtit sube"><h3>Cuatro variantes</h3><p class="dato">Elegís hasta dónde llega</p></div>
-  <p class="desliza dato" aria-hidden="true">Deslizá para ver las cuatro →</p>
-  <div class="precio-bloque variantes oscura sube" role="group" aria-label="Variantes y precios de 0800 Commerce">
-    <div class="planes cuatro">
-      <article class="plan" data-v="1">
-        <p class="dato">Variante 01</p><h4>Landing</h4>
-        <p>Para oficios y servicios: cerrajería, gas, electricidad.</p>
-        <div class="abono"><b>$78.000</b><span>/ mes</span></div>
-        <p class="setup-var">+ $460.000 de setup, una sola vez</p>
-        <ul class="incluye">
-          <li>Una página con tu dominio</li>
-          <li>Botón de WhatsApp que ya escribe</li>
-          <li>Tu zona, tus reseñas y Google</li>
-          <li>Online en una semana</li>
-        </ul>
-        <a class="btn borde" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Landing.">Consultar Landing</a>
-      </article>
-      <article class="plan" data-v="2">
-        <p class="dato">Variante 02</p><h4>Catálogo WhatsApp</h4>
-        <p>Para comercios chicos y gastronomía que cierran por WhatsApp.</p>
-        <div class="abono"><b>$234.000</b><span>/ mes</span></div>
-        <p class="setup-var">+ $790.000 de setup, una sola vez</p>
-        <ul class="incluye">
-          <li class="base">Todo lo de Landing</li>
-          <li>Catálogo con precios y fotos, hasta 60 productos cargados</li>
-          <li>Carrito que arma el pedido o la reserva y lo manda por WhatsApp</li>
-          <li>2 cambios por mes</li>
-        </ul>
-        <a class="btn borde" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Catálogo WhatsApp.">Consultar Catálogo</a>
-      </article>
-      <article class="plan" data-v="3">
-        <p class="dato">Variante 03</p><h4>Tienda + Mercado Pago</h4>
-        <p>Para marcas que venden a todo el país.</p>
-        <div class="abono"><b>$359.000</b><span>/ mes</span></div>
-        <p class="setup-var">+ $1.490.000 de setup, una sola vez</p>
-        <ul class="incluye">
-          <li class="base">Todo lo de Catálogo</li>
-          <li>Cobro total o seña con Mercado Pago</li>
-          <li>Configurador a medida y ficha del pedido para el taller</li>
-          <li>Galería y reels</li>
-          <li>4 cambios por mes</li>
-        </ul>
-        <a class="btn borde" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Tienda + Mercado Pago.">Consultar Tienda</a>
-      </article>
-      <article class="plan" data-v="4">
-        <p class="dato">Variante 04</p><h4>Plataforma</h4>
-        <p>Para negocios con stock y operación: el sistema entero de esta página.</p>
-        <div class="abono"><b>$468.000</b><span>/ mes</span></div>
-        <p class="setup-var">+ $2.450.000 de setup, una sola vez</p>
-        <ul class="incluye">
-          <li class="base">Todo lo de Tienda</li>
-          <li>Panel de gestión: stock, precios y planillas</li>
-          <li>Chat con IA y automatizaciones: turnos y respuestas de WhatsApp</li>
-          <li>App que abre sin señal</li>
-          <li>Soporte prioritario</li>
-        </ul>
-        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Plataforma.">Consultar Plataforma</a>
-      </article>
-    </div>
-    <div class="variantes-pie">
-    <div>
-      <p class="rotulo">En las cuatro</p>
-      <div class="cifras">
-        <div class="cifra"><p class="dato">Comisión</p><b>0 %</b><small>sobre tus ventas</small></div>
-      </div>
-      <div class="acciones"><a class="btn" href="#" data-wa="Hola 0800, quiero ver 0800 Commerce andando con los productos de mi negocio.">Quiero verlo con mis productos <span class="fl">→</span></a></div>
-    </div>
-    <ul class="condiciones">
-      <li><b>Qué cubre el abono.</b> Hosting, SSL, la renovación del dominio .com.ar y los cambios que indica tu variante.</li>
-      <li><b>El reloj arranca después.</b> El abono empieza el día que el sistema funciona para vos, no el día que firmás.</li>
-      <li><b>Precio congelado.</b> El abono se sostiene 12 meses; después pasa a lista, avisado por escrito.</li>
-      <li><b>La plata va directo a tu cuenta.</b> Se paga el sistema, nunca el volumen.</li>
-      <li><b>Cláusula de salida.</b> Todos tus datos en formato abierto cuando los pidas, sin costo.</li>
-      <li><b>El abono no es una bolsa de horas:</b> un desarrollo nuevo se presupuesta antes de hacerlo.</li>
-    </ul>
-    </div>
-  </div>
+<section class="sec" id="commerce" aria-labelledby="t-commerce" data-fondo="mostrador">
+<div class="fondo" aria-hidden="true"><i></i></div>
+<div class="in">
+<header class="cabeza con-vecino"><div class="sube"><p class="rotulo">01 · 0800 Commerce</p><h2 id="t-commerce">La tienda que cobra y la caja que cuadra.</h2><p class="lede">No es un carrito de compras: es el sistema que administra la marca entera en un solo lugar. El catálogo, los talles, los pedidos, la caja del local, el cobro y la plata que tiene que aparecer en tu cuenta.</p></div><img class="vecino" src="img/elenco/tito.webp" alt="" width="618" height="1000" loading="lazy" decoding="async"></header>
+<div class="recorrido" role="group" aria-label="Una venta, de punta a punta"><div class="vd"><p class="dato">Por dónde entra</p><ul><li>Tu página, con el cobro adentro</li><li>El mostrador del local</li><li>Un WhatsApp que termina en pedido</li></ul></div><span class="flecha" aria-hidden="true">→</span><div class="vd"><p class="dato">Qué hace el sistema, solo</p><ul><li>Recalcula el total contra tu catálogo</li><li>Baja el stock de ese talle</li><li>Congela el precio y la comisión</li></ul></div><span class="flecha" aria-hidden="true">→</span><div class="vd"><p class="dato">Qué te queda</p><ul><li>El pedido con su estado y su historia</li><li>El turno de caja con su arqueo</li><li>Cada cobro con su medio y su comisión</li></ul></div></div>
+<div class="subtit sube"><h3>Cuatro variantes</h3><p class="dato">Elegís hasta dónde llega</p></div>
+<div class="vd precios" data-liq="tarjeta" id="variantes" data-precios><div class="vd-tabs" role="tablist" aria-label="Variantes y precios de 0800 Commerce" data-tabs><button type="button" role="tab" id="variantes-t0" aria-controls="variantes-p0" aria-selected="true">Landing</button><button type="button" role="tab" id="variantes-t1" aria-controls="variantes-p1" aria-selected="false">Catálogo</button><button type="button" role="tab" id="variantes-t2" aria-controls="variantes-p2" aria-selected="false">Tienda</button><button type="button" role="tab" id="variantes-t3" aria-controls="variantes-p3" aria-selected="false">Plataforma</button></div><div class="vd-panel" role="tabpanel" id="variantes-p0" aria-labelledby="variantes-t0" data-v="1">
+      <div class="pp-izq"><p class="dato">Variante 01</p><h4>Landing</h4><p class="para">Para oficios y servicios: cerrajería, gas, electricidad.</p>
+        <p class="precio"><span class="vd-rod" data-rod>$78.000</span><span class="xmes">/ mes</span></p><p class="vsetup">+ $460.000 de setup, una sola vez</p>
+        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Landing.">Consultar Landing</a></div>
+      <div class="pp-der"><ul class="incluye"><li>Una página con tu dominio</li><li>Botón de WhatsApp que ya escribe</li><li>Tu zona, tus reseñas y Google</li><li>Online en una semana</li></ul></div></div><div class="vd-panel" role="tabpanel" id="variantes-p1" aria-labelledby="variantes-t1" data-v="2">
+      <div class="pp-izq"><p class="dato">Variante 02</p><h4>Catálogo WhatsApp</h4><p class="para">Para comercios chicos y gastronomía que cierran por WhatsApp.</p>
+        <p class="precio"><span class="vd-rod" data-rod>$234.000</span><span class="xmes">/ mes</span></p><p class="vsetup">+ $790.000 de setup, una sola vez</p>
+        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Catálogo WhatsApp.">Consultar Catálogo</a></div>
+      <div class="pp-der"><ul class="incluye"><li class="base">Todo lo de Landing</li><li>Catálogo con precios y fotos, hasta 60 productos cargados</li><li>Carrito que arma el pedido o la reserva y lo manda por WhatsApp</li><li>2 cambios por mes</li></ul></div></div><div class="vd-panel" role="tabpanel" id="variantes-p2" aria-labelledby="variantes-t2" data-v="3">
+      <div class="pp-izq"><p class="dato">Variante 03</p><h4>Tienda + Mercado Pago</h4><p class="para">Para marcas que venden a todo el país.</p>
+        <p class="precio"><span class="vd-rod" data-rod>$359.000</span><span class="xmes">/ mes</span></p><p class="vsetup">+ $1.490.000 de setup, una sola vez</p>
+        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Tienda + Mercado Pago.">Consultar Tienda</a></div>
+      <div class="pp-der"><ul class="incluye"><li class="base">Todo lo de Catálogo</li><li>Cobro total o seña con Mercado Pago</li><li>Configurador a medida y ficha del pedido para el taller</li><li>Galería y reels</li><li>4 cambios por mes</li></ul></div></div><div class="vd-panel" role="tabpanel" id="variantes-p3" aria-labelledby="variantes-t3" data-v="4">
+      <div class="pp-izq"><p class="dato">Variante 04</p><h4>Plataforma</h4><p class="para">Para negocios con stock y operación: el sistema entero de esta página.</p>
+        <p class="precio"><span class="vd-rod" data-rod>$468.000</span><span class="xmes">/ mes</span></p><p class="vsetup">+ $2.450.000 de setup, una sola vez</p>
+        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Plataforma.">Consultar Plataforma</a></div>
+      <div class="pp-der"><ul class="incluye"><li class="base">Todo lo de Tienda</li><li>Panel de gestión: stock, precios y planillas</li><li>Chat con IA y automatizaciones: turnos y respuestas de WhatsApp</li><li>App que abre sin señal</li><li>Soporte prioritario</li></ul></div></div></div>
+<div class="vd en-todas sube"><div class="cifra"><p class="dato">En las cuatro · Comisión</p><b>0 %</b><small>sobre tus ventas</small></div><a class="btn" href="#" data-wa="Hola 0800, quiero ver 0800 Commerce andando con los productos de mi negocio.">Quiero verlo con mis productos <span class="fl">→</span></a></div>
+<div class="subtit sube"><h3>Siete módulos</h3><p class="dato">Cada uno dice en qué estado está</p></div>
+<div class="vd-acc en-dos" data-acc><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">01</span><span class="t"><small>La venta</small>Catálogo y pedidos</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Cambiás un precio o una foto desde el panel y la página lo toma sola. Cada pedido nace con su número y su estado, y entra por el mismo camino venga de la web, del mostrador o de WhatsApp.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">02</span><span class="t"><small>La venta</small>Stock por variante</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Vendiste la última M en el mostrador y la página la sigue ofreciendo: acá no. Cada talle tiene su propia existencia, baja sola al vender, y el que está en cero se tacha en lugar de esconderse.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">03</span><span class="t"><small>La plata</small>Caja</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Turno, movimientos, arqueo y una pantalla táctil para vender en el local. Al cerrar, lo que tendría que haber, lo que contaste y el motivo de la diferencia quedan escritos en el turno, no en la memoria de nadie.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">04</span><span class="t"><small>La plata</small>Cobro online</span><span class="estado paso">Se enciende con tus cuentas</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>El pedido se paga ahí mismo: link de Mercado Pago u Openpay, o la tarjeta con Payway en tu propia página. También transferencia y efectivo contra entrega. La tarjeta la toma el proveedor; acá no se guarda.</p></div></div></div></div><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">05</span><span class="t"><small>La plata</small>Conciliación</span><span class="estado aun">Todavía no</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Saber si lo que la caja dice que cobraste es lo que el proveedor de pago dice que te pagó. Hoy no tiene pantalla en el panel, así que todavía no se ofrece.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">06</span><span class="t"><small>La entrega</small>Envíos y entregas</span><span class="estado paso">Se arma en el montaje</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Cada pedido nace con su forma de entrega y su dirección. Zonas y costos que configurás vos, envío gratis desde el monto que decidas y la ficha de despacho del día se arman en el montaje.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">07</span><span class="t"><small>La entrega</small>Gift cards</span><span class="estado aun">Se cotiza aparte</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Todavía no existen: no hay módulo, ni tabla, ni canje en caja. Es desarrollo nuevo, no entra en el setup y se cotiza aparte.</p></div></div></div></div></div>
+<p class="sin-vueltas sube"><b>Todo esto se maneja desde el panel:</b> la pantalla del dueño, en el teléfono. <a href="#panel">Mirá el panel y sus 17 módulos ↓</a></p>
+<ul class="condiciones"><li class="vd sube"><b>Qué cubre el abono.</b> Hosting, SSL, la renovación del dominio .com.ar y los cambios que indica tu variante.</li><li class="vd sube"><b>El reloj arranca después.</b> El abono empieza el día que el sistema funciona para vos, no el día que firmás.</li><li class="vd sube"><b>Precio congelado.</b> El abono se sostiene 12 meses; después pasa a lista, avisado por escrito.</li><li class="vd sube"><b>La plata va directo a tu cuenta.</b> Se paga el sistema, nunca el volumen.</li><li class="vd sube"><b>Cláusula de salida.</b> Todos tus datos en formato abierto cuando los pidas, sin costo.</li><li class="vd sube"><b>El abono no es una bolsa de horas:</b> un desarrollo nuevo se presupuesta antes de hacerlo.</li></ul>
 </div></section>
 
-<!-- ═════════════ EL PANEL ═════════════
-     La pantalla del dueño y sus 17 módulos. Los estados salen de la tabla
-     única (vault: proyectos/0800webs/negocio/panel-modulos.md): si un módulo
-     cambia de estado, se cambia allá primero y después acá y en el asistente. -->
-<section class="sec oscura elpanel" id="panel" aria-labelledby="t-panel"><div class="in">
-  <div class="cabeza sube">
-    <div>
-      <p class="rotulo">01 · 0800 Commerce · El panel</p>
-      <h2 id="t-panel">Tu negocio, en una mano.</h2>
-    </div>
-    <p class="lede dim">El panel es la pantalla del dueño. Se abre en el teléfono, arriba del mostrador, y se arma con lo que contrataste: sin pantallas apagadas. Es uno solo, y habla el idioma de tu rubro.</p>
-  </div>
-
-  <div class="pn-pills sube" id="pn-pills" role="group" aria-label="Mirá el panel según el rubro">
-    <button type="button" aria-pressed="true" data-r="gastronomia">Gastronomía</button>
-    <button type="button" aria-pressed="false" data-r="indumentaria">Indumentaria</button>
-    <button type="button" aria-pressed="false" data-r="ferreteria">Ferretería</button>
-    <button type="button" aria-pressed="false" data-r="deco">Deco</button>
-    <button type="button" aria-pressed="false" data-r="servicios">Servicios</button>
-  </div>
-
-  <div class="pn-vista">
-    <div class="pn-tel sube" role="img" aria-label="Simulación del panel en un teléfono: el resumen del día y la cola de pedidos">
-      <div class="pn-pant" aria-hidden="true">
+<section class="sec" id="panel" aria-labelledby="t-panel" data-fondo="gondolas">
+<div class="fondo" aria-hidden="true"><i></i></div>
+<div class="in">
+<header class="cabeza con-vecino"><div class="sube"><p class="rotulo">01 · 0800 Commerce · El panel</p><h2 id="t-panel">Tu negocio, en una mano.</h2><p class="lede">El panel es la pantalla del dueño. Se abre en el teléfono, arriba del mostrador, y se arma con lo que contrataste: sin pantallas apagadas. Es uno solo, y habla el idioma de tu rubro.</p></div><img class="vecino" src="img/elenco/graciela.webp" alt="" width="489" height="1000" loading="lazy" decoding="async"></header>
+<div class="pn-vista">
+  <div class="pn-tel sube" role="img" aria-label="Simulación del panel en un teléfono: el resumen del día y la cola de pedidos"><div class="pn-pant" aria-hidden="true">
         <div class="pn-barra"><b>Resumen</b><span>Hoy · 21:32</span></div>
         <div class="pn-kpis">
           <div><small>Pedidos</small><b>23</b></div>
@@ -909,352 +192,105 @@ a.pn-mod.pn-cta .va{font:700 13px var(--m);letter-spacing:.06em;text-transform:u
           <li><b>#320 · Milanesa napolitana</b><span>Mostrador</span><i class="nuevo">Nuevo</i></li>
         </ul>
         <div class="pn-menu"><span class="on">Resumen</span><span>Pedidos</span><span id="pn-lugar">Carta</span><span>Clientes</span><span>Caja</span></div>
-      </div>
-    </div>
-    <div class="pn-lado sube" aria-live="polite">
-      <p class="dato" id="pn-donde">El panel en gastronomía</p>
-      <h3 class="pn-tit" id="pn-tit">La carta, la cocina y la caja de cada servicio.</h3>
-      <ul class="pn-suma" id="pn-suma">
-        <li>Carta: precio, foto y «hoy no hay» desde el teléfono</li>
+      </div></div>
+  <div class="vd pn-lado" data-liq="tarjeta" aria-live="polite">
+    <div class="vd-tabs chico" role="group" aria-label="Mirá el panel según el rubro" id="pn-pills" data-tabs><button type="button" aria-pressed="true" data-r="gastronomia">Gastronomía</button><button type="button" aria-pressed="false" data-r="indumentaria">Indumentaria</button><button type="button" aria-pressed="false" data-r="ferreteria">Ferretería</button><button type="button" aria-pressed="false" data-r="deco">Deco</button><button type="button" aria-pressed="false" data-r="servicios">Servicios</button></div>
+    <p class="dato" id="pn-donde">El panel en gastronomía</p>
+    <h3 class="pn-tit" id="pn-tit">La carta, la cocina y la caja de cada servicio.</h3>
+    <ul class="pn-suma" id="pn-suma"><li>Carta: precio, foto y «hoy no hay» desde el teléfono</li>
         <li>Pantalla de cocina, por estación y con reloj</li>
         <li>Una caja por servicio: mediodía y noche</li>
-        <li>Recetas y costo por plato</li>
-      </ul>
-      <p class="pn-nota dato">La pantalla es una simulación con datos de ejemplo. Lo que es de un rubro no se promete en otro.</p>
-    </div>
+        <li>Recetas y costo por plato</li></ul>
+    <p class="nota dato">La pantalla es una simulación con datos de ejemplo. Lo que es de un rubro no se promete en otro.</p>
   </div>
-
-  <div class="subtit sube"><h3>Pensado para el mostrador</h3><p class="dato">Tres cosas que hace distinto</p></div>
-  <div class="panel3">
-    <div class="ficha sube"><p class="dato">La cola</p><h4>Te dice cuál va primero.</h4><p>No ordena por la hora en que entraron sino por lo que les falta. Y marca atrasado contra el reloj de tu rubro: una tienda mide en horas, una cocina en minutos.</p></div>
-    <div class="ficha sube"><p class="dato">El cierre</p><h4>La caja cierra con el motivo escrito.</h4><p>Esperado, contado, diferencia y motivo quedan juntos. Y con la caja cerrada no se cobra en efectivo: así empieza un descuadre.</p></div>
-    <div class="ficha sube"><p class="dato">Tu panel</p><h4>Se arma con lo que contrataste.</h4><p>Sin pantallas apagadas. Y cada llave abre su parte: el mostrador vende y cobra, el depósito ve pedidos y stock sin un solo número de plata.</p></div>
-  </div>
-
-  <div class="subtit sube"><h3>Diecisiete módulos</h3><p class="dato">Cada uno dice en qué estado está</p></div>
-  <div class="pn-mods">
-    <div class="pn-mod sube"><div class="arriba"><span class="num">01</span><span class="de">La venta</span></div><h4>Catálogo</h4><p>Productos, variantes, precios y fotos. Lo cambiás acá y tu página lo toma sola.</p><span class="estado ok">Andando</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">02</span><span class="de">La venta</span></div><h4>Pedidos</h4><p>Cada pedido con su número, su estado y su historia. La cola te dice cuál va primero.</p><span class="estado ok">Andando</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">03</span><span class="de">La venta</span></div><h4>Stock</h4><p>Existencias por talle o medida. Baja sola al vender y avisa cuando toca el mínimo.</p><span class="estado ok">Andando</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">04</span><span class="de">La venta</span></div><h4>Consultas</h4><p>El formulario de tu página guarda nombre, teléfono y una foto antes de abrir WhatsApp.</p><span class="estado ok">Andando</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">05</span><span class="de">La plata</span></div><h4>Caja</h4><p>Turno, movimientos con motivo y arqueo. Trae la pantalla táctil para vender en el local.</p><span class="estado ok">Andando</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">06</span><span class="de">La plata</span></div><h4>Costos</h4><p>Qué cuesta cada producto y el margen real. Hoy, en gastronomía e indumentaria.</p><span class="estado ok">Andando</span></div>
-    <div class="pn-mod aun sube"><div class="arriba"><span class="num">07</span><span class="de">La plata</span></div><h4>Conciliación</h4><p>Cruzar lo cobrado online contra lo que entró en tu cuenta. Hoy no tiene pantalla.</p><span class="estado aun">Todavía no</span></div>
-    <div class="pn-mod aun sube"><div class="arriba"><span class="num">08</span><span class="de">La plata</span></div><h4>Facturación</h4><p>Factura electrónica desde el pedido. En pausa: seguís facturando con tu sistema.</p><span class="estado aun">Todavía no</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">09</span><span class="de">El local</span></div><h4>Comandas</h4><p>El pedido sale a la pantalla de cocina, por estación y con el reloj corriendo.</p><span class="estado ok">Andando</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">10</span><span class="de">El local</span></div><h4>Entradas</h4><p>Entradas con QR, fechas con cupo y validación en la puerta con la cámara.</p><span class="estado paso">Se arma en el montaje</span></div>
-    <div class="pn-mod aun sube"><div class="arriba"><span class="num">11</span><span class="de">El local</span></div><h4>Turnos</h4><p>La fila de espera con número desde un QR. Construido; todavía sin un comercio que lo use.</p><span class="estado aun">Todavía no</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">12</span><span class="de">Los clientes</span></div><h4>Promos</h4><p>Promos que salen de tus datos: lo que se lleva junto, lo que hay que mover. Mandarlas es tuyo.</p><span class="estado ok">Andando</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">13</span><span class="de">Los clientes</span></div><h4>Campañas</h4><p>Una página por promo y el mail que la anuncia, solo a quien se suscribió.</p><span class="estado paso">Se arma en el montaje</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">14</span><span class="de">Los clientes</span></div><h4>Asistente</h4><p>Contesta con tu catálogo vivo y deriva a una persona. En el chat de tu página, hoy; en tu WhatsApp, con el alta de tu cuenta.</p><span class="estado paso">Se enciende con tus cuentas</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">15</span><span class="de">El negocio</span></div><h4>Soporte</h4><p>Hilos de reporte con su estado, entre tu comercio y nosotros.</p><span class="estado ok">Andando</span></div>
-    <div class="pn-mod sube"><div class="arriba"><span class="num">16</span><span class="de">El negocio</span></div><h4>Sucursales</h4><p>Más de un local en la misma cuenta, cada uno con su stock.</p><span class="estado paso">Se arma en el montaje</span></div>
-    <div class="pn-mod aun sube"><div class="arriba"><span class="num">17</span><span class="de">El negocio</span></div><h4>Consolidado</h4><p>La cadena de locales en una sola vista. Todavía no tiene pantalla.</p><span class="estado aun">Todavía no</span></div>
-    <a class="pn-mod pn-cta sube" href="#" data-wa="Hola 0800, quiero ver el panel andando con los productos de mi negocio."><h4>¿Cuáles van con tu negocio?</h4><p>Te lo mostramos andando con tus productos. Recién después hablamos de plata.</p><span class="va">Quiero verlo con lo mío →</span></a>
-  </div>
-
-  <div class="subtit sube"><h3>Y además</h3><p class="dato">Viene con el panel, sin ser un módulo aparte</p></div>
-  <ul class="pn-tambien sube">
-    <li><b>Nueva venta</b>La pantalla táctil del local: tocás el producto, elegís talle o medida y cobrás.</li>
-    <li><b>Vende sin señal</b>Si se corta internet, la venta queda guardada y sube sola cuando vuelve.</li>
-    <li><b>Abre en cualquier equipo</b>En el teléfono, en una tablet o en la compu del local, desde el navegador.</li>
-    <li><b>Clientes</b>Se cargan solos con cada pedido, y entran y salen en planilla.</li>
-    <li><b>Reportes</b>Las ventas a 7, 30 y 90 días. Con costos cargados, también el margen.</li>
-    <li><b>Tu página</b>Cerrás por hoy o avisás demora en la web, desde el mismo panel.</li>
-  </ul>
-
-  <p class="sin-vueltas sube"><b>Desde qué variante.</b> Desde Catálogo WhatsApp tenés el panel para mirar, con pocas funciones. El panel completo (cambiar precios y fotos, llevar stock, caja y lo demás) viene con Plataforma. Qué pantallas trae el tuyo queda en el alcance por escrito, antes de firmar.</p>
-  <p class="sin-vueltas sube"><b>En Plataforma, el asistente también vive acá:</b> contesta con tu catálogo vivo, deriva a una persona y anota por qué no se compró. En el chat de tu página, hoy; en tu WhatsApp, cuando esté el alta de tu cuenta de WhatsApp Business. Esos mensajes los cobra Meta, directo a tu cuenta.</p>
+</div>
+<div class="subtit sube"><h3>Pensado para el mostrador</h3><p class="dato">Tres cosas que hace distinto</p></div>
+<div class="tres"><div class="vd ficha sube"><p class="dato">La cola</p><h4>Te dice cuál va primero.</h4><p>No ordena por la hora en que entraron sino por lo que les falta. Y marca atrasado contra el reloj de tu rubro: una tienda mide en horas, una cocina en minutos.</p></div><div class="vd ficha sube"><p class="dato">El cierre</p><h4>La caja cierra con el motivo escrito.</h4><p>Esperado, contado, diferencia y motivo quedan juntos. Y con la caja cerrada no se cobra en efectivo: así empieza un descuadre.</p></div><div class="vd ficha sube"><p class="dato">Tu panel</p><h4>Se arma con lo que contrataste.</h4><p>Sin pantallas apagadas. Y cada llave abre su parte: el mostrador vende y cobra, el depósito ve pedidos y stock sin un solo número de plata.</p></div></div>
+<div class="subtit sube"><h3>Diecisiete módulos</h3><p class="dato">Cada uno dice en qué estado está</p></div>
+<div class="vd-acc en-dos" data-acc><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">01</span><span class="t"><small>La venta</small>Catálogo</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Productos, variantes, precios y fotos. Lo cambiás acá y tu página lo toma sola.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">02</span><span class="t"><small>La venta</small>Pedidos</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Cada pedido con su número, su estado y su historia. La cola te dice cuál va primero.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">03</span><span class="t"><small>La venta</small>Stock</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Existencias por talle o medida. Baja sola al vender y avisa cuando toca el mínimo.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">04</span><span class="t"><small>La venta</small>Consultas</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>El formulario de tu página guarda nombre, teléfono y una foto antes de abrir WhatsApp.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">05</span><span class="t"><small>La plata</small>Caja</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Turno, movimientos con motivo y arqueo. Trae la pantalla táctil para vender en el local.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">06</span><span class="t"><small>La plata</small>Costos</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Qué cuesta cada producto y el margen real. Hoy, en gastronomía e indumentaria.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">07</span><span class="t"><small>La plata</small>Conciliación</span><span class="estado aun">Todavía no</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Cruzar lo cobrado online contra lo que entró en tu cuenta. Hoy no tiene pantalla.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">08</span><span class="t"><small>La plata</small>Facturación</span><span class="estado aun">Todavía no</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Factura electrónica desde el pedido. En pausa: seguís facturando con tu sistema.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">09</span><span class="t"><small>El local</small>Comandas</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>El pedido sale a la pantalla de cocina, por estación y con el reloj corriendo.</p></div></div></div></div><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">10</span><span class="t"><small>El local</small>Entradas</span><span class="estado paso">Se arma en el montaje</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Entradas con QR, fechas con cupo y validación en la puerta con la cámara.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">11</span><span class="t"><small>El local</small>Turnos</span><span class="estado aun">Todavía no</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>La fila de espera con número desde un QR. Construido; todavía sin un comercio que lo use.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">12</span><span class="t"><small>Los clientes</small>Promos</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Promos que salen de tus datos: lo que se lleva junto, lo que hay que mover. Mandarlas es tuyo.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">13</span><span class="t"><small>Los clientes</small>Campañas</span><span class="estado paso">Se arma en el montaje</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Una página por promo y el mail que la anuncia, solo a quien se suscribió.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">14</span><span class="t"><small>Los clientes</small>Asistente</span><span class="estado paso">Se enciende con tus cuentas</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Contesta con tu catálogo vivo y deriva a una persona. En el chat de tu página, hoy; en tu WhatsApp, con el alta de tu cuenta.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">15</span><span class="t"><small>El negocio</small>Soporte</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Hilos de reporte con su estado, entre tu comercio y nosotros.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">16</span><span class="t"><small>El negocio</small>Sucursales</span><span class="estado paso">Se arma en el montaje</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Más de un local en la misma cuenta, cada uno con su stock.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">17</span><span class="t"><small>El negocio</small>Consolidado</span><span class="estado aun">Todavía no</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>La cadena de locales en una sola vista. Todavía no tiene pantalla.</p></div></div></div></div></div>
+<a class="vd pn-cta sube" data-liq="barra" href="#" data-wa="Hola 0800, quiero ver el panel andando con los productos de mi negocio."><h4>¿Cuáles van con tu negocio?</h4><p>Te lo mostramos andando con tus productos. Recién después hablamos de plata.</p><span class="va">Quiero verlo con lo mío →</span></a>
+<div class="subtit sube"><h3>Y además</h3><p class="dato">Viene con el panel, sin ser un módulo aparte</p></div>
+<ul class="tambien"><li class="vd sube"><b>Nueva venta</b>La pantalla táctil del local: tocás el producto, elegís talle o medida y cobrás.</li><li class="vd sube"><b>Vende sin señal</b>Si se corta internet, la venta queda guardada y sube sola cuando vuelve.</li><li class="vd sube"><b>Abre en cualquier equipo</b>En el teléfono, en una tablet o en la compu del local, desde el navegador.</li><li class="vd sube"><b>Clientes</b>Se cargan solos con cada pedido, y entran y salen en planilla.</li><li class="vd sube"><b>Reportes</b>Las ventas a 7, 30 y 90 días. Con costos cargados, también el margen.</li><li class="vd sube"><b>Tu página</b>Cerrás por hoy o avisás demora en la web, desde el mismo panel.</li></ul>
+<div class="vd letra sube"><p><b>Desde qué variante.</b> Desde Catálogo WhatsApp tenés el panel para mirar, con pocas funciones. El panel completo (cambiar precios y fotos, llevar stock, caja y lo demás) viene con Plataforma. Qué pantallas trae el tuyo queda en el alcance por escrito, antes de firmar.</p><p><b>En Plataforma, el asistente también vive acá:</b> contesta con tu catálogo vivo, deriva a una persona y anota por qué no se compró. En el chat de tu página, hoy; en tu WhatsApp, cuando esté el alta de tu cuenta de WhatsApp Business. Esos mensajes los cobra Meta, directo a tu cuenta.</p></div>
 </div></section>
 
-<div class="curva-banda" id="curva" aria-hidden="true"></div>
-
-<!-- ═════════════ 0800 CONTENT ═════════════ -->
-<section class="sec oscura" id="content" aria-labelledby="t-content"><div class="in">
-  <div class="cabeza sube">
-    <div>
-      <p class="rotulo">02 · 0800 Content</p>
-      <h2 id="t-content">El contenido sale de lo que vendés.</h2>
-    </div>
-    <p class="lede dim">No es una agencia con un calendario armado en enero. Es producción conectada a tu catálogo: lo que se agotó, lo que volvió, lo que baja de precio y el lanzamiento del viernes se convierten en piezas, videos e historias.</p>
-  </div>
-
-</div>
-
-<div class="escena" id="escena" data-n="49" data-nm="33">
-  <div class="esc-pin">
-    <div class="esc-cab">
-      <h3 class="esc-tit"><span>Una foto entra.</span> <span class="b">Una campaña sale.</span></h3>
-      <p class="dato esc-fase">El plan Señal son 8 piezas, 4 videos y 12 historias por mes</p>
-    </div>
-    <div class="esc-grilla">
-      <figure class="esc-t r1"><video muted loop playsinline preload="none" poster="img/muestra/hielo.webp" data-src="img/muestra/hielo.mp4" aria-label="Reel de muestra: la lata entre hielo"></video><figcaption>Reel 9:16</figcaption></figure>
-      <figure class="esc-t sq"><img src="img/muestra/fin.webp" alt="Lata azul de muestra con la etiqueta TU MARCA, en foto de estudio" width="1024" height="1024" loading="lazy"><figcaption>Key visual</figcaption></figure>
-      <figure class="esc-t pk"><img src="img/muestra/packshot.webp" alt="Packshot de la lata de muestra sobre fondo claro" width="896" height="1120" loading="lazy"><figcaption>Packshot</figcaption></figure>
-      <figure class="esc-t r2"><video muted loop playsinline preload="none" poster="img/muestra/contexto.webp" data-src="img/muestra/contexto.mp4" aria-label="Video de muestra: la lata en la mesa de un bar"></video><figcaption>En contexto</figcaption></figure>
-      <figure class="esc-t r3"><video muted loop playsinline preload="none" poster="img/muestra/historia.webp" data-src="img/muestra/historia.mp4" aria-label="Historia de muestra: la lata sobre fondo lima"></video><figcaption>Historia</figcaption></figure>
-    </div>
-    <div class="esc-lienzo" aria-hidden="true"><canvas width="720" height="720"></canvas></div>
-    <p class="dato esc-nota">Muestra hecha para esta página: la lata, la marca y hasta la foto de arranque están generadas con IA. Con tu producto se parte de tu foto real.</p>
-  </div>
-</div>
-
+<section class="sec" id="content" aria-labelledby="t-content" data-fondo="fondo">
+<div class="fondo" aria-hidden="true"><i></i></div>
 <div class="in">
-  <div class="familias">
-    <div class="familia sube"><p class="dato">Familia 01</p><h4>Imagen</h4><p>Lo que se mira quieto, hecho con tu producto y no con un banco de fotos.</p>
-      <ul class="chips"><li>Packshot</li><li>Key visual</li><li>Carrusel y placas</li><li>Lookbook</li><li>Producto en contexto</li><li>Ampliación de fotos</li></ul></div>
-    <div class="familia sube"><p class="dato">Familia 02</p><h4>Video</h4><p>Con gancho en los primeros segundos, que es lo único que decide si alguien sigue mirando.</p>
-      <ul class="chips"><li>Reel 9:16</li><li>Imagen a video</li><li>Varios planos</li><li>Motion</li><li>Video con voz</li></ul></div>
-    <div class="familia sube"><p class="dato">Familia 03</p><h4>Gráfica en tiempo real</h4><p>Fondos y telones que la computadora dibuja en vivo: pesan poco, no se pixelan y cambian de color por temporada. Como el de arriba de esta página.</p></div>
-    <div class="familia sube"><p class="dato">Familia 04</p><h4>Web</h4><p>La pieza que la gente filma y comparte, sin romper la venta en un teléfono modesto.</p>
-      <ul class="chips"><li>Scroll cinematográfico</li><li>Experiencia inmersiva</li><li>Producto girando</li></ul></div>
-    <div class="familia sube"><p class="dato">Familia 05</p><h4>Asistente</h4><p>Contesta precio, disponibilidad y envío con tus datos reales. Lo que no sabe, lo deriva a una persona: no inventa.</p></div>
-    <div class="familia sube"><p class="dato">Familia 06</p><h4>Reporte</h4><p>Qué salió, qué midió y qué entró. Números, no solo «me gusta», con la recomendación de qué repetir.</p></div>
-  </div>
-
-  <div class="subtit sube"><h3>Cómo es el mes</h3><p class="dato">En lote, con fechas y con tu OK</p></div>
-  <ol class="mes">
-    <li class="sube"><p class="dato">Días 1 a 3</p><h4>La reunión</h4><p>Novedades, lanzamientos, fechas y qué hay que dejar de decir. Sale el plan del mes.</p></li>
-    <li class="sube"><p class="dato">Días 4 a 12</p><h4>La producción</h4><p>Se genera, se descarta y se arma. La curaduría es parte del trabajo, no un extra.</p></li>
-    <li class="sube"><p class="dato">Días 13 a 16</p><h4>La revisión</h4><p>Te llega el lote completo. Mirás todo junto y devolvés los cambios juntos: eso es una ronda.</p></li>
-    <li class="sube"><p class="dato">Día 17 en adelante</p><h4>La salida</h4><p>Se programa el mes entero. Al cierre llega el reporte, y con él la reunión siguiente.</p></li>
-  </ol>
-
-  <div class="subtit sube"><h3>Tres planes</h3><p class="dato">Lo único que cambia es el abono</p></div>
-  <p class="desliza dato" aria-hidden="true">Deslizá para ver los tres →</p>
-  <div class="planes">
-    <article class="plan sube">
-      <p class="dato">Plan 01</p><h4>Señal</h4>
-      <p>Para la marca que hoy publica cuando se acuerda. Presencia pareja, todas las semanas.</p>
-      <div class="abono"><b>$195.000</b><span>/ mes</span></div>
-      <dl>
-        <div><dt>Piezas de feed</dt><dd>8</dd></div>
-        <div><dt>Videos verticales</dt><dd>4</dd></div>
-        <div><dt>Historias desde tus datos</dt><dd>12</dd></div>
-        <div><dt>Asistente en WhatsApp</dt><dd class="no">—</dd></div>
-        <div><dt>Rondas de revisión</dt><dd>1</dd></div>
-        <div><dt>Reunión y reporte</dt><dd>mensual</dd></div>
-      </dl>
-      <a class="btn borde" href="#" data-wa="Hola 0800, quiero consultar por el plan Señal de 0800 Content.">Consultar Señal</a>
-    </article>
-    <article class="plan sube">
-      <p class="dato">Plan 02</p><h4>Vidriera</h4>
-      <p>Para la que ya vende y quiere volumen: el catálogo apareciendo todos los días.</p>
-      <div class="abono"><b>$355.000</b><span>/ mes</span></div>
-      <dl>
-        <div><dt>Piezas de feed</dt><dd>14</dd></div>
-        <div><dt>Videos verticales</dt><dd>10</dd></div>
-        <div><dt>Historias desde tus datos</dt><dd>20</dd></div>
-        <div><dt>Asistente en WhatsApp</dt><dd>500 msj</dd></div>
-        <div><dt>Rondas de revisión</dt><dd>2</dd></div>
-        <div><dt>Reunión y reporte</dt><dd>mensual</dd></div>
-      </dl>
-      <a class="btn borde" href="#" data-wa="Hola 0800, quiero consultar por el plan Vidriera de 0800 Content.">Consultar Vidriera</a>
-    </article>
-    <article class="plan sube">
-      <p class="dato">Plan 03</p><h4>Temporada</h4>
-      <p>Para la que lanza por campañas: todo el volumen, más lo que no se compra por volumen.</p>
-      <div class="abono"><b>$590.000</b><span>/ mes</span></div>
-      <dl>
-        <div><dt>Piezas de feed</dt><dd>20</dd></div>
-        <div><dt>Videos verticales</dt><dd>16</dd></div>
-        <div><dt>Historias desde tus datos</dt><dd>30</dd></div>
-        <div><dt>Asistente en WhatsApp</dt><dd>1.500 msj</dd></div>
-        <div><dt>Rondas de revisión</dt><dd>3</dd></div>
-        <div><dt>Reunión y reporte</dt><dd>quincenal</dd></div>
-        <div><dt>Pieza insignia de lanzamiento</dt><dd>1 / mes</dd></div>
-        <div><dt>Caras propias de la marca</dt><dd>3</dd></div>
-        <div><dt>Gráfica en tiempo real</dt><dd>4 piezas</dd></div>
-      </dl>
-      <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por el plan Temporada de 0800 Content.">Consultar Temporada</a>
-    </article>
-  </div>
-  <div class="setup-comun sube">
-    <b>$150.000</b>
-    <p><strong>Setup, el mismo en los tres planes y una sola vez:</strong> plantillas con tu identidad, la conexión con tu catálogo y tus cuentas, y el banco de material. Subir de plan no vuelve a cobrarlo, y el abono arranca cuando tu primer mes se está publicando. La pauta de anuncios no está incluida: la cargás vos, en tu cuenta.</p>
-  </div>
-
-  <div class="reglas">
-    <div class="sube"><h4>A una cara real no se le toca la cara.</h4><p>Las fotos de personas de verdad se amplían y se igualan de color, nunca se regeneran.</p></div>
-    <div class="sube"><h4>Lo generado se revisa contra lo real.</h4><p>Forma, color y detalle contra el producto. Lo que no coincide, se rehace.</p></div>
-    <div class="sube"><h4>La publicación la aprieta una persona.</h4><p>El contenido se arma y se programa; publicar directo en Instagram espera el permiso de Meta. Lo decimos acá, no en letra chica.</p></div>
-  </div>
+<header class="cabeza con-vecino"><div class="sube"><p class="rotulo">02 · 0800 Content</p><h2 id="t-content">El contenido sale de lo que vendés.</h2><p class="lede">No es una agencia con un calendario armado en enero. Es producción conectada a tu catálogo: lo que se agotó, lo que volvió, lo que baja de precio y el lanzamiento del viernes se convierten en piezas, videos e historias.</p></div><img class="vecino" src="img/elenco/mica.webp" alt="" width="397" height="1000" loading="lazy" decoding="async"></header>
+<div class="muestra"><figure class="m-r1 sube"><video muted loop playsinline preload="none" poster="img/muestra/hielo.webp" data-src="img/muestra/hielo.mp4" aria-label="Reel de muestra: la lata entre hielo"></video><figcaption>Reel 9:16</figcaption></figure><figure class="m-sq sube"><img src="img/muestra/fin.webp" alt="Lata azul de muestra con la etiqueta TU MARCA, en foto de estudio" width="1024" height="1024" loading="lazy"><figcaption>Key visual</figcaption></figure><figure class="m-pk sube"><img src="img/muestra/packshot.webp" alt="Packshot de la lata de muestra sobre fondo claro" width="896" height="1120" loading="lazy"><figcaption>Packshot</figcaption></figure><figure class="m-r2 sube"><video muted loop playsinline preload="none" poster="img/muestra/contexto.webp" data-src="img/muestra/contexto.mp4" aria-label="Video de muestra: la lata en la mesa de un bar"></video><figcaption>En contexto</figcaption></figure><figure class="m-r3 sube"><video muted loop playsinline preload="none" poster="img/muestra/historia.webp" data-src="img/muestra/historia.mp4" aria-label="Historia de muestra: la lata sobre fondo lima"></video><figcaption>Historia</figcaption></figure></div>
+<p class="nota dato">Muestra hecha para esta página: la lata, la marca y hasta la foto de arranque están generadas con IA. Con tu producto se parte de tu foto real.</p>
+<div class="subtit sube"><h3>Tres planes</h3><p class="dato">Lo único que cambia es el abono</p></div>
+<div class="vd precios" data-liq="tarjeta" id="planes" data-precios><div class="vd-tabs" role="tablist" aria-label="Planes y precios de 0800 Content" data-tabs><button type="button" role="tab" id="planes-t0" aria-controls="planes-p0" aria-selected="true">Señal</button><button type="button" role="tab" id="planes-t1" aria-controls="planes-p1" aria-selected="false">Vidriera</button><button type="button" role="tab" id="planes-t2" aria-controls="planes-p2" aria-selected="false">Temporada</button></div><div class="vd-panel" role="tabpanel" id="planes-p0" aria-labelledby="planes-t0" data-v="1">
+      <div class="pp-izq"><p class="dato">Plan 01</p><h4>Señal</h4><p class="para">Para la marca que hoy publica cuando se acuerda. Presencia pareja, todas las semanas.</p>
+        <p class="precio"><span class="vd-rod" data-rod>$195.000</span><span class="xmes">/ mes</span></p>
+        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por el plan Señal de 0800 Content.">Consultar Señal</a></div>
+      <div class="pp-der"><dl><div><dt>Piezas de feed</dt><dd>8</dd></div><div><dt>Videos verticales</dt><dd>4</dd></div><div><dt>Historias desde tus datos</dt><dd>12</dd></div><div><dt>Asistente en WhatsApp</dt><dd class="no">—</dd></div><div><dt>Rondas de revisión</dt><dd>1</dd></div><div><dt>Reunión y reporte</dt><dd>mensual</dd></div></dl></div></div><div class="vd-panel" role="tabpanel" id="planes-p1" aria-labelledby="planes-t1" data-v="2">
+      <div class="pp-izq"><p class="dato">Plan 02</p><h4>Vidriera</h4><p class="para">Para la que ya vende y quiere volumen: el catálogo apareciendo todos los días.</p>
+        <p class="precio"><span class="vd-rod" data-rod>$355.000</span><span class="xmes">/ mes</span></p>
+        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por el plan Vidriera de 0800 Content.">Consultar Vidriera</a></div>
+      <div class="pp-der"><dl><div><dt>Piezas de feed</dt><dd>14</dd></div><div><dt>Videos verticales</dt><dd>10</dd></div><div><dt>Historias desde tus datos</dt><dd>20</dd></div><div><dt>Asistente en WhatsApp</dt><dd>500 msj</dd></div><div><dt>Rondas de revisión</dt><dd>2</dd></div><div><dt>Reunión y reporte</dt><dd>mensual</dd></div></dl></div></div><div class="vd-panel" role="tabpanel" id="planes-p2" aria-labelledby="planes-t2" data-v="3">
+      <div class="pp-izq"><p class="dato">Plan 03</p><h4>Temporada</h4><p class="para">Para la que lanza por campañas: todo el volumen, más lo que no se compra por volumen.</p>
+        <p class="precio"><span class="vd-rod" data-rod>$590.000</span><span class="xmes">/ mes</span></p>
+        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por el plan Temporada de 0800 Content.">Consultar Temporada</a></div>
+      <div class="pp-der"><dl><div><dt>Piezas de feed</dt><dd>20</dd></div><div><dt>Videos verticales</dt><dd>16</dd></div><div><dt>Historias desde tus datos</dt><dd>30</dd></div><div><dt>Asistente en WhatsApp</dt><dd>1.500 msj</dd></div><div><dt>Rondas de revisión</dt><dd>3</dd></div><div><dt>Reunión y reporte</dt><dd>quincenal</dd></div><div><dt>Pieza insignia de lanzamiento</dt><dd>1 / mes</dd></div><div><dt>Caras propias de la marca</dt><dd>3</dd></div><div><dt>Gráfica en tiempo real</dt><dd>4 piezas</dd></div></dl></div></div></div>
+<div class="vd setup-comun sube"><b>$150.000</b><p><strong>Setup, el mismo en los tres planes y una sola vez:</strong> plantillas con tu identidad, la conexión con tu catálogo y tus cuentas, y el banco de material. Subir de plan no vuelve a cobrarlo, y el abono arranca cuando tu primer mes se está publicando. La pauta de anuncios no está incluida: la cargás vos, en tu cuenta.</p></div>
+<div class="subtit sube"><h3>Cómo es el mes</h3><p class="dato">En lote, con fechas y con tu OK</p></div>
+<ol class="mes"><li class="vd sube"><p class="dato">Días 1 a 3</p><h4>La reunión</h4><p>Novedades, lanzamientos, fechas y qué hay que dejar de decir. Sale el plan del mes.</p></li><li class="vd sube"><p class="dato">Días 4 a 12</p><h4>La producción</h4><p>Se genera, se descarta y se arma. La curaduría es parte del trabajo, no un extra.</p></li><li class="vd sube"><p class="dato">Días 13 a 16</p><h4>La revisión</h4><p>Te llega el lote completo. Mirás todo junto y devolvés los cambios juntos: eso es una ronda.</p></li><li class="vd sube"><p class="dato">Día 17 en adelante</p><h4>La salida</h4><p>Se programa el mes entero. Al cierre llega el reporte, y con él la reunión siguiente.</p></li></ol>
+<div class="vd-acc en-dos familias" data-acc><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">01</span><span class="t"><small>Familia</small>Imagen</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Lo que se mira quieto, hecho con tu producto y no con un banco de fotos.</p><ul class="chips"><li>Packshot</li><li>Key visual</li><li>Carrusel y placas</li><li>Lookbook</li><li>Producto en contexto</li><li>Ampliación de fotos</li></ul></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">02</span><span class="t"><small>Familia</small>Video</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Con gancho en los primeros segundos, que es lo único que decide si alguien sigue mirando.</p><ul class="chips"><li>Reel 9:16</li><li>Imagen a video</li><li>Varios planos</li><li>Motion</li><li>Video con voz</li></ul></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">03</span><span class="t"><small>Familia</small>Gráfica en tiempo real</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Fondos y telones que la computadora dibuja en vivo: pesan poco, no se pixelan y cambian de color por temporada. Como el de arriba de esta página.</p></div></div></div></div><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">04</span><span class="t"><small>Familia</small>Web</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>La pieza que la gente filma y comparte, sin romper la venta en un teléfono modesto.</p><ul class="chips"><li>Scroll cinematográfico</li><li>Experiencia inmersiva</li><li>Producto girando</li></ul></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">05</span><span class="t"><small>Familia</small>Asistente</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Contesta precio, disponibilidad y envío con tus datos reales. Lo que no sabe, lo deriva a una persona: no inventa.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">06</span><span class="t"><small>Familia</small>Reporte</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Qué salió, qué midió y qué entró. Números, no solo «me gusta», con la recomendación de qué repetir.</p></div></div></div></div></div>
+<div class="tres"><div class="vd ficha sube"><h4>A una cara real no se le toca la cara.</h4><p>Las fotos de personas de verdad se amplían y se igualan de color, nunca se regeneran.</p></div><div class="vd ficha sube"><h4>Lo generado se revisa contra lo real.</h4><p>Forma, color y detalle contra el producto. Lo que no coincide, se rehace.</p></div><div class="vd ficha sube"><h4>La publicación la aprieta una persona.</h4><p>El contenido se arma y se programa; publicar directo en Instagram espera el permiso de Meta. Lo decimos acá, no en letra chica.</p></div></div>
 </div></section>
 
-</div></div>
-
-<!-- ═════════════ PORTFOLIO ═════════════ -->
-<section class="sec" id="portfolio" aria-labelledby="t-portfolio"><div class="in">
-  <div class="cabeza sube">
-    <div>
-      <p class="rotulo">03 · Portfolio</p>
-      <h2 id="t-portfolio">Webs andando y demos.</h2>
-    </div>
-    <p class="lede dim">Las que dicen «en vivo» están funcionando hoy, con su dominio. Las demos las armamos con el material real de cada marca para mostrársela antes de hablar: primero la ves. Se abren con invitación: tocá una y te la mandamos.</p>
-  </div>
-
-  <div class="filtro" role="group" aria-label="Filtrar el portfolio">
-    <button type="button" data-filtro="todas" aria-pressed="true">Todas <span>18</span></button>
-    <button type="button" data-filtro="vivo" aria-pressed="false">En vivo <span>6</span></button>
-    <button type="button" data-filtro="demo" aria-pressed="false">Demos <span>12</span></button>
-  </div>
-  <div class="filtro" role="group" aria-label="Filtrar el portfolio por rubro" id="filtro-rubro" hidden></div>
-
-  <ul class="obras" id="obras">
-    <li class="obra" data-estado="vivo" data-id="10mil11" data-rubro="tiendas"><a href="https://www.10mil11.com/" target="_blank" rel="noopener">
-      <div class="foto"><img src="img/portfolio/10mil11.jpg" alt="Portada de 10Mil11: lámparas de hierro y caireles" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div>
-      <div class="txt"><h3>10Mil11 <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Lámparas hechas a mano · La Plata</p>
-        <p>Catálogo con los precios de su tienda y reserva con seña desde la misma página.</p>
-        <ul class="chips"><li>Catálogo</li><li>Reserva con seña</li><li>Panel del dueño</li></ul></div></a></li>
-
-    <li class="obra" data-estado="vivo" data-id="hugosushi" data-rubro="gastronomia"><a href="https://hugosushi.online/" target="_blank" rel="noopener">
-      <div class="foto"><img src="img/portfolio/hugosushi.jpg" alt="Portada de Hugo Sushi: el sushi del fin del mundo" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div>
-      <div class="txt"><h3>Hugo Sushi <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Sushi · Ushuaia</p>
-        <p>La carta sale del panel: nombre, foto, porciones y precio. El pedido se arma y llega por WhatsApp.</p>
-        <ul class="chips"><li>Carta desde el panel</li><li>Descuentos</li><li>Pedido a WhatsApp</li></ul></div></a></li>
-
-    <li class="obra" data-estado="vivo" data-id="cocinadejavi" data-rubro="gastronomia"><a href="https://lacocinadejavi.com/" target="_blank" rel="noopener">
-      <div class="foto"><img src="img/portfolio/cocinadejavi.jpg" alt="Portada de La cocina de Javi: la próxima ronda se está cocinando" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div>
-      <div class="txt"><h3>La cocina de Javi <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Cocina de autor · La Plata</p>
-        <p>La ronda del barrio: reservás tu porción, gana el plato más pedido y mientras más son, más barato para todos.</p>
-        <ul class="chips"><li>Pedidos</li><li>Precio por escalones</li><li>Referidos</li></ul></div></a></li>
-
-    <li class="obra" data-estado="vivo" data-id="fixit" data-rubro="oficios"><a href="https://www.fixit-electricidad.com/" target="_blank" rel="noopener">
-      <div class="foto"><img src="img/portfolio/fixit.jpg" alt="Portada de FIX IT! electricidad" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div>
-      <div class="txt"><h3>FIX IT! electricidad <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Electricista · La Plata</p>
-        <p>Un tablero de térmicas que arma la consulta y la manda a WhatsApp, con los trabajos a la vista.</p>
-        <ul class="chips"><li>Consulta guiada</li><li>WhatsApp</li><li>Trabajos</li></ul></div></a></li>
-
-    <li class="obra" data-estado="vivo" data-id="dobleaa" data-rubro="estudios"><a href="https://www.dobleaa.ink/" target="_blank" rel="noopener">
-      <div class="foto"><img src="img/portfolio/dobleaa.jpg" alt="Portada de Doble AA Tattoo" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div>
-      <div class="txt"><h3>Doble AA Tattoo <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Tatuador · Mallorca</p>
-        <p>Realismo en negro y gris: la consulta con foto desde la portada y los cuidados del tatuaje.</p>
-        <ul class="chips"><li>Consultas con foto</li><li>Galería</li><li>Cuidados</li></ul></div></a></li>
-
-    <li class="obra" data-estado="vivo" data-id="laadvisory" data-rubro="estudios"><a href="https://la-advisory.com/" target="_blank" rel="noopener">
-      <div class="foto"><img src="img/portfolio/laadvisory.jpg" alt="Portada de advisory-la: tu negocio tiene potencial" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div>
-      <div class="txt"><h3>advisory-la <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Asesoría para pymes</p>
-        <p>Asesoría administrativa para pymes y emprendedores, contada en una página sobria y directa.</p>
-        <ul class="chips"><li>Servicios</li><li>WhatsApp</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="dstroy" data-rubro="tiendas"><a href="#" data-wa="Hola 0800, quiero ver la demo de D-STROY. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de D-STROY">
-      <div class="foto"><img src="img/portfolio/dstroy.jpg" alt="Demo de D-STROY: prendas que destacan sin gritar" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>D-STROY <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Streetwear</p>
-        <p>Una tienda con las prendas de su catálogo, los talles y el stock leídos del panel en vivo.</p>
-        <ul class="chips"><li>Talles y stock</li><li>Pedido</li><li>Día y noche</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="naos" data-rubro="gastronomia"><a href="#" data-wa="Hola 0800, quiero ver la demo de Nao's Burgers. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Nao's Burgers">
-      <div class="foto"><img src="img/portfolio/naos.jpg" alt="Demo de Nao's Burgers: las verdaderas burgers" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>Nao's Burgers <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Hamburguesería · La Plata</p>
-        <p>La carta de su placa y un armador de pedido que sale escrito por WhatsApp, sin preguntar precios.</p>
-        <ul class="chips"><li>Carta</li><li>Armador de pedido</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="depiero" data-rubro="ferreterias"><a href="#" data-wa="Hola 0800, quiero ver la demo de Ferretería De Piero. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Ferretería De Piero">
-      <div class="foto"><img src="img/portfolio/depiero.jpg" alt="Demo de FDP Ferretería De Piero" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>Ferretería De Piero <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Ferretería · La Plata</p>
-        <p>La cajonera de rubros, una nota de pedido como en el mostrador y un calibre para la bulonería.</p>
-        <ul class="chips"><li>Nota de pedido</li><li>Calibre</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="byehenry" data-rubro="gastronomia"><a href="#" data-wa="Hola 0800, quiero ver la demo de Bye Henry. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Bye Henry">
-      <div class="foto"><img src="img/portfolio/byehenry.jpg" alt="Demo de Bye Henry: burgers con motor de Ford" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>Bye Henry <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Burgers, pizzas y birra · La Plata</p>
-        <p>Hamburguesas con nombre de Ford, promos para grupos grandes y la carta entera a mano.</p>
-        <ul class="chips"><li>Carta</li><li>Promos para grupos</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="cortez" data-rubro="gastronomia"><a href="#" data-wa="Hola 0800, quiero ver la demo de Cortez. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Cortez">
-      <div class="foto"><img src="img/portfolio/cortez.jpg" alt="Demo de Cortez: fuego, pastas frescas y sobremesa larga" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>Cortez <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Restaurante · La Plata</p>
-        <p>Cocina de fuego y pastas frescas, con la reserva de mesa a un toque.</p>
-        <ul class="chips"><li>Carta</li><li>Reservas</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="surgenetics" data-rubro="tiendas"><a href="#" data-wa="Hola 0800, quiero ver la demo de Sur Genetics. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Sur Genetics">
-      <div class="foto"><img src="img/portfolio/surgenetics.jpg" alt="Demo de Sur Genetics: la genética del sur" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>Sur Genetics <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Banco de semillas · Argentina</p>
-        <p>Veintidós genéticas con su ficha técnica completa y una experiencia inmersiva para recorrerlas.</p>
-        <ul class="chips"><li>Catálogo</li><li>Inmersiva</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="mb17" data-rubro="artistas"><a href="#" data-wa="Hola 0800, quiero ver la demo de MB17 Sports Group. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de MB17 Sports Group">
-      <div class="foto"><img src="img/portfolio/mb17.jpg" alt="Demo de MB17 Sports Group: números que marcan la diferencia" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>MB17 Sports Group <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Representación de futbolistas</p>
-        <p>El plantel en cartas que se dan vuelta, con los datos de cada jugador.</p>
-        <ul class="chips"><li>Plantel</li><li>Cartas animadas</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="schoolofheels" data-rubro="estudios"><a href="#" data-wa="Hola 0800, quiero ver la demo de School of Heels. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de School of Heels">
-      <div class="foto"><img src="img/portfolio/schoolofheels.jpg" alt="Demo de School of Heels Ushuaia" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>School of Heels <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Escuela de baile · Ushuaia</p>
-        <p>Heels y street dance: clases, horarios y sus propios videos como portada.</p>
-        <ul class="chips"><li>Clases</li><li>Video</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="yarcho" data-rubro="artistas"><a href="#" data-wa="Hola 0800, quiero ver la demo de Juan Yarcho. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Juan Yarcho">
-      <div class="foto"><img src="img/portfolio/yarcho.jpg" alt="Demo de Juan Yarcho, fotografía" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>Juan Yarcho <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Fotografía · Patagonia</p>
-        <p>Obra en ediciones limitadas, sin recortar, a pantalla completa.</p>
-        <ul class="chips"><li>Obra</li><li>Gráfica en tiempo real</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="malena" data-rubro="artistas"><a href="#" data-wa="Hola 0800, quiero ver la demo de Malena Narvay. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Malena Narvay">
-      <div class="foto"><img src="img/portfolio/malena.jpg" alt="Demo de Malena Narvay: le metimos techno al pop" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>Malena Narvay <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Artista · pop y techno</p>
-        <p>Lanzamientos, fechas y su comunidad, con la estética de su show.</p>
-        <ul class="chips"><li>Artista</li><li>Comunidad</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="ultimofaro" data-rubro="hospedaje"><a href="#" data-wa="Hola 0800, quiero ver la demo de Último Faro. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Último Faro">
-      <div class="foto"><img src="img/portfolio/ultimofaro.jpg" alt="Demo de Último Faro: dormí en el fin del mundo" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>Último Faro <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Hospedaje · Ushuaia · ficticio</p>
-        <p>Una hostería inventada para mostrar el rubro: disponibilidad, seña y el planificador del día.</p>
-        <ul class="chips"><li>Disponibilidad</li><li>Seña</li><li>Dos idiomas</li></ul></div></a></li>
-
-    <li class="obra" data-estado="demo" data-id="ushber" data-rubro="hospedaje"><a href="#" data-wa="Hola 0800, quiero ver la demo de Ushber. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Ushber">
-      <div class="foto"><img src="img/portfolio/ushber.jpg" alt="Demo de Ushber: tu viaje, fin del mundo" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div>
-      <div class="txt"><h3>Ushber <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Viajes · Ushuaia · concepto</p>
-        <p>Una app instalable para pedir viaje con el precio fijo antes de subir. Choferes y tarifas de ficción.</p>
-        <ul class="chips"><li>App instalable</li><li>Mapa</li></ul></div></a></li>
-  </ul>
-  <button type="button" class="btn borde ver-demos" id="ver-demos" hidden>Ver también las 12 demos</button>
-  <p class="aclaracion" id="obras-vacio" hidden>No hay webs de ese rubro con este filtro. Probá con «Todas».</p>
-
-  <p class="aclaracion sube">Las demos no son la web oficial de esas marcas: son propuestas que les armamos con su material para que la vean andando. Las marcadas como ficticio o concepto usan datos inventados.</p>
+<section class="sec" id="portfolio" aria-labelledby="t-portfolio" data-fondo="calle">
+<div class="fondo" aria-hidden="true"><i></i></div>
+<div class="in">
+<header class="cabeza con-vecino con-extra"><div class="sube"><p class="rotulo">03 · Portfolio</p><h2 id="t-portfolio">Webs andando y demos.</h2><p class="lede">Las que dicen «en vivo» están funcionando hoy, con su dominio. Las demos las armamos con el material real de cada marca para mostrársela antes de hablar: primero la ves. Se abren con invitación: tocá una y te la mandamos.</p><div class="vd vd-tabs" data-liq="barra" role="group" aria-label="Filtrar el portfolio" id="filtro" data-tabs>
+  <button type="button" data-filtro="vivo" aria-pressed="true">En vivo <span>6</span></button><button type="button" data-filtro="demo" aria-pressed="false">Demos <span>12</span></button><button type="button" data-filtro="todas" aria-pressed="false">Todas <span>18</span></button>
+</div></div><img class="vecino" src="img/elenco/nico.webp" alt="" width="384" height="1000" loading="lazy" decoding="async"></header>
+<ul class="obras" id="obras"><li class="obra vd" data-estado="vivo" data-id="10mil11" data-rubro="tiendas"><a href="https://www.10mil11.com/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/10mil11.jpg" alt="Portada de 10Mil11: lámparas de hierro y caireles" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>10Mil11 <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Lámparas hechas a mano · La Plata</p><p>Catálogo con los precios de su tienda y reserva con seña desde la misma página.</p><ul class="chips"><li>Catálogo</li><li>Reserva con seña</li><li>Panel del dueño</li></ul></div></a></li>
+<li class="obra vd" data-estado="vivo" data-id="hugosushi" data-rubro="gastronomia"><a href="https://hugosushi.online/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/hugosushi.jpg" alt="Portada de Hugo Sushi: el sushi del fin del mundo" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>Hugo Sushi <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Sushi · Ushuaia</p><p>La carta sale del panel: nombre, foto, porciones y precio. El pedido se arma y llega por WhatsApp.</p><ul class="chips"><li>Carta desde el panel</li><li>Descuentos</li><li>Pedido a WhatsApp</li></ul></div></a></li>
+<li class="obra vd" data-estado="vivo" data-id="cocinadejavi" data-rubro="gastronomia"><a href="https://lacocinadejavi.com/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/cocinadejavi.jpg" alt="Portada de La cocina de Javi: la próxima ronda se está cocinando" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>La cocina de Javi <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Cocina de autor · La Plata</p><p>La ronda del barrio: reservás tu porción, gana el plato más pedido y mientras más son, más barato para todos.</p><ul class="chips"><li>Pedidos</li><li>Precio por escalones</li><li>Referidos</li></ul></div></a></li>
+<li class="obra vd" data-estado="vivo" data-id="fixit" data-rubro="oficios"><a href="https://www.fixit-electricidad.com/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/fixit.jpg" alt="Portada de FIX IT! electricidad" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>FIX IT! electricidad <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Electricista · La Plata</p><p>Un tablero de térmicas que arma la consulta y la manda a WhatsApp, con los trabajos a la vista.</p><ul class="chips"><li>Consulta guiada</li><li>WhatsApp</li><li>Trabajos</li></ul></div></a></li>
+<li class="obra vd" data-estado="vivo" data-id="dobleaa" data-rubro="estudios"><a href="https://www.dobleaa.ink/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/dobleaa.jpg" alt="Portada de Doble AA Tattoo" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>Doble AA Tattoo <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Tatuador · Mallorca</p><p>Realismo en negro y gris: la consulta con foto desde la portada y los cuidados del tatuaje.</p><ul class="chips"><li>Consultas con foto</li><li>Galería</li><li>Cuidados</li></ul></div></a></li>
+<li class="obra vd" data-estado="vivo" data-id="laadvisory" data-rubro="estudios"><a href="https://la-advisory.com/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/laadvisory.jpg" alt="Portada de advisory-la: tu negocio tiene potencial" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>advisory-la <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Asesoría para pymes</p><p>Asesoría administrativa para pymes y emprendedores, contada en una página sobria y directa.</p><ul class="chips"><li>Servicios</li><li>WhatsApp</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="dstroy" data-rubro="tiendas"><a href="#" data-wa="Hola 0800, quiero ver la demo de D-STROY. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de D-STROY"><div class="foto"><img src="img/portfolio/dstroy.jpg" alt="Demo de D-STROY: prendas que destacan sin gritar" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>D-STROY <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Streetwear</p><p>Una tienda con las prendas de su catálogo, los talles y el stock leídos del panel en vivo.</p><ul class="chips"><li>Talles y stock</li><li>Pedido</li><li>Día y noche</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="naos" data-rubro="gastronomia"><a href="#" data-wa="Hola 0800, quiero ver la demo de Nao's Burgers. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Nao's Burgers"><div class="foto"><img src="img/portfolio/naos.jpg" alt="Demo de Nao's Burgers: las verdaderas burgers" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Nao's Burgers <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Hamburguesería · La Plata</p><p>La carta de su placa y un armador de pedido que sale escrito por WhatsApp, sin preguntar precios.</p><ul class="chips"><li>Carta</li><li>Armador de pedido</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="depiero" data-rubro="ferreterias"><a href="#" data-wa="Hola 0800, quiero ver la demo de Ferretería De Piero. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Ferretería De Piero"><div class="foto"><img src="img/portfolio/depiero.jpg" alt="Demo de FDP Ferretería De Piero" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Ferretería De Piero <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Ferretería · La Plata</p><p>La cajonera de rubros, una nota de pedido como en el mostrador y un calibre para la bulonería.</p><ul class="chips"><li>Nota de pedido</li><li>Calibre</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="byehenry" data-rubro="gastronomia"><a href="#" data-wa="Hola 0800, quiero ver la demo de Bye Henry. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Bye Henry"><div class="foto"><img src="img/portfolio/byehenry.jpg" alt="Demo de Bye Henry: burgers con motor de Ford" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Bye Henry <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Burgers, pizzas y birra · La Plata</p><p>Hamburguesas con nombre de Ford, promos para grupos grandes y la carta entera a mano.</p><ul class="chips"><li>Carta</li><li>Promos para grupos</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="cortez" data-rubro="gastronomia"><a href="#" data-wa="Hola 0800, quiero ver la demo de Cortez. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Cortez"><div class="foto"><img src="img/portfolio/cortez.jpg" alt="Demo de Cortez: fuego, pastas frescas y sobremesa larga" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Cortez <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Restaurante · La Plata</p><p>Cocina de fuego y pastas frescas, con la reserva de mesa a un toque.</p><ul class="chips"><li>Carta</li><li>Reservas</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="surgenetics" data-rubro="tiendas"><a href="#" data-wa="Hola 0800, quiero ver la demo de Sur Genetics. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Sur Genetics"><div class="foto"><img src="img/portfolio/surgenetics.jpg" alt="Demo de Sur Genetics: la genética del sur" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Sur Genetics <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Banco de semillas · Argentina</p><p>Veintidós genéticas con su ficha técnica completa y una experiencia inmersiva para recorrerlas.</p><ul class="chips"><li>Catálogo</li><li>Inmersiva</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="mb17" data-rubro="artistas"><a href="#" data-wa="Hola 0800, quiero ver la demo de MB17 Sports Group. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de MB17 Sports Group"><div class="foto"><img src="img/portfolio/mb17.jpg" alt="Demo de MB17 Sports Group: números que marcan la diferencia" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>MB17 Sports Group <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Representación de futbolistas</p><p>El plantel en cartas que se dan vuelta, con los datos de cada jugador.</p><ul class="chips"><li>Plantel</li><li>Cartas animadas</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="schoolofheels" data-rubro="estudios"><a href="#" data-wa="Hola 0800, quiero ver la demo de School of Heels. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de School of Heels"><div class="foto"><img src="img/portfolio/schoolofheels.jpg" alt="Demo de School of Heels Ushuaia" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>School of Heels <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Escuela de baile · Ushuaia</p><p>Heels y street dance: clases, horarios y sus propios videos como portada.</p><ul class="chips"><li>Clases</li><li>Video</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="yarcho" data-rubro="artistas"><a href="#" data-wa="Hola 0800, quiero ver la demo de Juan Yarcho. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Juan Yarcho"><div class="foto"><img src="img/portfolio/yarcho.jpg" alt="Demo de Juan Yarcho, fotografía" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Juan Yarcho <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Fotografía · Patagonia</p><p>Obra en ediciones limitadas, sin recortar, a pantalla completa.</p><ul class="chips"><li>Obra</li><li>Gráfica en tiempo real</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="malena" data-rubro="artistas"><a href="#" data-wa="Hola 0800, quiero ver la demo de Malena Narvay. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Malena Narvay"><div class="foto"><img src="img/portfolio/malena.jpg" alt="Demo de Malena Narvay: le metimos techno al pop" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Malena Narvay <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Artista · pop y techno</p><p>Lanzamientos, fechas y su comunidad, con la estética de su show.</p><ul class="chips"><li>Artista</li><li>Comunidad</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="ultimofaro" data-rubro="hospedaje"><a href="#" data-wa="Hola 0800, quiero ver la demo de Último Faro. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Último Faro"><div class="foto"><img src="img/portfolio/ultimofaro.jpg" alt="Demo de Último Faro: dormí en el fin del mundo" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Último Faro <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Hospedaje · Ushuaia · ficticio</p><p>Una hostería inventada para mostrar el rubro: disponibilidad, seña y el planificador del día.</p><ul class="chips"><li>Disponibilidad</li><li>Seña</li><li>Dos idiomas</li></ul></div></a></li>
+<li class="obra vd" data-estado="demo" data-id="ushber" data-rubro="hospedaje"><a href="#" data-wa="Hola 0800, quiero ver la demo de Ushber. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Ushber"><div class="foto"><img src="img/portfolio/ushber.jpg" alt="Demo de Ushber: tu viaje, fin del mundo" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Ushber <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Viajes · Ushuaia · concepto</p><p>Una app instalable para pedir viaje con el precio fijo antes de subir. Choferes y tarifas de ficción.</p><ul class="chips"><li>App instalable</li><li>Mapa</li></ul></div></a></li></ul>
+<p class="aclaracion sube">Las demos no son la web oficial de esas marcas: son propuestas que les armamos con su material para que la vean andando. Las marcadas como ficticio o concepto usan datos inventados.</p>
 </div></section>
 
-<!-- ═════════════ CÓMO TRABAJAMOS ═════════════ -->
-<section class="sec blanca" id="como" aria-labelledby="t-como"><div class="in">
-  <div class="cabeza ancha sube">
-    <div>
-      <p class="rotulo">04 · Cómo trabajamos</p>
-      <h2 id="t-como">Primero la ves. Después hablamos. Después pagás.</h2>
-    </div>
-    <p class="lede dim">Es la regla de la casa y no tiene asterisco: preferimos mostrarte el sistema con lo tuyo adentro antes que convencerte con una presentación.</p>
-  </div>
-  <ol class="pasos">
-    <li class="sube"><span class="n">01</span><h4>Una charla de veinte minutos</h4><p>Cómo vendés hoy, dónde se te va el tiempo y qué número no sabés. Sin costo y sin compromiso.</p></li>
-    <li class="sube"><span class="n">02</span><h4>Te lo mostramos andando</h4><p>Con tus productos adentro. No una presentación: el sistema de verdad, para que lo toques antes de decidir.</p></li>
-    <li class="sube"><span class="n">03</span><h4>Alcance por escrito</h4><p>Qué se conecta, qué se construye nuevo, qué no entra y en qué plazo. Recién ahí se firma.</p></li>
-    <li class="sube"><span class="n">04</span><h4>Montaje y salida</h4><p>Con una venta de prueba de punta a punta antes de salir. El abono arranca cuando ya funciona para vos.</p></li>
-  </ol>
-  <div class="duenos">
-    <div class="sube"><p class="dato">Tuyos</p><h4>Los datos y las piezas</h4><p>Catálogo, ventas, clientes y todo lo que se produce para tu marca. Te los llevás cuando quieras, sin costo.</p></div>
-    <div class="sube"><p class="dato">Tuya</p><h4>La plata</h4><p>Las llaves de cobro viven en tu espacio y el dinero va directo a tu cuenta. Nunca pasa por la nuestra.</p></div>
-    <div class="sube"><p class="dato">Nuestro</p><h4>El método</h4><p>La plataforma, las plantillas y el motor. Es lo que hace que el mes doce cueste lo mismo que el primero.</p></div>
-  </div>
+<section class="sec" id="como" aria-labelledby="t-como" data-fondo="vidriera">
+<div class="fondo" aria-hidden="true"><i></i></div>
+<div class="in">
+<header class="cabeza con-vecino"><div class="sube"><p class="rotulo">04 · Cómo trabajamos</p><h2 id="t-como">Primero la ves. Después hablamos. Después pagás.</h2><p class="lede">Es la regla de la casa y no tiene asterisco: preferimos mostrarte el sistema con lo tuyo adentro antes que convencerte con una presentación.</p></div><img class="vecino" src="img/elenco/rulo.webp" alt="" width="350" height="1000" loading="lazy" decoding="async"></header>
+<ol class="pasos"><li class="vd sube"><span class="n">01</span><h4>Una charla de veinte minutos</h4><p>Cómo vendés hoy, dónde se te va el tiempo y qué número no sabés. Sin costo y sin compromiso.</p></li><li class="vd sube"><span class="n">02</span><h4>Te lo mostramos andando</h4><p>Con tus productos adentro. No una presentación: el sistema de verdad, para que lo toques antes de decidir.</p></li><li class="vd sube"><span class="n">03</span><h4>Alcance por escrito</h4><p>Qué se conecta, qué se construye nuevo, qué no entra y en qué plazo. Recién ahí se firma.</p></li><li class="vd sube"><span class="n">04</span><h4>Montaje y salida</h4><p>Con una venta de prueba de punta a punta antes de salir. El abono arranca cuando ya funciona para vos.</p></li></ol>
+<div class="tres"><div class="vd ficha sube"><p class="dato">Tuyos</p><h4>Los datos y las piezas</h4><p>Catálogo, ventas, clientes y todo lo que se produce para tu marca. Te los llevás cuando quieras, sin costo.</p></div><div class="vd ficha sube"><p class="dato">Tuya</p><h4>La plata</h4><p>Las llaves de cobro viven en tu espacio y el dinero va directo a tu cuenta. Nunca pasa por la nuestra.</p></div><div class="vd ficha sube"><p class="dato">Nuestro</p><h4>El método</h4><p>La plataforma, las plantillas y el motor. Es lo que hace que el mes doce cueste lo mismo que el primero.</p></div></div>
 </div></section>
 
-<!-- ═════════════ CIERRE ═════════════ -->
-<section class="sec oscura cierre" id="hablemos" aria-labelledby="t-hablemos">
-<canvas class="hilos" id="hilos" aria-hidden="true"></canvas>
+<section class="sec cierre" id="hablemos" aria-labelledby="t-hablemos" data-fondo="calle">
+<div class="fondo" aria-hidden="true"><i></i></div>
 <div class="in">
   <p class="rotulo">Hablemos</p>
   <h2 id="t-hablemos">¿Lo vemos con lo tuyo adentro?</h2>
-  <p class="lede dim">Escribinos y te lo mostramos andando con tus productos. Si no te sirve, nos lo decís y listo: no hay nada firmado.</p>
+  <p class="lede">Escribinos y te lo mostramos andando con tus productos. Si no te sirve, nos lo decís y listo: no hay nada firmado.</p>
   <a class="tel" href="#" data-wa="Hola 0800, quiero verlo andando con lo de mi marca.">+54 9 221 317-2949</a>
+  <a class="vd vd-desliza" data-liq="barra" href="#" data-wa="Hola 0800, quiero verlo andando con lo de mi marca." data-desliza><span class="vd-desliza-txt">Deslizá para escribirnos por WhatsApp</span><span class="vd-desliza-perilla" aria-hidden="true">→</span></a>
   <div class="acciones">
     <a class="btn" href="#" data-wa="Hola 0800, quiero verlo andando con lo de mi marca.">Escribinos por WhatsApp <span class="fl">→</span></a>
-    <a class="btn borde" href="mailto:hola@0800webs.com">hola@0800webs.com</a>
+    <a class="vd vd-btn" data-liq="boton" href="mailto:hola@0800webs.com">hola@0800webs.com</a>
   </div>
-  <div class="que-tenes">
-    <p class="dato">¿Qué tenés? Tocá el tuyo y escribinos</p>
-    <nav aria-label="Escribinos según tu rubro" id="que-tenes"></nav>
-  </div>
+  <div class="que-tenes"><p class="dato">¿Qué tenés? Tocá el tuyo y escribinos</p><nav aria-label="Escribinos según tu rubro" id="que-tenes"></nav></div>
+  <div class="vereda" aria-hidden="true"><img class="vecino" src="img/elenco/rulo.webp" alt="" width="350" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/tito.webp" alt="" width="618" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/graciela.webp" alt="" width="489" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/nelly.webp" alt="" width="618" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/luz.webp" alt="" width="552" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/nico.webp" alt="" width="384" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/beto.webp" alt="" width="550" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/mica.webp" alt="" width="397" height="1000" loading="lazy" decoding="async"></div>
 </div></section>
-
 </main>
 
 <footer class="pie"><div class="in">
@@ -1265,376 +301,9 @@ a.pn-mod.pn-cta .va{font:700 13px var(--m);letter-spacing:.06em;text-transform:u
 <div class="in"><p class="gigante" id="gigante" aria-hidden="true">0800</p></div>
 </footer>
 
-<a class="fija" id="fija" href="#" data-wa="Hola 0800, quiero consultar por Commerce o Content para mi marca.">WhatsApp →</a>
-
-<script src="bits.js?v=2"></script>
-<script src="rubros.js?v=3"></script>
-<script src="escena.js?v=1" defer></script>
-<script>
-/* ═══════════════════════════════════════════════════════════
-   CONFIG · lo que se toca seguido
-   ═══════════════════════════════════════════════════════════ */
-var CFG = {
-  WA: '5492213172949'   /* el WhatsApp de 0800 */
-};
-
-document.documentElement.classList.add('js');
-
-/* WhatsApp con el mensaje armado */
-document.querySelectorAll('[data-wa]').forEach(function (a) {
-  a.href = 'https://wa.me/' + CFG.WA + '?text=' + encodeURIComponent(a.getAttribute('data-wa'));
-  a.target = '_blank';
-  a.rel = 'noopener';
-});
-
-/* filtro del portfolio: por estado (en vivo / demo) y por rubro */
-var FILTRO = { estado: 'todas', rubro: 'todos' };
-function filtrarPortfolio() {
-  var hay = 0;
-  if (window.DESPLEGAR_OBRAS && (FILTRO.estado !== 'todas' || FILTRO.rubro !== 'todos')) window.DESPLEGAR_OBRAS();
-  document.querySelectorAll('#obras .obra').forEach(function (o) {
-    o.hidden = (FILTRO.estado !== 'todas' && o.getAttribute('data-estado') !== FILTRO.estado) ||
-               (FILTRO.rubro !== 'todos' && o.getAttribute('data-rubro') !== FILTRO.rubro);
-    if (!o.hidden) hay++;
-  });
-  document.getElementById('obras-vacio').hidden = hay > 0;
-  document.querySelectorAll('[data-filtro]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-filtro') === FILTRO.estado ? 'true' : 'false'); });
-  document.querySelectorAll('[data-rubro-f]').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-rubro-f') === FILTRO.rubro ? 'true' : 'false'); });
-  if (window.CROMA) window.CROMA.colocar();
-}
-document.addEventListener('click', function (e) {
-  var b = e.target.closest && e.target.closest('[data-filtro],[data-rubro-f]');
-  if (!b) return;
-  if (b.hasAttribute('data-filtro')) FILTRO.estado = b.getAttribute('data-filtro');
-  else FILTRO.rubro = b.getAttribute('data-rubro-f');
-  filtrarPortfolio();
-});
-
-/* en el celular el portfolio arranca con las 6 en vivo y las demos se abren a pedido */
-(function () {
-  var o = document.getElementById('obras'), b = document.getElementById('ver-demos');
-  if (!matchMedia('(max-width:600px)').matches) return;
-  o.classList.add('plegada'); b.hidden = false;
-  window.DESPLEGAR_OBRAS = function () { o.classList.remove('plegada'); b.hidden = true; if (window.CROMA) window.CROMA.colocar(); };
-  b.addEventListener('click', window.DESPLEGAR_OBRAS);
-  var las18 = document.querySelector('.prueba-cab a');
-  if (las18) las18.addEventListener('click', window.DESPLEGAR_OBRAS);
-})();
-
-/* aparición al bajar, y el botón fijo cuando el hero ya pasó */
-(function () {
-  if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll('.sube').forEach(function (e) { e.classList.add('ya'); });
-    return;
-  }
-  var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('ya'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  document.querySelectorAll('.sube').forEach(function (e) { io.observe(e); });
-
-  var fija = document.getElementById('fija');
-  new IntersectionObserver(function (es) {
-    fija.classList.toggle('ver', !es[0].isIntersecting);
-  }).observe(document.getElementById('top'));
-})();
-
-/* ═══════════════════════════════════════════════════════════
-   GRÁFICA EN TIEMPO REAL · el fondo del hero
-   Una trama de puntos sobre un campo que se pliega sobre sí mismo
-   (fbm con domain warp). El puntero lo empuja. Se pausa fuera de
-   pantalla y con la pestaña oculta; con movimiento reducido queda
-   un solo cuadro. Sin WebGL queda el degradé del CSS.
-   ═══════════════════════════════════════════════════════════ */
-(function () {
-  var cv = document.getElementById('campo');
-  var gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
-  if (!gl) { cv.remove(); return; }
-
-  var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  var FS = [
-    'precision mediump float;',
-    'uniform vec2 uRes;uniform float uT;uniform vec2 uPtr;uniform float uCell;uniform float uVert;',
-    'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
-    'float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);',
-    ' return mix(mix(h(i),h(i+vec2(1,0)),u.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),u.x),u.y);}',
-    'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}',
-    'void main(){',
-    ' vec2 g=gl_FragCoord.xy/uCell;vec2 id=floor(g);vec2 f=fract(g)-.5;',
-    ' vec2 uv=(id+.5)*uCell/uRes;float asp=uRes.x/uRes.y;',
-    ' vec2 p=vec2(uv.x*asp,uv.y)*2.4;float t=uT*.045;',
-    ' vec2 q=vec2(fbm(p+vec2(0.,t)),fbm(p+vec2(5.2,1.3)-t));',
-    ' vec2 r=vec2(fbm(p+3.*q+vec2(1.7,9.2)+t*.6),fbm(p+3.*q+vec2(8.3,2.8)-t*.4));',
-    ' float v=fbm(p+3.*r);',
-    ' vec2 d=(uv-uPtr)*vec2(asp,1.);v+=.32*exp(-dot(d,d)*14.);',
-    ' float rad=smoothstep(.38,.82,v)*.5;',
-    ' float pt=smoothstep(rad,rad-.12,length(f));',
-    ' vec3 papel=vec3(.957,.953,.941),lima=vec3(.788,.969,.235),azul=vec3(.169,.235,1.);',
-    ' float alto=smoothstep(.58,.8,v);',
-    ' vec3 col=mix(papel*.6,lima,alto);',
-    ' col=mix(col,azul,smoothstep(.62,.72,r.x)*(1.-alto)*.85);',
-    /* donde está el texto, la trama baja: a la izquierda en escritorio, pareja en el teléfono */
-    ' float lado=uVert>.5?.2:mix(.18,1.,smoothstep(.28,.9,uv.x));',
-    ' vec3 fondo=vec3(.043,.043,.051);',
-    ' gl_FragColor=vec4(mix(fondo,col,pt*lado*(.45+.55*smoothstep(.45,.9,v))),1.);',
-    '}'
-  ].join('\n');
-
-  function sh(t, s) { var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : null; }
-  var vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
-  if (!vs || !fs) { cv.remove(); return; }
-  var pr = gl.createProgram(); gl.attachShader(pr, vs); gl.attachShader(pr, fs); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { cv.remove(); return; }
-  gl.useProgram(pr);
-  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  var loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  var U = {}; ['uRes', 'uT', 'uPtr', 'uCell', 'uVert'].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
-
-  var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ptr = [.72, .55], obj = [.72, .55], t0 = performance.now(), visible = true, raf = 0;
-
-  function medir() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    var w = cv.clientWidth, hh = cv.clientHeight;
-    cv.width = Math.round(w * dpr); cv.height = Math.round(hh * dpr);
-    gl.viewport(0, 0, cv.width, cv.height);
-    gl.uniform2f(U.uRes, cv.width, cv.height);
-    gl.uniform1f(U.uCell, (w < 600 ? 11 : 14) * dpr);
-    gl.uniform1f(U.uVert, w < 700 ? 1 : 0);
-  }
-  function cuadro(ahora) {
-    ptr[0] += (obj[0] - ptr[0]) * .06; ptr[1] += (obj[1] - ptr[1]) * .06;
-    gl.uniform1f(U.uT, (ahora - t0) / 1000);
-    gl.uniform2f(U.uPtr, ptr[0], ptr[1]);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-  function bucle(ahora) { cuadro(ahora); raf = visible && !document.hidden ? requestAnimationFrame(bucle) : 0; }
-  function arrancar() { if (!quieto && !raf) raf = requestAnimationFrame(bucle); }
-
-  medir();
-  cuadro(t0 + 12000);
-  window.addEventListener('resize', function () { medir(); if (quieto || !raf) cuadro(performance.now() + 12000); });
-  cv.parentNode.addEventListener('pointermove', function (e) {
-    var b = cv.getBoundingClientRect();
-    obj = [(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height];
-    if (quieto) { ptr = obj.slice(); cuadro(t0 + 12000); }
-  });
-  new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) arrancar(); }).observe(cv);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) arrancar(); });
-  arrancar();
-})();
-
-/* ═══════════════════════════════════════════════════════════
-   POR RUBRO · arma la sección desde rubros.js y enciende los
-   bits (bits.js). Si falta alguno de los dos, la página queda
-   como estaba, sin la sección armada.
-   ═══════════════════════════════════════════════════════════ */
-(function () {
-  if (!window.BITS || !window.RUBROS) return;
-  var B = window.BITS, R = window.RUBROS, V = window.VARIANTES, P = window.PLANES;
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var wa = function (t) { return 'https://wa.me/' + CFG.WA + '?text=' + encodeURIComponent(t); };
-  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-  var pesos = function (n) { return '$' + n.toLocaleString('es-AR'); };
-  var ir = function (el) { el.scrollIntoView({ behavior: B.QUIETO ? 'auto' : 'smooth', block: 'start' }); };
-  var ESTADO = { ok: ['ok', 'Andando'], cuentas: ['paso', 'Se enciende con tus cuentas'], montaje: ['paso', 'Se arma en el montaje'], content: ['content', 'Con 0800 Content'] };
-  var DESDE = { 1: 'desde Landing', 2: 'desde Catálogo', 3: 'desde Tienda', 4: 'en Plataforma' };
-
-  /* las obras del portfolio, leídas del HTML */
-  var OBRAS = {};
-  $$('#obras .obra').forEach(function (li) {
-    OBRAS[li.getAttribute('data-id')] = {
-      nombre: li.querySelector('h3').firstChild.textContent.trim(),
-      href: li.querySelector('a').href,
-      img: li.querySelector('img').getAttribute('src'),
-      estado: li.getAttribute('data-estado'),
-      rubro: li.getAttribute('data-rubro')
-    };
-  });
-  var obrasDe = function (r) { return r.obras.map(function (id) { return OBRAS[id]; }).filter(Boolean); };
-
-  /* ── las pestañas ── */
-  $('#rubros-lista').innerHTML = R.map(function (r, i) {
-    return '<li role="presentation"><button type="button" role="tab" id="tab-' + r.slug + '" aria-controls="rubro-panel" aria-selected="' + (i === 0) + '">' + esc(r.nombre) + '</button></li>';
-  }).join('');
-
-  /* ── el panel ── */
-  var ej = B.rebotar($('#r-ej'));
-  var feed = B.lista($('#r-feed'), { cada: 2100, max: 6, iniciales: 4 });
-  var msj = B.tipear($('#r-msj'), { vel: 24 });
-  var respEl = $('#r-resp'), resp = B.tipear(respEl, { vel: 30 }), turno = 0;
-  function charla(r) {
-    var t = ++turno;
-    respEl.classList.add('b-off'); resp.poner('');
-    msj.poner(r.msj, function () {
-      if (t !== turno || !r.resp) return;
-      setTimeout(function () { if (t !== turno) return; respEl.classList.remove('b-off'); resp.poner(r.resp); }, 650);
-    });
-  }
-  var abono = B.rodillo($('#r-abono'));
-  var bentoEl = $('#r-bento'), bento = null, modo = 'arranque', actual = 0;
-
-  function reanimar(el, texto, como) {
-    el.removeAttribute('data-bit'); el.classList.remove('b-split', 'b-blur', 'b-ya');
-    el.textContent = texto;
-    if (como === 'split') B.partirLetras(el, { paso: 14 }); else B.desenfocar(el, { paso: 22 });
-  }
-  function pintarBento(r) {
-    bentoEl.innerHTML = r.features.map(function (f, i) {
-      var e = ESTADO[f.e], n = '0' + (i + 1);
-      var desde = f.e === 'content' ? '0800 Content' : DESDE[f.v];
-      return '<article class="b-card f' + (i + 1) + '"><span class="b-luz" aria-hidden="true"></span><canvas class="b-est" aria-hidden="true"></canvas>' +
-        (i < 2 ? '<span class="fondo-n" aria-hidden="true">' + n + '</span>' : '') +
-        '<div class="arriba"><span class="num" aria-hidden="true">' + n + '</span><span class="var v' + f.v + '">' + desde + '</span></div>' +
-        '<h4>' + esc(f.t) + '</h4><p>' + esc(f.d) + '</p><span class="estado ' + e[0] + '">' + e[1] + '</span></article>';
-    }).join('');
-    if (bento) bento.refrescar(); else bento = B.bento(bentoEl, { radio: 300, estrellas: 16 });
-  }
-  function pintarVariante(r) {
-    var n = r[modo], v = V[n];
-    $('#r-vnom').textContent = v.nombre;
-    abono.poner(v.abono);
-    $('#r-setup').textContent = '+ ' + pesos(v.setup) + ' de setup, una sola vez';
-    $('#r-porque').textContent = r.porque[n] || '';
-    $('#r-ver').setAttribute('data-v', n);
-    /* en Commerce, la variante que le toca a este rubro brilla y dice para quién */
-    $$('.planes.cuatro .plan').forEach(function (p) {
-      var es = +p.getAttribute('data-v') === n;
-      p.querySelectorAll('.para-tu-rubro').forEach(function (x) { x.remove(); });
-      if (es) {
-        B.estrella(p, { vel: 5 });
-        var et = document.createElement('span'); et.className = 'para-tu-rubro';
-        et.textContent = r.nombre + ' · ' + (modo === 'arranque' ? 'para arrancar' : 'completo');
-        p.appendChild(et);
-      } else B.sinEstrella(p);
-    });
-  }
-  function elegir(i) {
-    actual = i;
-    var r = R[i], obras = obrasDe(r);
-    $('#rubro-panel').setAttribute('aria-labelledby', 'tab-' + r.slug);
-    $('#r-quien').textContent = r.quien;
-    reanimar($('#r-tit'), r.titular, 'split');
-    reanimar($('#r-bajada'), r.bajada, 'blur');
-    ej.poner(obras);
-    $('#r-ej-pie').innerHTML = (obras.length === 1 ? 'Una web de este rubro' : obras.length + ' webs de este rubro') +
-      ' · <button type="button" class="ver-port" style="color:inherit;text-decoration:underline;text-underline-offset:3px;font:inherit;letter-spacing:inherit;text-transform:inherit">verlas en el portfolio ↓</button>';
-    pintarBento(r);
-    feed.poner(r.feed);
-    charla(r);
-    pintarVariante(r);
-    $('#r-plan').textContent = 'plan ' + r.content.plan + ' de Content · ' + pesos(P[r.content.plan]) + ' / mes';
-    $('#r-piezas').innerHTML = r.content.piezas.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('');
-    var c = $('#r-wa'); c.href = wa(r.wa); c.target = '_blank'; c.rel = 'noopener';
-  }
-
-  var tabs = B.goo($('#rubros-tabs'), {
-    alElegir: function (i) { elegir(i); history.replaceState(null, '', '#' + R[i].slug); }
-  });
-  $$('.reco .modo button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      modo = b.getAttribute('data-modo');
-      $$('.reco .modo button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      pintarVariante(R[actual]);
-    });
-  });
-  $('#r-ver').addEventListener('click', function (e) {
-    var p = $('.planes.cuatro .plan[data-v="' + this.getAttribute('data-v') + '"]');
-    if (!p) return;
-    e.preventDefault();
-    p.scrollIntoView({ behavior: B.QUIETO ? 'auto' : 'smooth', block: 'center' });
-  });
-  $('#r-ej-pie').addEventListener('click', function (e) {
-    if (!e.target.closest('.ver-port')) return;
-    FILTRO.rubro = R[actual].slug; FILTRO.estado = 'todas'; filtrarPortfolio();
-    ir(document.getElementById('portfolio'));
-  });
-
-  /* un rubro por la dirección: 0800webs.com/#gastronomia abre ese rubro */
-  function desdeHash(desplazar) {
-    var slug = location.hash.slice(1), i = R.findIndex(function (r) { return r.slug === slug; });
-    if (i < 0) return false;
-    tabs.elegir(i, { avisar: false }); elegir(i);
-    if (desplazar) setTimeout(function () { ir(document.getElementById('rubros')); }, 60);
-    return true;
-  }
-  if (!desdeHash(true)) elegir(0);
-  addEventListener('hashchange', function () { desdeHash(true); });
-
-  /* ── hero: «Tengo una …» rota por los rubros y lleva al elegido ── */
-  var rota = B.rotar($('#tengo-rota'), R.map(function (r) { return r.rota; }), { cada: 2200 });
-  $('#tengo').addEventListener('click', function (e) {
-    e.preventDefault();
-    var i = rota.actual();
-    tabs.elegir(i, { avisar: false }); elegir(i);
-    history.replaceState(null, '', '#' + R[i].slug);
-    ir(document.getElementById('rubros'));
-  });
-  B.circular($('#sello'), 'PRIMERO LA VES ✳ DESPUÉS HABLAMOS ✳ DESPUÉS PAGÁS ✳ ', { vuelta: 24 });
-  B.proximidad($('#lede-hero'));
-  $$('.linea .precio').forEach(B.brilloTexto);
-  B.velocidad($('#tira'));
-
-  /* ── portfolio: filtro por rubro, inclinación y croma ── */
-  var cuenta = {};
-  Object.keys(OBRAS).forEach(function (id) { var r = OBRAS[id].rubro; cuenta[r] = (cuenta[r] || 0) + 1; });
-  var fr = $('#filtro-rubro');
-  fr.innerHTML = '<button type="button" data-rubro-f="todos" aria-pressed="true">Todos los rubros</button>' +
-    R.map(function (r) { return '<button type="button" data-rubro-f="' + r.slug + '" aria-pressed="false">' + esc(r.nombre) + ' <span>' + (cuenta[r.slug] || 0) + '</span></button>'; }).join('');
-  fr.hidden = false;
-  $$('#obras .obra').forEach(function (li) {
-    var f = li.querySelector('.foto'); f.setAttribute('data-croma', '');
-    B.inclinar(f, { amp: 8, escala: 1.02, leyenda: li.getAttribute('data-estado') === 'vivo' ? 'En vivo · abrir ↗' : 'Demo · abrir ↗', contenedor: li });
-  });
-  window.CROMA = B.croma($('#obras'), { radio: 320 });
-  B.curva($('#curva'), 'La tienda que cobra ✳ la caja que cuadra ✳ el contenido sale de lo que vendés ✳ ', { vel: 1.1, arco: 110 });
-
-  /* ── cierre: «¿Qué tenés?» → WhatsApp con el rubro ya escrito ── */
-  var qt = $('#que-tenes');
-  qt.innerHTML = R.map(function (r) {
-    var grupo = '<span class="t">' + esc(r.nombre) + '</span>' + obrasDe(r).map(function (o) { return '<i data-img="' + esc(o.img) + '"></i>'; }).join('');
-    var cuatro = grupo + grupo + grupo + grupo;
-    return '<a class="b-flow-it" href="' + esc(wa(r.wa)) + '" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp: tengo ' + esc(r.rota) + '">' +
-      '<span class="b-flow-tx" aria-hidden="true">' + esc(r.nombre) + '<small>' + esc(r.quien) + '</small></span>' +
-      '<span class="b-flow-mq" aria-hidden="true"><span class="b-flow-mq-in"><span class="b-flow-pista">' + cuatro + cuatro + '</span></span></span></a>';
-  }).join('');
-  $$('.b-flow-it', qt).forEach(function (a) {
-    a.addEventListener('pointerenter', function () {
-      $$('i[data-img]', a).forEach(function (i) { i.style.backgroundImage = 'url("' + i.getAttribute('data-img') + '")'; i.removeAttribute('data-img'); });
-    }, { once: true });
-  });
-  B.fluir(qt);
-  B.hilos($('#hilos'), { lineas: 28, amplitud: 1.1 });
-
-  /* ── texto: rótulos que se descifran, títulos que suben, bajadas que se enfocan ── */
-  $$('.rotulo').forEach(function (el) { B.descifrar(el); });
-  $$('.cabeza h2, .cierre h2').forEach(function (el) { if (el.id !== 't-como') B.partirLetras(el); });
-  $$('.cabeza .lede').forEach(function (el) { if (!el.closest('#como')) B.desenfocar(el, { paso: 16 }); });
-  B.enfocar($('#t-como'));
-  B.revelarScroll($('#como .lede'));
-  B.descifrar($('.cierre .tel'), { juego: '0123456789' });
-
-  /* ── tarjetas y botones ── */
-  $$('.ficha, .pasos li, .duenos > div').forEach(function (el) { B.foco(el); });
-  $$('.familia, .reglas > div, .mes li').forEach(function (el) { B.foco(el, { color: 'rgba(201,247,60,.12)' }); });
-  $$('.plan').forEach(B.reflejo);
-  $$('.cierre .acciones .btn, #r-wa, .nav .btn, .variantes-pie .btn').forEach(function (el) { B.iman(el); });
-  B.estrella($('.cierre .acciones .btn'), { fuera: true, vel: 5 });
-  B.estrella($('#r-wa'), { fuera: true, vel: 5 });
-
-  /* ── fondos y remate ── */
-  B.puntos($('#puntos'), { gap: 28 });
-  B.presion($('#gigante'));
-  B.chispas();
-})();
-</script>
-<script>
-/* ── El panel según el rubro: cambia las palabras de la simulación ── */
-(function () {
-  var pills = document.getElementById('pn-pills');
-  if (!pills) return;
-  var R = {
+<svg class="vd-svg" width="0" height="0" aria-hidden="true" focusable="false"><defs id="vd-defs"></defs></svg>
+<script>var CFG = { WA: '5492213172949' };   /* el WhatsApp de 0800 */
+window.PANEL = {
     gastronomia: { nombre: 'gastronomía', lugar: 'Carta', tit: 'La carta, la cocina y la caja de cada servicio.',
       suma: ['Carta: precio, foto y «hoy no hay» desde el teléfono', 'Pantalla de cocina, por estación y con reloj', 'Una caja por servicio: mediodía y noche', 'Recetas y costo por plato'],
       cola: [['#318 · 2 Doble Cheddar + papas', 'Cocina · entró por WhatsApp', 'tarde', 'Atrasado 14 min'], ['#319 · 16 rolls', 'Retira 21:40 · pagado', 'va', 'Listo'], ['#320 · Milanesa napolitana', 'Mostrador', 'nuevo', 'Nuevo']] },
@@ -1651,20 +320,11 @@ document.addEventListener('click', function (e) {
       suma: ['Servicios con sus opciones y precios', 'Turnos para más adelante', 'Consultas con foto antes del WhatsApp', 'Sin stock: acá no hace falta'],
       cola: [['#51 · Sesión de 3 horas', 'En el local · empezó 15:10', 'tarde', 'En curso'], ['#52 · Turno · jueves 16:00', 'Reserva web · seña pagada', 'va', 'Confirmado'], ['#53 · Consulta con foto', 'Entró por la página', 'nuevo', 'Nuevo']] }
   };
-  function el(tag, texto, clase) { var e = document.createElement(tag); e.textContent = texto; if (clase) e.className = clase; return e; }
-  function pinta(k) {
-    var r = R[k]; if (!r) return;
-    pills.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-r') === k)); });
-    document.getElementById('pn-donde').textContent = 'El panel en ' + r.nombre;
-    document.getElementById('pn-tit').textContent = r.tit;
-    document.getElementById('pn-lugar').textContent = r.lugar;
-    var s = document.getElementById('pn-suma'); s.textContent = '';
-    r.suma.forEach(function (x) { s.appendChild(el('li', x)); });
-    var c = document.getElementById('pn-cola'); c.textContent = '';
-    r.cola.forEach(function (f) { var li = document.createElement('li'); li.appendChild(el('b', f[0])); li.appendChild(el('span', f[1])); li.appendChild(el('i', f[3], f[2])); c.appendChild(li); });
-  }
-  pills.addEventListener('click', function (e) { var b = e.target.closest('button[data-r]'); if (b) pinta(b.getAttribute('data-r')); });
-})();
-</script>
+window.ESTADO = { ok: ['ok', 'Andando'], cuentas: ['paso', 'Se enciende con tus cuentas'], montaje: ['paso', 'Se arma en el montaje'], content: ['content', 'Con 0800 Content'] };
+window.DESDE = { 1: 'desde Landing', 2: 'desde Catálogo', 3: 'desde Tienda', 4: 'en Plataforma' };</script>
+<script src="rubros.js?v=3"></script>
+<script src="vidrio.js?v=3"></script>
+<script src="portada.js?v=3"></script>
+<script src="barrio.js?v=3"></script>
 </body>
 </html>
