@@ -19,10 +19,10 @@
      se cotizan aparte.
    ═════════════════════════════════════════════════════════════════════════ */
 window.VARIANTES = {
-  1: { nombre: 'Landing',               setup: 460000,  abono: 78000  },
-  2: { nombre: 'Catálogo WhatsApp',     setup: 790000,  abono: 234000 },
-  3: { nombre: 'Tienda + Mercado Pago', setup: 1490000, abono: 359000 },
-  4: { nombre: 'Plataforma',            setup: 2450000, abono: 468000 }
+  1: { nombre: 'Landing',               setup: 250000,  abono: 29900  },
+  2: { nombre: 'Catálogo WhatsApp',     setup: 390000,  abono: 49900 },
+  3: { nombre: 'Tienda + Mercado Pago', setup: 690000,  abono: 84900 },
+  4: { nombre: 'Plataforma',            setup: 1490000, abono: 189000 }
 };
 window.PLANES = {
   'Señal':     195000,
@@ -37,10 +37,10 @@ window.RUBROS = [
     titular: 'La carta se cambia sola y la cocina mide en minutos.',
     bajada: 'El pedido entra escrito, con el total bien hecho. Lo que se terminó se tacha solo, y la cola marca atrasado contra el reloj de una cocina, no de una tienda.',
     arranque: 2, completo: 4,
-    porque: { 2: 'Carta con fotos y el pedido armado por WhatsApp.', 4: 'Suma la carta que editás vos, la pantalla de cocina y la caja por servicio.' },
+    porque: { 2: 'Carta con fotos que editás vos y el pedido armado por WhatsApp.', 4: 'Suma el stock, la pantalla de cocina y la caja por servicio.' },
     content: { plan: 'Vidriera', piezas: ['El plato del día en reel', 'La promo del finde en placa', 'La historia de «se terminó» sale de tus datos'] },
     features: [
-      { t: 'La carta sale del panel', d: 'Nombre, foto, porciones y precio se cambian desde el teléfono y la página los toma sola. El plato que se terminó se tacha: no desaparece.', e: 'ok', v: 4 },
+      { t: 'La carta sale del panel', d: 'Nombre, foto, porciones y precio se cambian desde el teléfono y la página los toma sola. El plato que se terminó se tacha: no desaparece.', e: 'ok', v: 2 },
       { t: 'El pedido llega escrito', d: 'El cliente arma su pedido con la carta y te llega por WhatsApp con el detalle y el total. Nadie pregunta precios.', e: 'ok', v: 2 },
       { t: 'Escalas por cantidad', d: 'Cuatro a un precio, ocho a otro: a más cantidad, menor precio por unidad, calculado solo en el carrito.', e: 'ok', v: 2 },
       { t: 'La cocina mide en minutos', d: 'Pantalla de cocina sin un solo número de plata, y la cola marca atrasado contra el reloj de tu cocina.', e: 'ok', v: 4 },
