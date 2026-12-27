@@ -1,336 +1,94 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>0800 · Commerce y Content para marcas que venden · La Plata</title>
-<meta name="description" content="0800 Commerce: la tienda que cobra y la caja que cuadra. 0800 Content: el contenido sale de lo que vendés. Lo que trae cada rubro —gastronomía, tiendas, oficios, ferreterías, hospedaje, estudios y artistas—, con precios escritos, webs andando y demos.">
+<title>0800 · Páginas y tiendas para comercios · La Plata</title>
+<meta name="description" content="Páginas, tiendas y contenido para comercios. Primero ves tu web andando y después pagás. Desde $29.900 por mes.">
 <link rel="canonical" href="https://0800webs.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://0800webs.com/">
-<meta property="og:title" content="0800 · Tecnología y contenido para marcas que venden">
-<meta property="og:description" content="0800 Commerce y 0800 Content, con su precio escrito. Mirá las webs que tenemos andando y las demos.">
+<meta property="og:title" content="0800 · Páginas y tiendas para comercios · La Plata">
+<meta property="og:description" content="Páginas, tiendas y contenido para comercios. Primero ves tu web andando y después pagás. Desde $29.900 por mes.">
 <meta property="og:image" content="https://0800webs.com/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="0800: tecnología y contenido para marcas que venden. 0800 Commerce y 0800 Content.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0b0d">
+<meta name="theme-color" content="#e9ecf2">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Pirata+One&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bits.css?v=2">
-<link rel="stylesheet" href="vidrio.css?v=4">
-<link rel="stylesheet" href="portada.css?v=4">
-<link rel="stylesheet" href="barrio.css?v=4">
-<link rel="preload" as="fetch" crossorigin href="img/barrio/h.json" media="(min-aspect-ratio:9/10)">
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"0800","url":"https://0800webs.com/","email":"hola@0800webs.com","telephone":"+54 9 221 317-2949","areaServed":"La Plata, Buenos Aires, Argentina","logo":"https://0800webs.com/favicon-192.png"}
-</script>
-<script>document.documentElement.classList.add('vd-js');setTimeout(function(){if(!window.VD)document.documentElement.classList.remove('vd-js')},4000)</script>
-<!--
-  0800 — la portada. La entrada es el recorrido de noche por el barrio (barrio.css/js, cuadros en
-  img/barrio/); el resto va sobre vidrio (vidrio.css/js = las piezas; portada.css/js = las secciones)
-  con los fondos del mismo mundo. Los textos y precios son los de la portada anterior, vueltos a maquetar.
-  Las piezas de vidrio son código propio, inspiradas en liquidglass.onemorethink.dev (que es para React):
-  acá no se usa su código.
-  Las animaciones de texto, los bordes, los reflejos y los fondos de puntos e hilos son componentes de
-  React Bits (reactbits.dev) portados a JS plano en bits.js / bits.css, con su aviso de licencia; lo que
-  cambia por ir sobre vidrio está al final de portada.css y de portada.js.
--->
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/estilo.css?v=ed7a3c8b">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"0800","url":"https://0800webs.com/","email":"hola@0800webs.com","telephone":"+54 9 221 317-2949","areaServed":"La Plata, Buenos Aires, Argentina","logo":"https://0800webs.com/favicon-192.png"}</script>
+<!-- Generado por proyectos/0800webs/version-iris/armar.mjs: no editar a mano. -->
 </head>
-<body class="oscura">
-<a class="saltar" href="#rubros">Saltar al contenido</a>
+<body class="home">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<canvas id="metal" aria-hidden="true"></canvas>
+<header class="barra"><div class="in"><nav aria-label="Principal">
+<a class="marca" href="/">0800</a>
+<a href="/precios/" class="op">Precios</a>
+<a href="/commerce/" class="op">Commerce</a>
+<a href="/content/" class="op">Content</a>
+<a href="/trabajos/" class="op">Trabajos</a>
+<details class="menu"><summary>Menú</summary><div><a href="/precios/">Precios</a><a href="/commerce/">Commerce</a><a href="/content/">Content</a><a href="/trabajos/">Trabajos</a></div></details>
+<a class="btn" href="https://wa.me/5492213172949?text=Hola%200800%2C%20quiero%20consultar%20por%20una%20web%20para%20mi%20negocio.">WhatsApp</a>
+</nav></div></header>
+<main id="contenido">
+<section class="hero"><div class="in cero"><i data-metal></i></div>
+<div class="in abajo"><h1>Primero ves tu web andando. Después pagás.</h1>
+<div><p>Páginas, tiendas y contenido para comercios.</p>
+<div class="acciones"><a class="btn" href="https://wa.me/5492213172949?text=Hola%200800%2C%20quiero%20ver%20c%C3%B3mo%20quedar%C3%ADa%20la%20web%20de%20mi%20negocio.">Escribinos</a><a class="btn claro" href="#precios">Ver precios</a></div></div></div></section>
 
-<nav class="nav" aria-label="Principal">
-  <a class="vd logo" data-liq="boton" href="#top" aria-label="0800, inicio"><b>0800</b></a>
-  <div class="vd vd-tabs nav-sec" data-liq="barra" id="nav-sec"><a href="#rubros">Tu rubro</a><a href="#commerce">Commerce</a><a href="#panel">El panel</a><a href="#content">Content</a><a href="#portfolio">Portfolio</a><a href="#como">Cómo trabajamos</a></div>
-  <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por Commerce o Content para mi marca.">WhatsApp</a>
-</nav>
-
-<header class="barrio" id="top">
-  <div class="br-fija">
-    <picture class="br-quieta"><source media="(max-aspect-ratio:9/10)" srcset="img/barrio/v/000.webp">
-      <img src="img/barrio/h/000.webp" width="1920" height="1080" fetchpriority="high" alt="De noche, la vereda del almacén de Don Tito con la luz prendida. Ocho vecinos parados en fila: cada uno es un rubro."></picture>
-    <canvas class="br-lienzo" aria-hidden="true"></canvas>
-    <div class="br-flash" aria-hidden="true"></div>
-    <div class="br-velo" aria-hidden="true"></div>
-    <ul class="br-chips" aria-label="Elegí tu rubro">
-      <li><a href="#oficios"><b>Oficios</b><i>Rulo</i></a></li>
-      <li><a href="#tiendas"><b>Tiendas</b><i>Don Tito</i></a></li>
-      <li><a href="#ferreterias"><b>Ferreterías</b><i>Graciela</i></a></li>
-      <li><a href="#gastronomia"><b>Gastronomía</b><i>Nelly</i></a></li>
-      <li><a href="#estudios"><b>Estudios</b><i>Luz</i></a></li>
-      <li><a href="#artistas"><b>Artistas</b><i>Nico</i></a></li>
-      <li><a href="#hospedaje"><b>Hospedaje</b><i>Beto</i></a></li>
-      <li><span><b>Tu clienta</b><i>Mica</i></span></li>
-    </ul>
-    <p class="br-nota" data-ancla="caja" data-in="101,106" data-out="121,128" aria-hidden="true"><span>El mostrador del local</span></p>
-    <p class="br-nota" data-ancla="celu" data-in="103,108" data-out="119,125" aria-hidden="true"><span>Tu página, con el cobro adentro</span></p>
-    <p class="br-nota" data-ancla="celu" data-in="139,143" data-out="999,999" aria-hidden="true"><span>Una foto entra</span></p>
-    <div class="br-textos">
-      <div class="br-tramo" data-in="-2,-1" data-out="13,24">
-        <p class="br-rotulo">0800 · La Plata, Buenos Aires</p>
-        <h1><span class="gesto">tecnología y contenido</span> <span class="bajada">para marcas que venden.</span></h1>
-        <p class="lede">Dos productos, cada uno con su precio escrito: el sistema que vende y cobra, y la producción que lo muestra todos los meses. Primero lo ves andando; después hablamos.</p>
-        <div class="acciones">
-          <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por Commerce o Content para mi marca.">Escribinos por WhatsApp <span class="fl" aria-hidden="true">→</span></a>
-          <a class="vd vd-btn" data-liq="boton" id="tengo" href="#rubros" aria-label="Elegí tu rubro y mirá lo que trae">Tengo <span id="tengo-rota">un comercio</span> <span class="fl" aria-hidden="true">→</span></a>
-        </div>
-      </div>
-      <div class="br-tramo" data-in="38,46" data-out="62,72">
-        <p class="br-rotulo">00 · Tu rubro</p>
-        <p class="br-tit">Lo que tu rubro necesita, ya andando.</p>
-        <p class="lede">Elegí el tuyo y mirá qué trae, en qué variante viene y en qué estado está hoy.</p>
-        <div class="acciones"><a class="vd vd-btn" data-liq="boton" href="#rubros">Ver los rubros <span class="fl" aria-hidden="true">↓</span></a></div>
-      </div>
-      <div class="br-tramo" data-in="97,104" data-out="120,130">
-        <p class="br-rotulo">01 · 0800 Commerce</p>
-        <p class="br-tit">La tienda que cobra y la caja que cuadra.</p>
-        <p class="lede">El catálogo, los talles, los pedidos, la caja del local y el cobro, que va directo a tu cuenta.</p>
-        <div class="acciones"><a class="vd vd-btn" data-liq="boton" href="#commerce">Ver 0800 Commerce <span class="fl" aria-hidden="true">↓</span></a><span class="br-precio">desde $250.000 + $29.900/mes</span></div>
-      </div>
-      <div class="br-tramo" data-in="137,143" data-out="999,999">
-        <p class="br-rotulo">02 · 0800 Content</p>
-        <p class="br-tit">El contenido sale de lo que vendés.</p>
-        <p class="lede">Una foto entra. Una campaña sale.</p>
-        <div class="acciones"><a class="vd vd-btn" data-liq="boton" href="#content">Ver 0800 Content <span class="fl" aria-hidden="true">↓</span></a><span class="br-precio">$150.000 + desde $195.000/mes</span></div>
-      </div>
-    </div>
-    <div class="br-pie">
-      <p class="br-seguir dato"><span class="br-ir">Bajá: entrá al almacén <span aria-hidden="true">↓</span></span><a class="br-salto" href="#rubros" hidden>Saltar la entrada <span aria-hidden="true">↓</span></a></p>
-      <div class="vd vd-tabs chico br-pasos" data-liq="barra" data-sigue role="group" aria-label="Recorrido de la entrada">
-        <button type="button" aria-pressed="true">La cuadra</button><button type="button" aria-pressed="false">Tu rubro</button><button type="button" aria-pressed="false">Commerce</button><button type="button" aria-pressed="false">Content</button>
-      </div>
-    </div>
-  </div>
-</header>
-
-<div class="tira" id="tira" aria-hidden="true"><div data-fila="1"><ul class="pista">
-  <li>0 % sobre tus ventas</li><li>Precios escritos</li><li>Primero la ves andando</li><li>Después hablamos</li><li>Después pagás</li><li>Tus datos son tuyos</li>
-  <li>0 % sobre tus ventas</li><li>Precios escritos</li><li>Primero la ves andando</li><li>Después hablamos</li><li>Después pagás</li><li>Tus datos son tuyos</li>
-</ul></div></div>
-
-<main>
-<section class="sec" id="rubros" aria-labelledby="t-rubros" data-fondo="vidriera">
-<div class="fondo" aria-hidden="true"><i></i></div>
-<div class="in">
-<header class="cabeza"><div class="sube"><p class="rotulo">00 · Tu rubro</p><h2 id="t-rubros">Lo que tu rubro necesita, ya andando.</h2><p class="lede">El mismo sistema habla el idioma de cada rubro: la cocina mide en minutos, la tienda en talles, el oficio en urgencias. Elegí el tuyo y mirá qué trae, en qué variante viene y en qué estado está hoy.</p></div></header>
-<div class="vd vd-tabs rubros-tabs" data-liq="barra" role="tablist" aria-label="Rubros" id="rubros-lista" data-tabs></div>
-<div class="rubro" id="rubro-panel" role="tabpanel" tabindex="-1">
-  <article class="vd rubro-info" data-liq="tarjeta">
-    <div class="rubro-cab"><div><p class="dato" id="r-quien"></p>
-      <h3 class="rubro-tit" id="r-tit"></h3>
-      <p class="bajada" id="r-bajada"></p></div>
-      <img class="vecino" id="r-vecino" src="img/elenco/nelly.webp" alt="" width="618" height="1000" decoding="async"></div>
-    <div class="feats" id="r-features"></div>
-    <p class="nota dato">Los estados son los mismos de Commerce: andando, se enciende con tus cuentas o se arma en el montaje.</p>
-  </article>
-  <aside class="vd reco" data-liq="tarjeta" aria-label="Con qué arrancar">
-    <p class="dato">Con qué arrancar</p>
-    <div class="vd-tabs chico" role="group" aria-label="Variante recomendada" id="r-modo" data-tabs>
-      <button type="button" aria-pressed="true" data-modo="arranque">Para arrancar</button><button type="button" aria-pressed="false" data-modo="completo">Completo</button>
-    </div>
-    <p class="vnom" id="r-vnom"></p>
-    <p class="precio"><span class="vd-rod" id="r-abono"></span><span class="xmes">/ mes</span></p>
-    <p class="vsetup" id="r-setup"></p>
-    <p class="vporque" id="r-porque"></p>
-    <a class="ver" href="#variantes" id="r-ver">Ver la variante en Commerce ↓</a>
-    <div class="cont"><p>Y para mostrarlo: <b id="r-plan"></b></p><ul class="chips" id="r-piezas"></ul></div>
-    <p class="chico">Te lo mostramos andando con tus productos. Recién después hablamos de plata.</p>
-    <a class="btn" href="#" id="r-wa">Quiero verlo con lo mío <span class="fl">→</span></a>
-    <div class="r-obras"><p class="dato" id="r-obras-tit"></p><ul id="r-obras"></ul></div>
-  </aside>
-</div>
+<section class="sec" id="precios"><div class="in"><h2>¿Qué necesitás?</h2>
+<ul class="vidrio lista" data-vidrio>
+<li><a href="/precios/#landing"><span><strong>Que me encuentren</strong><span class="suave">Una página con tu botón de WhatsApp</span></span>
+<span class="p num"><span class="precio">$29.900 <small>por mes</small></span><br><span class="suave">+ $250.000 al empezar</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+<li><a href="/precios/#catalogo"><span><strong>Que me pidan por WhatsApp</strong><span class="suave">Tu catálogo con precios y fotos</span></span>
+<span class="p num"><span class="precio">$49.900 <small>por mes</small></span><br><span class="suave">+ $390.000 al empezar</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+<li><a href="/precios/#tienda"><span><strong>Que me paguen online</strong><span class="suave">Tu tienda con Mercado Pago</span></span>
+<span class="p num"><span class="precio">$84.900 <small>por mes</small></span><br><span class="suave">+ $690.000 al empezar</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+<li><a href="/precios/#plataforma"><span><strong>Manejar todo el negocio</strong><span class="suave">Tienda, stock y caja en un solo lugar</span></span>
+<span class="p num"><span class="precio">$189.000 <small>por mes</small></span><br><span class="suave">+ $1.490.000 al empezar</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+<li><a href="/precios/#content"><span><strong>Que me hagan el contenido</strong><span class="suave">Fotos, videos e historias todos los meses</span></span>
+<span class="p num"><span class="precio"><small>desde</small> $195.000 <small>por mes</small></span><br><span class="suave">+ $150.000 al empezar</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+</ul>
+<div class="pie-lista"><p>No cobramos comisión por tus ventas. Precios de lanzamiento para los primeros 10 comercios.</p><a class="btn claro" href="/precios/">Qué incluye cada uno</a></div>
 </div></section>
 
-<section class="sec" id="commerce" aria-labelledby="t-commerce" data-fondo="mostrador">
-<div class="fondo" aria-hidden="true"><i></i></div>
-<div class="in">
-<header class="cabeza con-vecino"><div class="sube"><p class="rotulo">01 · 0800 Commerce</p><h2 id="t-commerce">La tienda que cobra y la caja que cuadra.</h2><p class="lede">No es un carrito de compras: es el sistema que administra la marca entera en un solo lugar. El catálogo, los talles, los pedidos, la caja del local y el cobro, que va directo a tu cuenta.</p></div><img class="vecino" src="img/elenco/tito.webp" alt="" width="618" height="1000" loading="lazy" decoding="async"></header>
-<div class="recorrido" role="group" aria-label="Una venta, de punta a punta"><div class="vd"><p class="dato">Por dónde entra</p><ul><li>Tu página, con el cobro adentro</li><li>El mostrador del local</li><li>Un WhatsApp que termina en pedido</li></ul></div><span class="flecha" aria-hidden="true">→</span><div class="vd"><p class="dato">Qué hace el sistema, solo</p><ul><li>Recalcula el total contra tu catálogo</li><li>Baja el stock de ese talle</li><li>Congela el precio y la comisión</li></ul></div><span class="flecha" aria-hidden="true">→</span><div class="vd"><p class="dato">Qué te queda</p><ul><li>El pedido con su estado y su historia</li><li>El turno de caja con su arqueo</li><li>Cada cobro con su medio y su comisión</li></ul></div></div>
-<div class="subtit sube"><h3>Cuatro variantes</h3><p class="dato">Elegís hasta dónde llega</p></div>
-<div class="vd precios" data-liq="tarjeta" id="variantes" data-precios><div class="vd-tabs" role="tablist" aria-label="Variantes y precios de 0800 Commerce" data-tabs><button type="button" role="tab" id="variantes-t0" aria-controls="variantes-p0" aria-selected="true">Landing</button><button type="button" role="tab" id="variantes-t1" aria-controls="variantes-p1" aria-selected="false">Catálogo</button><button type="button" role="tab" id="variantes-t2" aria-controls="variantes-p2" aria-selected="false">Tienda</button><button type="button" role="tab" id="variantes-t3" aria-controls="variantes-p3" aria-selected="false">Plataforma</button></div><div class="vd-panel" role="tabpanel" id="variantes-p0" aria-labelledby="variantes-t0" data-v="1">
-      <div class="pp-izq"><p class="dato">Variante 01</p><h4>Landing</h4><p class="para">Para oficios y servicios: cerrajería, gas, electricidad.</p>
-        <p class="precio"><span class="vd-rod" data-rod>$29.900</span><span class="xmes">/ mes</span></p><p class="vsetup">+ $250.000 de setup, una sola vez</p>
-        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Landing.">Consultar Landing</a></div>
-      <div class="pp-der"><ul class="incluye"><li>Una página con tu dominio</li><li>Botón de WhatsApp que ya escribe</li><li>Tu zona, tus reseñas y Google</li><li>Online en una semana</li></ul></div></div><div class="vd-panel" role="tabpanel" id="variantes-p1" aria-labelledby="variantes-t1" data-v="2">
-      <div class="pp-izq"><p class="dato">Variante 02</p><h4>Catálogo WhatsApp</h4><p class="para">Para comercios chicos y gastronomía que cierran por WhatsApp.</p>
-        <p class="precio"><span class="vd-rod" data-rod>$49.900</span><span class="xmes">/ mes</span></p><p class="vsetup">+ $390.000 de setup, una sola vez</p>
-        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Catálogo WhatsApp.">Consultar Catálogo</a></div>
-      <div class="pp-der"><ul class="incluye"><li class="base">Todo lo de Landing</li><li>Catálogo con precios y fotos, hasta 60 productos cargados</li><li>Carrito que arma el pedido o la reserva y lo manda por WhatsApp</li><li>Cambiás precios, fotos y «hoy no hay» desde el panel</li></ul></div></div><div class="vd-panel" role="tabpanel" id="variantes-p2" aria-labelledby="variantes-t2" data-v="3">
-      <div class="pp-izq"><p class="dato">Variante 03</p><h4>Tienda + Mercado Pago</h4><p class="para">Para marcas que venden a todo el país.</p>
-        <p class="precio"><span class="vd-rod" data-rod>$84.900</span><span class="xmes">/ mes</span></p><p class="vsetup">+ $690.000 de setup, una sola vez</p>
-        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Tienda + Mercado Pago.">Consultar Tienda</a></div>
-      <div class="pp-der"><ul class="incluye"><li class="base">Todo lo de Catálogo</li><li>Cobro total o seña con Mercado Pago</li><li>Configurador a medida y ficha del pedido para el taller</li><li>Galería y reels</li></ul></div></div><div class="vd-panel" role="tabpanel" id="variantes-p3" aria-labelledby="variantes-t3" data-v="4">
-      <div class="pp-izq"><p class="dato">Variante 04</p><h4>Plataforma</h4><p class="para">Para negocios con stock y operación: el sistema entero de esta página.</p>
-        <p class="precio"><span class="vd-rod" data-rod>$189.000</span><span class="xmes">/ mes</span></p><p class="vsetup">+ $1.490.000 de setup, una sola vez</p>
-        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por 0800 Commerce Plataforma.">Consultar Plataforma</a></div>
-      <div class="pp-der"><ul class="incluye"><li class="base">Todo lo de Tienda</li><li>Panel completo: stock, caja, venta en el local y planillas</li><li>Asistente con IA en el chat de tu página; en tu WhatsApp, con el alta de tu cuenta</li><li>App que abre sin señal</li><li>Soporte prioritario</li></ul></div></div></div>
-<div class="vd en-todas sube"><div class="cifra"><p class="dato">En las cuatro · Comisión</p><b>0 %</b><small>sobre tus ventas</small></div><a class="btn" href="#" data-wa="Hola 0800, quiero ver 0800 Commerce andando con los productos de mi negocio.">Quiero verlo con mis productos <span class="fl">→</span></a></div>
-<div class="subtit sube"><h3>Siete módulos</h3><p class="dato">Cada uno dice en qué estado está</p></div>
-<div class="vd-acc en-dos" data-acc><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">01</span><span class="t"><small>La venta</small>Catálogo y pedidos</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Cambiás un precio o una foto desde el panel y la página lo toma sola. Cada pedido nace con su número y su estado, y entra por el mismo camino venga de la web, del mostrador o de WhatsApp.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">02</span><span class="t"><small>La venta</small>Stock por variante</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Vendiste la última M en el mostrador y la página la sigue ofreciendo: acá no. Cada talle tiene su propia existencia, baja sola al vender, y el que está en cero se tacha en lugar de esconderse.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">03</span><span class="t"><small>La plata</small>Caja</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Turno, movimientos, arqueo y una pantalla táctil para vender en el local. Al cerrar, lo que tendría que haber, lo que contaste y el motivo de la diferencia quedan escritos en el turno, no en la memoria de nadie.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">04</span><span class="t"><small>La plata</small>Cobro online</span><span class="estado paso">Se enciende con tus cuentas</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>El pedido se paga ahí mismo: link de Mercado Pago u Openpay, o la tarjeta con Payway en tu propia página. También transferencia y efectivo contra entrega. La tarjeta la toma el proveedor; acá no se guarda.</p></div></div></div></div><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">05</span><span class="t"><small>La plata</small>Conciliación</span><span class="estado aun">Todavía no</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Saber si lo que la caja dice que cobraste es lo que el proveedor de pago dice que te pagó. Hoy no tiene pantalla en el panel, así que todavía no se ofrece.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">06</span><span class="t"><small>La entrega</small>Envíos y entregas</span><span class="estado paso">Se arma en el montaje</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Cada pedido nace con su forma de entrega y su dirección. Zonas y costos que configurás vos, envío gratis desde el monto que decidas y la ficha de despacho del día se arman en el montaje.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">07</span><span class="t"><small>La entrega</small>Gift cards</span><span class="estado aun">Se cotiza aparte</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Todavía no existen: no hay módulo, ni tabla, ni canje en caja. Es desarrollo nuevo, no entra en el setup y se cotiza aparte.</p></div></div></div></div></div>
-<p class="sin-vueltas sube"><b>Todo esto se maneja desde el panel:</b> la pantalla del dueño, en el teléfono. <a href="#panel">Mirá el panel y sus 17 módulos ↓</a></p>
-<ul class="condiciones"><li class="vd sube"><b>Qué cubre el abono.</b> Hosting, SSL, la renovación del dominio .com.ar y, desde Catálogo, el panel para cambiar vos los precios y las fotos.</li><li class="vd sube"><b>Te lo manejamos.</b> Si preferís que los cambios los hagamos nosotros: $60.000 más por mes, hasta 4 cambios, en cualquier variante.</li><li class="vd sube"><b>El reloj arranca después.</b> El abono empieza el día que el sistema funciona para vos, no el día que firmás.</li><li class="vd sube"><b>Precio de lanzamiento.</b> Estos valores son para los primeros 10 comercios que firmen.</li><li class="vd sube"><b>Ajuste a la vista.</b> El abono se actualiza por inflación (IPC del INDEC) en enero, abril, julio y octubre, con 15 días de aviso.</li><li class="vd sube"><b>Pago anual.</b> 25 % menos en el abono, y ese precio no se mueve en los 12 meses.</li><li class="vd sube"><b>La plata va directo a tu cuenta.</b> Se paga el sistema, nunca el volumen.</li><li class="vd sube"><b>Cláusula de salida.</b> Todos tus datos en formato abierto cuando los pidas, sin costo.</li><li class="vd sube"><b>El abono no es una bolsa de horas:</b> un desarrollo nuevo se presupuesta antes de hacerlo.</li></ul>
-</div></section>
-
-<section class="sec" id="panel" aria-labelledby="t-panel" data-fondo="gondolas">
-<div class="fondo" aria-hidden="true"><i></i></div>
-<div class="in">
-<header class="cabeza con-vecino"><div class="sube"><p class="rotulo">01 · 0800 Commerce · El panel</p><h2 id="t-panel">Tu negocio, en una mano.</h2><p class="lede">El panel es la pantalla del dueño. Se abre en el teléfono, arriba del mostrador, y se arma con lo que contrataste: sin pantallas apagadas. Es uno solo, y habla el idioma de tu rubro.</p></div><img class="vecino" src="img/elenco/graciela.webp" alt="" width="489" height="1000" loading="lazy" decoding="async"></header>
-<div class="pn-vista">
-  <div class="pn-tel sube" role="img" aria-label="Simulación del panel en un teléfono: el resumen del día y la cola de pedidos"><div class="pn-pant" aria-hidden="true">
-        <div class="pn-barra"><b>Resumen</b><span>Hoy · 21:32</span></div>
-        <div class="pn-kpis">
-          <div><small>Pedidos</small><b>23</b></div>
-          <div><small>Facturado</small><b>$412.620</b></div>
-          <div><small>Ticket promedio</small><b>$17.940</b></div>
-          <div><small>Sin cerrar</small><b>3</b></div>
-        </div>
-        <ul class="pn-cola" id="pn-cola">
-          <li><b>#318 · 2 Doble Cheddar + papas</b><span>Cocina · entró por WhatsApp</span><i class="tarde">Atrasado 14 min</i></li>
-          <li><b>#319 · 16 rolls</b><span>Retira 21:40 · pagado</span><i class="va">Listo</i></li>
-          <li><b>#320 · Milanesa napolitana</b><span>Mostrador</span><i class="nuevo">Nuevo</i></li>
-        </ul>
-        <div class="pn-menu"><span class="on">Resumen</span><span>Pedidos</span><span id="pn-lugar">Carta</span><span>Clientes</span><span>Caja</span></div>
-      </div></div>
-  <div class="vd pn-lado" data-liq="tarjeta" aria-live="polite">
-    <div class="vd-tabs chico" role="group" aria-label="Mirá el panel según el rubro" id="pn-pills" data-tabs><button type="button" aria-pressed="true" data-r="gastronomia">Gastronomía</button><button type="button" aria-pressed="false" data-r="indumentaria">Indumentaria</button><button type="button" aria-pressed="false" data-r="ferreteria">Ferretería</button><button type="button" aria-pressed="false" data-r="deco">Deco</button><button type="button" aria-pressed="false" data-r="servicios">Servicios</button></div>
-    <p class="dato" id="pn-donde">El panel en gastronomía</p>
-    <h3 class="pn-tit" id="pn-tit">La carta, la cocina y la caja de cada servicio.</h3>
-    <ul class="pn-suma" id="pn-suma"><li>Carta: precio, foto y «hoy no hay» desde el teléfono</li>
-        <li>Pantalla de cocina, por estación y con reloj</li>
-        <li>Una caja por servicio: mediodía y noche</li>
-        <li>Recetas y costo por plato</li></ul>
-    <p class="nota dato">La pantalla es una simulación con datos de ejemplo. Lo que es de un rubro no se promete en otro.</p>
-  </div>
-</div>
-<div class="subtit sube"><h3>Pensado para el mostrador</h3><p class="dato">Tres cosas que hace distinto</p></div>
-<div class="tres"><div class="vd ficha sube"><p class="dato">La cola</p><h4>Te dice cuál va primero.</h4><p>No ordena por la hora en que entraron sino por lo que les falta. Y marca atrasado contra el reloj de tu rubro: una tienda mide en horas, una cocina en minutos.</p></div><div class="vd ficha sube"><p class="dato">El cierre</p><h4>La caja cierra con el motivo escrito.</h4><p>Esperado, contado, diferencia y motivo quedan juntos. Y con la caja cerrada no se cobra en efectivo: así empieza un descuadre.</p></div><div class="vd ficha sube"><p class="dato">Tu panel</p><h4>Se arma con lo que contrataste.</h4><p>Sin pantallas apagadas. Y cada llave abre su parte: el mostrador vende y cobra, el depósito ve pedidos y stock sin un solo número de plata.</p></div></div>
-<div class="subtit sube"><h3>Diecisiete módulos</h3><p class="dato">Cada uno dice en qué estado está</p></div>
-<div class="vd-acc en-dos" data-acc><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">01</span><span class="t"><small>La venta</small>Catálogo</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Productos, variantes, precios y fotos. Lo cambiás acá y tu página lo toma sola.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">02</span><span class="t"><small>La venta</small>Pedidos</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Cada pedido con su número, su estado y su historia. La cola te dice cuál va primero.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">03</span><span class="t"><small>La venta</small>Stock</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Existencias por talle o medida. Baja sola al vender y avisa cuando toca el mínimo.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">04</span><span class="t"><small>La venta</small>Consultas</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>El formulario de tu página guarda nombre, teléfono y una foto antes de abrir WhatsApp.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">05</span><span class="t"><small>La plata</small>Caja</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Turno, movimientos con motivo y arqueo. Trae la pantalla táctil para vender en el local.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">06</span><span class="t"><small>La plata</small>Costos</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Qué cuesta cada producto y el margen real. Hoy, en gastronomía e indumentaria.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">07</span><span class="t"><small>La plata</small>Conciliación</span><span class="estado aun">Todavía no</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Cruzar lo cobrado online contra lo que entró en tu cuenta. Hoy no tiene pantalla.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">08</span><span class="t"><small>La plata</small>Facturación</span><span class="estado aun">Todavía no</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Factura electrónica desde el pedido. En pausa: seguís facturando con tu sistema.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">09</span><span class="t"><small>El local</small>Comandas</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>El pedido sale a la pantalla de cocina, por estación y con el reloj corriendo.</p></div></div></div></div><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">10</span><span class="t"><small>El local</small>Entradas</span><span class="estado paso">Se arma en el montaje</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Entradas con QR, fechas con cupo y validación en la puerta con la cámara.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">11</span><span class="t"><small>El local</small>Turnos</span><span class="estado aun">Todavía no</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>La fila de espera con número desde un QR. Construido; todavía sin un comercio que lo use.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">12</span><span class="t"><small>Los clientes</small>Promos</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Promos que salen de tus datos: lo que se lleva junto, lo que hay que mover. Mandarlas es tuyo.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">13</span><span class="t"><small>Los clientes</small>Campañas</span><span class="estado paso">Se arma en el montaje</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Una página por promo y el mail que la anuncia, solo a quien se suscribió.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">14</span><span class="t"><small>Los clientes</small>Asistente</span><span class="estado paso">Se enciende con tus cuentas</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Contesta con tu catálogo vivo y deriva a una persona. En el chat de tu página, hoy; en tu WhatsApp, con el alta de tu cuenta.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">15</span><span class="t"><small>El negocio</small>Soporte</span><span class="estado ok">Andando</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Hilos de reporte con su estado, entre tu comercio y nosotros.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">16</span><span class="t"><small>El negocio</small>Sucursales</span><span class="estado paso">Se arma en el montaje</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Más de un local en la misma cuenta, cada uno con su stock.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">17</span><span class="t"><small>El negocio</small>Consolidado</span><span class="estado aun">Todavía no</span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>La cadena de locales en una sola vista. Todavía no tiene pantalla.</p></div></div></div></div></div>
-<a class="vd pn-cta sube" data-liq="barra" href="#" data-wa="Hola 0800, quiero ver el panel andando con los productos de mi negocio."><h4>¿Cuáles van con tu negocio?</h4><p>Te lo mostramos andando con tus productos. Recién después hablamos de plata.</p><span class="va">Quiero verlo con lo mío →</span></a>
-<div class="subtit sube"><h3>Y además</h3><p class="dato">Viene con el panel, sin ser un módulo aparte</p></div>
-<ul class="tambien"><li class="vd sube"><b>Nueva venta</b>La pantalla táctil del local: tocás el producto, elegís talle o medida y cobrás.</li><li class="vd sube"><b>Vende sin señal</b>Si se corta internet, la venta queda guardada y sube sola cuando vuelve.</li><li class="vd sube"><b>Abre en cualquier equipo</b>En el teléfono, en una tablet o en la compu del local, desde el navegador.</li><li class="vd sube"><b>Clientes</b>Se cargan solos con cada pedido, y entran y salen en planilla.</li><li class="vd sube"><b>Reportes</b>Las ventas a 7, 30 y 90 días. Con costos cargados, también el margen.</li><li class="vd sube"><b>Tu página</b>Cerrás por hoy o avisás demora en la web, desde el mismo panel.</li></ul>
-<div class="vd letra sube"><p><b>Desde qué variante.</b> Desde Catálogo WhatsApp cambiás precios, fotos y «hoy no hay» desde el panel. El panel completo (stock, caja, venta en el local y lo demás) viene con Plataforma. Qué pantallas trae el tuyo queda en el alcance por escrito, antes de firmar.</p><p><b>En Plataforma, el asistente también vive acá:</b> contesta con tu catálogo vivo, deriva a una persona y anota por qué no se compró. En el chat de tu página, hoy; en tu WhatsApp, cuando esté el alta de tu cuenta de WhatsApp Business. Esos mensajes los cobra Meta, directo a tu cuenta.</p></div>
-</div></section>
-
-<section class="sec" id="content" aria-labelledby="t-content" data-fondo="fondo">
-<div class="fondo" aria-hidden="true"><i></i></div>
-<div class="in">
-<header class="cabeza con-vecino"><div class="sube"><p class="rotulo">02 · 0800 Content</p><h2 id="t-content">El contenido sale de lo que vendés.</h2><p class="lede">No es una agencia con un calendario armado en enero. Es producción conectada a tu catálogo: lo que se agotó, lo que volvió, lo que baja de precio y el lanzamiento del viernes se convierten en piezas, videos e historias.</p></div><img class="vecino" src="img/elenco/mica.webp" alt="" width="397" height="1000" loading="lazy" decoding="async"></header>
-<div class="muestra"><figure class="m-r1 sube"><video muted loop playsinline preload="none" poster="img/muestra/hielo.webp" data-src="img/muestra/hielo.mp4" aria-label="Reel de muestra: la lata entre hielo"></video><figcaption>Reel 9:16</figcaption></figure><figure class="m-sq sube"><img src="img/muestra/fin.webp" alt="Lata azul de muestra con la etiqueta TU MARCA, en foto de estudio" width="1024" height="1024" loading="lazy"><figcaption>Key visual</figcaption></figure><figure class="m-pk sube"><img src="img/muestra/packshot.webp" alt="Packshot de la lata de muestra sobre fondo claro" width="896" height="1120" loading="lazy"><figcaption>Packshot</figcaption></figure><figure class="m-r2 sube"><video muted loop playsinline preload="none" poster="img/muestra/contexto.webp" data-src="img/muestra/contexto.mp4" aria-label="Video de muestra: la lata en la mesa de un bar"></video><figcaption>En contexto</figcaption></figure><figure class="m-r3 sube"><video muted loop playsinline preload="none" poster="img/muestra/historia.webp" data-src="img/muestra/historia.mp4" aria-label="Historia de muestra: la lata sobre fondo lima"></video><figcaption>Historia</figcaption></figure></div>
-<p class="nota dato">Muestra hecha para esta página: la lata, la marca y hasta la foto de arranque están generadas con IA. Con tu producto se parte de tu foto real.</p>
-<div class="subtit sube"><h3>Tres planes</h3><p class="dato">Lo único que cambia es el abono</p></div>
-<div class="vd precios" data-liq="tarjeta" id="planes" data-precios><div class="vd-tabs" role="tablist" aria-label="Planes y precios de 0800 Content" data-tabs><button type="button" role="tab" id="planes-t0" aria-controls="planes-p0" aria-selected="true">Señal</button><button type="button" role="tab" id="planes-t1" aria-controls="planes-p1" aria-selected="false">Vidriera</button><button type="button" role="tab" id="planes-t2" aria-controls="planes-p2" aria-selected="false">Temporada</button></div><div class="vd-panel" role="tabpanel" id="planes-p0" aria-labelledby="planes-t0" data-v="1">
-      <div class="pp-izq"><p class="dato">Plan 01</p><h4>Señal</h4><p class="para">Para la marca que hoy publica cuando se acuerda. Presencia pareja, todas las semanas.</p>
-        <p class="precio"><span class="vd-rod" data-rod>$195.000</span><span class="xmes">/ mes</span></p>
-        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por el plan Señal de 0800 Content.">Consultar Señal</a></div>
-      <div class="pp-der"><dl><div><dt>Piezas de feed</dt><dd>8</dd></div><div><dt>Videos verticales</dt><dd>4</dd></div><div><dt>Historias desde tus datos</dt><dd>12</dd></div><div><dt>Asistente en WhatsApp</dt><dd class="no">—</dd></div><div><dt>Rondas de revisión</dt><dd>1</dd></div><div><dt>Reunión y reporte</dt><dd>mensual</dd></div></dl></div></div><div class="vd-panel" role="tabpanel" id="planes-p1" aria-labelledby="planes-t1" data-v="2">
-      <div class="pp-izq"><p class="dato">Plan 02</p><h4>Vidriera</h4><p class="para">Para la que ya vende y quiere volumen: el catálogo apareciendo todos los días.</p>
-        <p class="precio"><span class="vd-rod" data-rod>$355.000</span><span class="xmes">/ mes</span></p>
-        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por el plan Vidriera de 0800 Content.">Consultar Vidriera</a></div>
-      <div class="pp-der"><dl><div><dt>Piezas de feed</dt><dd>14</dd></div><div><dt>Videos verticales</dt><dd>10</dd></div><div><dt>Historias desde tus datos</dt><dd>20</dd></div><div><dt>Asistente en WhatsApp</dt><dd>500 msj</dd></div><div><dt>Rondas de revisión</dt><dd>2</dd></div><div><dt>Reunión y reporte</dt><dd>mensual</dd></div></dl></div></div><div class="vd-panel" role="tabpanel" id="planes-p2" aria-labelledby="planes-t2" data-v="3">
-      <div class="pp-izq"><p class="dato">Plan 03</p><h4>Temporada</h4><p class="para">Para la que lanza por campañas: todo el volumen, más lo que no se compra por volumen.</p>
-        <p class="precio"><span class="vd-rod" data-rod>$590.000</span><span class="xmes">/ mes</span></p>
-        <a class="btn" href="#" data-wa="Hola 0800, quiero consultar por el plan Temporada de 0800 Content.">Consultar Temporada</a></div>
-      <div class="pp-der"><dl><div><dt>Piezas de feed</dt><dd>20</dd></div><div><dt>Videos verticales</dt><dd>16</dd></div><div><dt>Historias desde tus datos</dt><dd>30</dd></div><div><dt>Asistente en WhatsApp</dt><dd>1.500 msj</dd></div><div><dt>Rondas de revisión</dt><dd>3</dd></div><div><dt>Reunión y reporte</dt><dd>quincenal</dd></div><div><dt>Pieza insignia de lanzamiento</dt><dd>1 / mes</dd></div><div><dt>Caras propias de la marca</dt><dd>3</dd></div><div><dt>Gráfica en tiempo real</dt><dd>4 piezas</dd></div></dl></div></div></div>
-<div class="vd setup-comun sube"><b>$150.000</b><p><strong>Setup, el mismo en los tres planes y una sola vez:</strong> plantillas con tu identidad, la conexión con tu catálogo y tus cuentas, y el banco de material. Subir de plan no vuelve a cobrarlo, y el abono arranca cuando tu primer mes se está publicando. La pauta de anuncios no está incluida: la cargás vos, en tu cuenta.</p></div>
-<div class="subtit sube"><h3>Cómo es el mes</h3><p class="dato">En lote, con fechas y con tu OK</p></div>
-<ol class="mes"><li class="vd sube"><p class="dato">Días 1 a 3</p><h4>La reunión</h4><p>Novedades, lanzamientos, fechas y qué hay que dejar de decir. Sale el plan del mes.</p></li><li class="vd sube"><p class="dato">Días 4 a 12</p><h4>La producción</h4><p>Se genera, se descarta y se arma. La curaduría es parte del trabajo, no un extra.</p></li><li class="vd sube"><p class="dato">Días 13 a 16</p><h4>La revisión</h4><p>Te llega el lote completo. Mirás todo junto y devolvés los cambios juntos: eso es una ronda.</p></li><li class="vd sube"><p class="dato">Día 17 en adelante</p><h4>La salida</h4><p>Se programa el mes entero. Al cierre llega el reporte, y con él la reunión siguiente.</p></li></ol>
-<div class="vd-acc en-dos familias" data-acc><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">01</span><span class="t"><small>Familia</small>Imagen</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Lo que se mira quieto, hecho con tu producto y no con un banco de fotos.</p><ul class="chips"><li>Packshot</li><li>Key visual</li><li>Carrusel y placas</li><li>Lookbook</li><li>Producto en contexto</li><li>Ampliación de fotos</li></ul></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">02</span><span class="t"><small>Familia</small>Video</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Con gancho en los primeros segundos, que es lo único que decide si alguien sigue mirando.</p><ul class="chips"><li>Reel 9:16</li><li>Imagen a video</li><li>Varios planos</li><li>Motion</li><li>Video con voz</li></ul></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">03</span><span class="t"><small>Familia</small>Gráfica en tiempo real</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Fondos y telones que la computadora dibuja en vivo: pesan poco, no se pixelan y cambian de color por temporada. Como el de arriba de esta página.</p></div></div></div></div><div class="vd-acc-col"><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">04</span><span class="t"><small>Familia</small>Web</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>La pieza que la gente filma y comparte, sin romper la venta en un teléfono modesto.</p><ul class="chips"><li>Scroll cinematográfico</li><li>Experiencia inmersiva</li><li>Producto girando</li></ul></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">05</span><span class="t"><small>Familia</small>Asistente</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Contesta precio, disponibilidad y envío con tus datos reales. Lo que no sabe, lo deriva a una persona: no inventa.</p></div></div></div><div class="vd vd-acc-it"><h4><button type="button" aria-expanded="false"><span class="n">06</span><span class="t"><small>Familia</small>Reporte</span><span></span><i class="mas" aria-hidden="true"></i></button></h4><div class="vd-acc-c"><div><p>Qué salió, qué midió y qué entró. Números, no solo «me gusta», con la recomendación de qué repetir.</p></div></div></div></div></div>
-<div class="tres"><div class="vd ficha sube"><h4>A una cara real no se le toca la cara.</h4><p>Las fotos de personas de verdad se amplían y se igualan de color, nunca se regeneran.</p></div><div class="vd ficha sube"><h4>Lo generado se revisa contra lo real.</h4><p>Forma, color y detalle contra el producto. Lo que no coincide, se rehace.</p></div><div class="vd ficha sube"><h4>La publicación la aprieta una persona.</h4><p>El contenido se arma y se programa; publicar directo en Instagram espera el permiso de Meta. Lo decimos acá, no en letra chica.</p></div></div>
-</div></section>
-
-<section class="sec" id="portfolio" aria-labelledby="t-portfolio" data-fondo="calle">
-<div class="fondo" aria-hidden="true"><i></i></div>
-<div class="in">
-<header class="cabeza con-vecino con-extra"><div class="sube"><p class="rotulo">03 · Portfolio</p><h2 id="t-portfolio">Webs andando y demos.</h2><p class="lede">Las que dicen «en vivo» están funcionando hoy, con su dominio. Las demos las armamos con el material real de cada marca para mostrársela antes de hablar: primero la ves. Se abren con invitación: tocá una y te la mandamos.</p><div class="vd vd-tabs" data-liq="barra" role="group" aria-label="Filtrar el portfolio" id="filtro" data-tabs>
-  <button type="button" data-filtro="vivo" aria-pressed="true">En vivo <span>6</span></button><button type="button" data-filtro="demo" aria-pressed="false">Demos <span>12</span></button><button type="button" data-filtro="todas" aria-pressed="false">Todas <span>18</span></button>
-</div></div><img class="vecino" src="img/elenco/nico.webp" alt="" width="384" height="1000" loading="lazy" decoding="async"></header>
-<ul class="obras" id="obras"><li class="obra vd" data-estado="vivo" data-id="10mil11" data-rubro="tiendas"><a href="https://www.10mil11.com/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/10mil11.jpg" alt="Portada de 10Mil11: lámparas de hierro y caireles" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>10Mil11 <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Lámparas hechas a mano · La Plata</p><p>Catálogo con los precios de su tienda y reserva con seña desde la misma página.</p><ul class="chips"><li>Catálogo</li><li>Reserva con seña</li><li>Panel del dueño</li></ul></div></a></li>
-<li class="obra vd" data-estado="vivo" data-id="hugosushi" data-rubro="gastronomia"><a href="https://hugosushi.online/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/hugosushi.jpg" alt="Portada de Hugo Sushi: el sushi del fin del mundo" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>Hugo Sushi <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Sushi · Ushuaia</p><p>La carta sale del panel: nombre, foto, porciones y precio. El pedido se arma y llega por WhatsApp.</p><ul class="chips"><li>Carta desde el panel</li><li>Descuentos</li><li>Pedido a WhatsApp</li></ul></div></a></li>
-<li class="obra vd" data-estado="vivo" data-id="cocinadejavi" data-rubro="gastronomia"><a href="https://lacocinadejavi.com/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/cocinadejavi.jpg" alt="Portada de La cocina de Javi: la próxima ronda se está cocinando" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>La cocina de Javi <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Cocina de autor · La Plata</p><p>La ronda del barrio: reservás tu porción, gana el plato más pedido y mientras más son, más barato para todos.</p><ul class="chips"><li>Pedidos</li><li>Precio por escalones</li><li>Referidos</li></ul></div></a></li>
-<li class="obra vd" data-estado="vivo" data-id="fixit" data-rubro="oficios"><a href="https://www.fixit-electricidad.com/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/fixit.jpg" alt="Portada de FIX IT! electricidad" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>FIX IT! electricidad <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Electricista · La Plata</p><p>Un tablero de térmicas que arma la consulta y la manda a WhatsApp, con los trabajos a la vista.</p><ul class="chips"><li>Consulta guiada</li><li>WhatsApp</li><li>Trabajos</li></ul></div></a></li>
-<li class="obra vd" data-estado="vivo" data-id="dobleaa" data-rubro="estudios"><a href="https://www.dobleaa.ink/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/dobleaa.jpg" alt="Portada de Doble AA Tattoo" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>Doble AA Tattoo <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Tatuador · Mallorca</p><p>Realismo en negro y gris: la consulta con foto desde la portada y los cuidados del tatuaje.</p><ul class="chips"><li>Consultas con foto</li><li>Galería</li><li>Cuidados</li></ul></div></a></li>
-<li class="obra vd" data-estado="vivo" data-id="laadvisory" data-rubro="estudios"><a href="https://la-advisory.com/" target="_blank" rel="noopener"><div class="foto"><img src="img/portfolio/laadvisory.jpg" alt="Portada de advisory-la: tu negocio tiene potencial" width="960" height="600" loading="lazy"><span class="marca-estado vivo">En vivo</span></div><div class="txt"><h3>advisory-la <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Asesoría para pymes</p><p>Asesoría administrativa para pymes y emprendedores, contada en una página sobria y directa.</p><ul class="chips"><li>Servicios</li><li>WhatsApp</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="dstroy" data-rubro="tiendas"><a href="#" data-wa="Hola 0800, quiero ver la demo de D-STROY. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de D-STROY"><div class="foto"><img src="img/portfolio/dstroy.jpg" alt="Demo de D-STROY: prendas que destacan sin gritar" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>D-STROY <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Streetwear</p><p>Una tienda con las prendas de su catálogo, los talles y el stock leídos del panel en vivo.</p><ul class="chips"><li>Talles y stock</li><li>Pedido</li><li>Día y noche</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="naos" data-rubro="gastronomia"><a href="#" data-wa="Hola 0800, quiero ver la demo de Nao's Burgers. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Nao's Burgers"><div class="foto"><img src="img/portfolio/naos.jpg" alt="Demo de Nao's Burgers: las verdaderas burgers" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Nao's Burgers <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Hamburguesería · La Plata</p><p>La carta de su placa y un armador de pedido que sale escrito por WhatsApp, sin preguntar precios.</p><ul class="chips"><li>Carta</li><li>Armador de pedido</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="depiero" data-rubro="ferreterias"><a href="#" data-wa="Hola 0800, quiero ver la demo de Ferretería De Piero. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Ferretería De Piero"><div class="foto"><img src="img/portfolio/depiero.jpg" alt="Demo de FDP Ferretería De Piero" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Ferretería De Piero <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Ferretería · La Plata</p><p>La cajonera de rubros, una nota de pedido como en el mostrador y un calibre para la bulonería.</p><ul class="chips"><li>Nota de pedido</li><li>Calibre</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="byehenry" data-rubro="gastronomia"><a href="#" data-wa="Hola 0800, quiero ver la demo de Bye Henry. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Bye Henry"><div class="foto"><img src="img/portfolio/byehenry.jpg" alt="Demo de Bye Henry: burgers con motor de Ford" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Bye Henry <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Burgers, pizzas y birra · La Plata</p><p>Hamburguesas con nombre de Ford, promos para grupos grandes y la carta entera a mano.</p><ul class="chips"><li>Carta</li><li>Promos para grupos</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="cortez" data-rubro="gastronomia"><a href="#" data-wa="Hola 0800, quiero ver la demo de Cortez. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Cortez"><div class="foto"><img src="img/portfolio/cortez.jpg" alt="Demo de Cortez: fuego, pastas frescas y sobremesa larga" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Cortez <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Restaurante · La Plata</p><p>Cocina de fuego y pastas frescas, con la reserva de mesa a un toque.</p><ul class="chips"><li>Carta</li><li>Reservas</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="surgenetics" data-rubro="tiendas"><a href="#" data-wa="Hola 0800, quiero ver la demo de Sur Genetics. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Sur Genetics"><div class="foto"><img src="img/portfolio/surgenetics.jpg" alt="Demo de Sur Genetics: la genética del sur" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Sur Genetics <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Banco de semillas · Argentina</p><p>Veintidós genéticas con su ficha técnica completa y una experiencia inmersiva para recorrerlas.</p><ul class="chips"><li>Catálogo</li><li>Inmersiva</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="mb17" data-rubro="artistas"><a href="#" data-wa="Hola 0800, quiero ver la demo de MB17 Sports Group. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de MB17 Sports Group"><div class="foto"><img src="img/portfolio/mb17.jpg" alt="Demo de MB17 Sports Group: números que marcan la diferencia" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>MB17 Sports Group <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Representación de futbolistas</p><p>El plantel en cartas que se dan vuelta, con los datos de cada jugador.</p><ul class="chips"><li>Plantel</li><li>Cartas animadas</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="schoolofheels" data-rubro="estudios"><a href="#" data-wa="Hola 0800, quiero ver la demo de School of Heels. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de School of Heels"><div class="foto"><img src="img/portfolio/schoolofheels.jpg" alt="Demo de School of Heels Ushuaia" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>School of Heels <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Escuela de baile · Ushuaia</p><p>Heels y street dance: clases, horarios y sus propios videos como portada.</p><ul class="chips"><li>Clases</li><li>Video</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="yarcho" data-rubro="artistas"><a href="#" data-wa="Hola 0800, quiero ver la demo de Juan Yarcho. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Juan Yarcho"><div class="foto"><img src="img/portfolio/yarcho.jpg" alt="Demo de Juan Yarcho, fotografía" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Juan Yarcho <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Fotografía · Patagonia</p><p>Obra en ediciones limitadas, sin recortar, a pantalla completa.</p><ul class="chips"><li>Obra</li><li>Gráfica en tiempo real</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="malena" data-rubro="artistas"><a href="#" data-wa="Hola 0800, quiero ver la demo de Malena Narvay. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Malena Narvay"><div class="foto"><img src="img/portfolio/malena.jpg" alt="Demo de Malena Narvay: le metimos techno al pop" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Malena Narvay <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Artista · pop y techno</p><p>Lanzamientos, fechas y su comunidad, con la estética de su show.</p><ul class="chips"><li>Artista</li><li>Comunidad</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="ultimofaro" data-rubro="hospedaje"><a href="#" data-wa="Hola 0800, quiero ver la demo de Último Faro. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Último Faro"><div class="foto"><img src="img/portfolio/ultimofaro.jpg" alt="Demo de Último Faro: dormí en el fin del mundo" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Último Faro <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Hospedaje · Ushuaia · ficticio</p><p>Una hostería inventada para mostrar el rubro: disponibilidad, seña y el planificador del día.</p><ul class="chips"><li>Disponibilidad</li><li>Seña</li><li>Dos idiomas</li></ul></div></a></li>
-<li class="obra vd" data-estado="demo" data-id="ushber" data-rubro="hospedaje"><a href="#" data-wa="Hola 0800, quiero ver la demo de Ushber. ¿Me pasan una invitación?" target="_blank" rel="noopener" aria-label="Pedir la invitación para ver la demo de Ushber"><div class="foto"><img src="img/portfolio/ushber.jpg" alt="Demo de Ushber: tu viaje, fin del mundo" width="960" height="600" loading="lazy"><span class="marca-estado demo">Demo · con invitación</span></div><div class="txt"><h3>Ushber <span class="fl" aria-hidden="true">↗</span></h3><p class="dato">Viajes · Ushuaia · concepto</p><p>Una app instalable para pedir viaje con el precio fijo antes de subir. Choferes y tarifas de ficción.</p><ul class="chips"><li>App instalable</li><li>Mapa</li></ul></div></a></li></ul>
-<p class="aclaracion sube">Las demos no son la web oficial de esas marcas: son propuestas que les armamos con su material para que la vean andando. Las marcadas como ficticio o concepto usan datos inventados.</p>
-</div></section>
-
-<section class="sec" id="como" aria-labelledby="t-como" data-fondo="vidriera">
-<div class="fondo" aria-hidden="true"><i></i></div>
-<div class="in">
-<header class="cabeza con-vecino"><div class="sube"><p class="rotulo">04 · Cómo trabajamos</p><h2 id="t-como">Primero la ves. Después hablamos. Después pagás.</h2><p class="lede">Es la regla de la casa y no tiene asterisco: preferimos mostrarte el sistema con lo tuyo adentro antes que convencerte con una presentación.</p></div><img class="vecino" src="img/elenco/rulo.webp" alt="" width="350" height="1000" loading="lazy" decoding="async"></header>
-<ol class="pasos"><li class="vd sube"><span class="n">01</span><h4>Una charla de veinte minutos</h4><p>Cómo vendés hoy, dónde se te va el tiempo y qué número no sabés. Sin costo y sin compromiso.</p></li><li class="vd sube"><span class="n">02</span><h4>Te lo mostramos andando</h4><p>Con tus productos adentro. No una presentación: el sistema de verdad, para que lo toques antes de decidir.</p></li><li class="vd sube"><span class="n">03</span><h4>Alcance por escrito</h4><p>Qué se conecta, qué se construye nuevo, qué no entra y en qué plazo. Recién ahí se firma.</p></li><li class="vd sube"><span class="n">04</span><h4>Montaje y salida</h4><p>Con una venta de prueba de punta a punta antes de salir. El abono arranca cuando ya funciona para vos.</p></li></ol>
-<div class="tres"><div class="vd ficha sube"><p class="dato">Tuyos</p><h4>Los datos y las piezas</h4><p>Catálogo, ventas, clientes y todo lo que se produce para tu marca. Te los llevás cuando quieras, sin costo.</p></div><div class="vd ficha sube"><p class="dato">Tuya</p><h4>La plata</h4><p>Las llaves de cobro viven en tu espacio y el dinero va directo a tu cuenta. Nunca pasa por la nuestra.</p></div><div class="vd ficha sube"><p class="dato">Nuestro</p><h4>El método</h4><p>La plataforma, las plantillas y el motor. Es lo que hace que el mes doce cueste lo mismo que el primero.</p></div></div>
-</div></section>
-
-<section class="sec cierre" id="hablemos" aria-labelledby="t-hablemos" data-fondo="calle">
-<div class="fondo" aria-hidden="true"><i></i></div>
-<canvas class="puntos" id="puntos" aria-hidden="true"></canvas>
-<div class="in">
-  <p class="rotulo">Hablemos</p>
-  <h2 id="t-hablemos">¿Lo vemos con lo tuyo adentro?</h2>
-  <p class="lede">Escribinos y te lo mostramos andando con tus productos. Si no te sirve, nos lo decís y listo: no hay nada firmado.</p>
-  <a class="tel" href="#" data-wa="Hola 0800, quiero verlo andando con lo de mi marca.">+54 9 221 317-2949</a>
-  <a class="vd vd-desliza" data-liq="barra" href="#" data-wa="Hola 0800, quiero verlo andando con lo de mi marca." data-desliza><span class="vd-desliza-txt">Deslizá para escribirnos por WhatsApp</span><span class="vd-desliza-perilla" aria-hidden="true">→</span></a>
-  <div class="acciones">
-    <a class="btn" href="#" data-wa="Hola 0800, quiero verlo andando con lo de mi marca.">Escribinos por WhatsApp <span class="fl">→</span></a>
-    <a class="vd vd-btn" data-liq="boton" href="mailto:hola@0800webs.com">hola@0800webs.com</a>
-  </div>
-  <div class="que-tenes"><p class="dato">¿Qué tenés? Tocá el tuyo y escribinos</p><nav aria-label="Escribinos según tu rubro" id="que-tenes"></nav></div>
-  <div class="vereda" aria-hidden="true"><img class="vecino" src="img/elenco/rulo.webp" alt="" width="350" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/tito.webp" alt="" width="618" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/graciela.webp" alt="" width="489" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/nelly.webp" alt="" width="618" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/luz.webp" alt="" width="552" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/nico.webp" alt="" width="384" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/beto.webp" alt="" width="550" height="1000" loading="lazy" decoding="async"><img class="vecino" src="img/elenco/mica.webp" alt="" width="397" height="1000" loading="lazy" decoding="async"></div>
-</div></section>
+<section class="sec" id="trabajos"><div class="in"><h2>Ya están andando</h2>
+<ul class="obras"><li><a class="vidrio" data-vidrio href="https://www.10mil11.com/" target="_blank" rel="noopener"><img src="/img/portfolio/10mil11.jpg" alt="Portada de 10Mil11: una lámpara de caireles encendida sobre fondo verde" width="960" height="600" loading="lazy">
+<h3>10Mil11</h3><p class="suave">Lámparas hechas a mano, La Plata</p></a></li>
+<li><a class="vidrio" data-vidrio href="https://ferreteriadepiero.com/" target="_blank" rel="noopener"><img src="/img/portfolio/depiero.jpg" alt="Portada de Ferretería De Piero: herramientas que hacen realidad tus proyectos" width="960" height="600" loading="lazy">
+<h3>Ferretería De Piero</h3><p class="suave">Ferretería, La Plata</p></a></li>
+<li><a class="vidrio" data-vidrio href="https://hugosushi.online/" target="_blank" rel="noopener"><img src="/img/portfolio/hugosushi.jpg" alt="Portada de Hugo Sushi: el sushi del fin del mundo" width="960" height="600" loading="lazy">
+<h3>Hugo Sushi</h3><p class="suave">Sushi, Ushuaia</p></a></li>
+<li><a class="vidrio" data-vidrio href="https://lacocinadejavi.com/" target="_blank" rel="noopener"><img src="/img/portfolio/cocinadejavi.jpg" alt="Portada de La cocina de Javi: esta semana cocina el barrio" width="960" height="600" loading="lazy">
+<h3>La cocina de Javi</h3><p class="suave">Cocina de autor, La Plata</p></a></li>
+<li><a class="vidrio" data-vidrio href="https://www.fixit-electricidad.com/" target="_blank" rel="noopener"><img src="/img/portfolio/fixit.jpg" alt="Portada de FIX IT! electricidad" width="960" height="600" loading="lazy">
+<h3>FIX IT! electricidad</h3><p class="suave">Electricista, La Plata</p></a></li>
+<li><a class="vidrio" data-vidrio href="https://www.dobleaa.ink/" target="_blank" rel="noopener"><img src="/img/portfolio/dobleaa.jpg" alt="Portada de Doble AA Tattoo" width="960" height="600" loading="lazy">
+<h3>Doble AA Tattoo</h3><p class="suave">Tatuador, Mallorca</p></a></li></ul>
+<p class="mas"><a class="btn claro" href="/trabajos/">Ver todos los trabajos</a></p></div></section>
+<section class="sec"><div class="in"><div class="vidrio cierre" data-vidrio>
+<h2>Contanos qué vendés.</h2>
+<p>Te la mostramos andando con tus productos. Si no te sirve, no pagás nada.</p>
+<div class="acciones"><a class="btn" href="https://wa.me/5492213172949?text=Hola%200800%2C%20quiero%20ver%20c%C3%B3mo%20quedar%C3%ADa%20la%20web%20de%20mi%20negocio.">Escribinos por WhatsApp</a></div>
+</div></div></section>
 </main>
-
-<footer class="pie"><canvas class="hilos" id="hilos" aria-hidden="true"></canvas><div class="in">
-  <p><b>0800</b><span class="dato">0800 Commerce · 0800 Content</span></p>
-  <p class="dato">La Plata, Buenos Aires · Precios en pesos argentinos</p>
-  <p><a href="mailto:hola@0800webs.com">hola@0800webs.com</a></p>
-</div>
-<div class="in"><p class="gigante" id="gigante" aria-hidden="true">0800</p></div>
-</footer>
-
-<svg class="vd-svg" width="0" height="0" aria-hidden="true" focusable="false"><defs id="vd-defs"></defs></svg>
-<script>var CFG = { WA: '5492213172949' };   /* el WhatsApp de 0800 */
-window.PANEL = {
-    gastronomia: { nombre: 'gastronomía', lugar: 'Carta', tit: 'La carta, la cocina y la caja de cada servicio.',
-      suma: ['Carta: precio, foto y «hoy no hay» desde el teléfono', 'Pantalla de cocina, por estación y con reloj', 'Una caja por servicio: mediodía y noche', 'Recetas y costo por plato'],
-      cola: [['#318 · 2 Doble Cheddar + papas', 'Cocina · entró por WhatsApp', 'tarde', 'Atrasado 14 min'], ['#319 · 16 rolls', 'Retira 21:40 · pagado', 'va', 'Listo'], ['#320 · Milanesa napolitana', 'Mostrador', 'nuevo', 'Nuevo']] },
-    indumentaria: { nombre: 'indumentaria', lugar: 'Productos', tit: 'Cada talle con su stock y su etiqueta.',
-      suma: ['Cada color y talle con su stock', 'Etiquetas con código de barras', 'Mayorista por invitación', 'Apartados y conteo con el lector o la cámara'],
-      cola: [['#412 · Buzo negro · talle M', 'Envío · pagado', 'tarde', 'Atrasado 5 h'], ['#413 · 2 remeras · L y XL', 'Retira en el local', 'va', 'Listo'], ['#414 · Campera · talle S', 'Apartada con seña', 'nuevo', 'Nuevo']] },
-    ferreteria: { nombre: 'ferretería', lugar: 'Artículos', tit: 'Miles de artículos, por unidad, caja o metro.',
-      suma: ['Artículos por unidad, por caja o por metro', 'Proveedores, aumento de lista y cuentas a pagar', 'Etiquetas de góndola y listas de precios en planilla', 'Presupuestos con seña que apartan la mercadería'],
-      cola: [['#907 · 40 bulones M8 + 12 m de cable', 'Pedido web · envío', 'tarde', 'Atrasado 3 h'], ['#908 · Pintura 4 L × 6', 'Presupuesto con seña', 'va', 'Apartado'], ['#909 · Caño de 1/2 × 2', 'Mostrador', 'nuevo', 'Nuevo']] },
-    deco: { nombre: 'deco', lugar: 'Catálogo', tit: 'Seña, saldo y un taller que mide en días.',
-      suma: ['Piezas con pago total, seña y saldo', 'El pedido pasa «al taller» y «en el taller»', 'El atraso se mide en días, no en horas', 'Envío por encomienda o retiro en el taller'],
-      cola: [['#77 · Lámpara de pie', 'En el taller · seña pagada', 'tarde', 'Atrasado día 32'], ['#78 · Velador', 'Falta el saldo', 'va', 'Listo'], ['#79 · Pantalla a medida', 'Tienda web · pago total', 'nuevo', 'Nuevo']] },
-    servicios: { nombre: 'servicios', lugar: 'Servicios', tit: 'Turnos y consultas, sin stock que llevar.',
-      suma: ['Servicios con sus opciones y precios', 'Turnos para más adelante', 'Consultas con foto antes del WhatsApp', 'Sin stock: acá no hace falta'],
-      cola: [['#51 · Sesión de 3 horas', 'En el local · empezó 15:10', 'tarde', 'En curso'], ['#52 · Turno · jueves 16:00', 'Reserva web · seña pagada', 'va', 'Confirmado'], ['#53 · Consulta con foto', 'Entró por la página', 'nuevo', 'Nuevo']] }
-  };
-window.ESTADO = { ok: ['ok', 'Andando'], cuentas: ['paso', 'Se enciende con tus cuentas'], montaje: ['paso', 'Se arma en el montaje'], content: ['content', 'Con 0800 Content'] };
-window.DESDE = { 1: 'desde Landing', 2: 'desde Catálogo', 3: 'desde Tienda', 4: 'en Plataforma' };</script>
-<script src="bits.js?v=3"></script>
-<script src="rubros.js?v=4"></script>
-<script src="vidrio.js?v=4"></script>
-<script src="portada.js?v=4"></script>
-<script src="barrio.js?v=4"></script>
+<footer><div class="in">
+<span>0800, La Plata, Buenos Aires</span>
+<a href="/precios/">Precios</a>
+<a href="/commerce/">Commerce</a>
+<a href="/content/">Content</a>
+<a href="/trabajos/">Trabajos</a>
+<a href="mailto:hola@0800webs.com">hola@0800webs.com</a>
+<a href="tel:+5492213172949">221 317-2949</a>
+</div></footer>
+<script src="/sitio.js?v=ed7a3c8b"></script>
+<script src="/metal.js?v=ed7a3c8b"></script>
 </body>
 </html>
